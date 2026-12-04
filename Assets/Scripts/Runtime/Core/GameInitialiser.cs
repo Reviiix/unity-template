@@ -42,6 +42,8 @@ namespace UnityTemplate.Core
         [Header("Features")]
         [SerializeField] private bool achievementsEnabled;
         [SerializeField] private bool dailyBonusEnabled = true;
+        [Tooltip("Report achievements to Google Play Games on Android. Needs Window > Google Play Games > Setup and the ids in the AchievementCatalogue.")]
+        [SerializeField] private bool playGamesEnabled;
         [SerializeField] private int targetFrameRate = 60;
 
         [Header("Free credits (Store)")]
@@ -55,6 +57,7 @@ namespace UnityTemplate.Core
         private ScreenReaderService screenReader;
         private AdsService ads;
         private AdPassService adPass;
+        private PlayGamesAchievements playGames;
 
         /// <summary>Creates, registers and initialises every service in order, then counts the app open.</summary>
         private void Awake()
@@ -75,6 +78,7 @@ namespace UnityTemplate.Core
             screenReader = new ScreenReaderService();
             var theme = new ThemeService(lightTheme, darkTheme, highContrastLightTheme, highContrastDarkTheme, saveService, accessibility);
             var achievements = new AchievementService(saveService, credits, achievementCatalogue, configuration.DynamicAchievements, achievementsEnabled);
+            playGames = new PlayGamesAchievements(achievements, achievementCatalogue, playGamesEnabled);
 
             foreach (var saveable in new ISaveable[] { credits, freeCredits, ads, experience, progress, engagementService, achievements, audioManager, accessibility, theme })
             {
@@ -93,6 +97,7 @@ namespace UnityTemplate.Core
             ServiceLocator.Register(progress);
             ServiceLocator.Register(engagementService);
             ServiceLocator.Register(achievements);
+            ServiceLocator.Register(playGames);
             ServiceLocator.Register(this);
             ServiceLocator.Register(objectPooler);
             ServiceLocator.Register(audioManager);
@@ -107,12 +112,13 @@ namespace UnityTemplate.Core
             engagementService.ResumeSession();
         }
 
-        /// <summary>Starts the background Remote Config fetch, the ads and the ad pass store (if enabled), and shows the start-up popups.</summary>
+        /// <summary>Starts the background Remote Config fetch, the ads, the ad pass store and Play Games (if enabled), and shows the start-up popups.</summary>
         private async void Start()
         {
             RemoteConfiguration.FetchForNextLaunchAsync();
             ads.Initialise();
             adPass.Initialise();
+            playGames.Initialise();
             await userInterfaceManager.ShowStartUpPopUpsAsync(dailyBonusEnabled);
         }
 
@@ -152,6 +158,7 @@ namespace UnityTemplate.Core
             screenReader?.Dispose();
             ads?.Dispose();
             adPass?.Dispose();
+            playGames?.Dispose();
             ServiceLocator.Reset();
         }
     }

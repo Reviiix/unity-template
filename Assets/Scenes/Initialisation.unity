@@ -6570,6 +6570,7 @@ MonoBehaviour:
   adsSettings: {fileID: 11400000, guid: 6327bdd5a6e094fd4b6fb74919a620b1, type: 2}
   achievementsEnabled: 0
   dailyBonusEnabled: 1
+  playGamesEnabled: 0
   targetFrameRate: 60
   dailyFreeCredits: 250
   hourlyFreeCredits: 50
