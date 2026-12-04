@@ -6562,6 +6562,9 @@ MonoBehaviour:
   achievementsEnabled: 0
   dailyBonusEnabled: 1
   targetFrameRate: 60
+  dailyFreeCredits: 250
+  hourlyFreeCredits: 50
+  hourlyFreeCreditsInterval: 4
 --- !u!1 &1937695682
 GameObject:
   m_ObjectHideFlags: 0
