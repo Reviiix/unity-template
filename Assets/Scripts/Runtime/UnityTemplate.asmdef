@@ -8,7 +8,8 @@
         "UnityEngine.UI",
         "Unity.Services.Core",
         "Unity.Services.Authentication",
-        "Unity.Services.RemoteConfig"
+        "Unity.Services.RemoteConfig",
+        "Unity.LevelPlay"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
