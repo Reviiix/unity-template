@@ -41,6 +41,12 @@ namespace UnityTemplate.Core
         [SerializeField] private bool dailyBonusEnabled = true;
         [SerializeField] private int targetFrameRate = 60;
 
+        [Header("Free credits (Store)")]
+        [SerializeField] private int dailyFreeCredits = 250;
+        [SerializeField] private int hourlyFreeCredits = 50;
+        [Tooltip("Hours between claims of the hourly free credits.")]
+        [SerializeField] private float hourlyFreeCreditsInterval = 4;
+
         private SaveService saveService;
         private EngagementService engagementService;
         private ScreenReaderService screenReader;
@@ -54,6 +60,7 @@ namespace UnityTemplate.Core
             saveService = new SaveService(Application.persistentDataPath);
             var configuration = RemoteConfiguration.LoadCachedConfiguration();
             var credits = new CreditsService(saveService);
+            var freeCredits = new FreeCreditsService(saveService, credits, dailyFreeCredits, hourlyFreeCredits, TimeSpan.FromHours(hourlyFreeCreditsInterval));
             var experience = new ExperienceService(saveService, configuration.AmountOfExperienceLevels);
             var progress = new ProgressService(saveService, stageCatalogue);
             engagementService = new EngagementService(saveService, () => Time.realtimeSinceStartupAsDouble);
@@ -62,7 +69,7 @@ namespace UnityTemplate.Core
             var theme = new ThemeService(lightTheme, darkTheme, highContrastLightTheme, highContrastDarkTheme, saveService, accessibility);
             var achievements = new AchievementService(saveService, credits, achievementCatalogue, configuration.DynamicAchievements, achievementsEnabled);
 
-            foreach (var saveable in new ISaveable[] { credits, experience, progress, engagementService, achievements, audioManager, accessibility, theme })
+            foreach (var saveable in new ISaveable[] { credits, freeCredits, experience, progress, engagementService, achievements, audioManager, accessibility, theme })
             {
                 saveService.Register(saveable);
             }
@@ -72,6 +79,7 @@ namespace UnityTemplate.Core
             ServiceLocator.Register(screenReader);
             ServiceLocator.Register(theme);
             ServiceLocator.Register(credits);
+            ServiceLocator.Register(freeCredits);
             ServiceLocator.Register(experience);
             ServiceLocator.Register(progress);
             ServiceLocator.Register(engagementService);

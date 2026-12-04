@@ -12,6 +12,8 @@ namespace UnityTemplate.Core
 
         public long credits;
         public long premiumCredits;
+        public int lastDailyCreditsDay = -1;
+        public long lastHourlyCreditsTicks;
 
         public long totalExperience;
 
