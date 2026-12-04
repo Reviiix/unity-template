@@ -52,10 +52,10 @@ namespace UnityTemplate.UserInterface.Kit
             ShowState(false);
         }
 
-        /// <summary>Moves the knob to the on or off end and colours the track, sliding when animate is true and motion isn't reduced.</summary>
+        /// <summary>Moves the knob to the on or off end and colours the track, sliding when animate is true and motion is on.</summary>
         private void ShowState(bool animate)
         {
-            animate &= accessibility == null || !accessibility.IsReducedMotion;
+            animate &= accessibility == null || !accessibility.IsMotionOff;
             var x = Toggle.isOn ? knobTravel : -knobTravel;
             knob.DOKill();
             if (animate && isActiveAndEnabled) DOTween.To(() => knob.anchoredPosition.x, value => knob.anchoredPosition = new Vector2(value, knob.anchoredPosition.y), x, SlideSeconds).SetEase(Ease.OutQuad).SetTarget(knob).SetLink(gameObject);

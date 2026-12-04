@@ -232,7 +232,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: This deletes all of your progress.
+  m_text: This deletes all of your progress and restarts the game.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b35171423ae2f41b2b0ba968abb222a0, type: 2}
   m_sharedMaterial: {fileID: 6159952374663754175, guid: b35171423ae2f41b2b0ba968abb222a0,

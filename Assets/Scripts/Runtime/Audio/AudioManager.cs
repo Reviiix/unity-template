@@ -12,6 +12,8 @@ namespace UnityTemplate.Audio
         public const float MaximumVolume = 1;
         [SerializeField] private AudioClip buttonClick;
         [SerializeField] private AudioClip menuMovement;
+        [SerializeField] private AudioClip coinBurst;
+        [SerializeField] private AudioClip coinPickup;
         private AudioSource[] audioSources = Array.Empty<AudioSource>();
         private int nextAudioSource;
 
@@ -43,6 +45,18 @@ namespace UnityTemplate.Audio
         public void PlayMenuMovementSound()
         {
             PlayClip(menuMovement);
+        }
+
+        /// <summary>Plays the pop when a reward's coins burst out.</summary>
+        public void PlayCoinBurstSound()
+        {
+            PlayClip(coinBurst);
+        }
+
+        /// <summary>Plays the ding of one coin landing; a rising pitch over a burst makes the coins sound like they stack up.</summary>
+        public void PlayCoinPickupSound(float pitch)
+        {
+            PlayClip(coinPickup, pitch);
         }
 
         /// <summary>Sets the master volume (0-1); it is saved with the next save.</summary>
@@ -81,14 +95,15 @@ namespace UnityTemplate.Audio
             PlayClip(buttonClick);
         }
 
-        /// <summary>Plays a clip on the next pooled AudioSource, taking over the oldest sound when all are busy.</summary>
-        private void PlayClip(AudioClip clip)
+        /// <summary>Plays a clip at a pitch on the next pooled AudioSource, taking over the oldest sound when all are busy.</summary>
+        private void PlayClip(AudioClip clip, float pitch = 1)
         {
             if (audioSources.Length == 0 || clip == null) return;
 
             var source = audioSources[nextAudioSource];
             nextAudioSource = (nextAudioSource + 1) % audioSources.Length;
             source.clip = clip;
+            source.pitch = pitch;
             source.Play();
         }
 

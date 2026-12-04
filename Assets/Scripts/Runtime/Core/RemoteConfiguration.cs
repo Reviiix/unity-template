@@ -6,15 +6,19 @@ using UnityEngine;
 
 namespace UnityTemplate.Core
 {
-    /// <summary>Reads the game configuration Remote Config cached on the last launch, and refreshes that cache in the background for the next launch.</summary>
+    /// <summary>Reads the game configuration cached on the last launch from Unity Remote Config or Firebase Remote Config, and refreshes that cache in the background for the next launch.</summary>
     public static class RemoteConfiguration
     {
         private const string ConfigType = "settings";
         private const string ConfigurationKey = "Configuration";
 
-        /// <summary>Returns the cached remote configuration laid over the built-in defaults; invalid or missing values keep their defaults.</summary>
-        public static GameConfiguration LoadCachedConfiguration()
+        /// <summary>Returns the cached remote configuration from the chosen source laid over the built-in defaults; invalid or missing values keep their defaults.</summary>
+        public static GameConfiguration LoadCachedConfiguration(RemoteConfigSource source)
         {
+            if (source == RemoteConfigSource.Firebase)
+            {
+                return Parse(FirebaseConfiguration.LoadCachedJson());
+            }
             var configuration = new GameConfiguration();
             try
             {
@@ -29,8 +33,39 @@ namespace UnityTemplate.Core
             return configuration.IsValid ? configuration : new GameConfiguration();
         }
 
-        /// <summary>Signs in anonymously and fetches the latest configuration, which Remote Config caches for the next launch; never throws.</summary>
-        public static async void FetchForNextLaunchAsync()
+        /// <summary>Fetches the latest configuration from the chosen source for the next launch; never throws.</summary>
+        public static void FetchForNextLaunch(RemoteConfigSource source)
+        {
+            if (source == RemoteConfigSource.Firebase)
+            {
+                FirebaseConfiguration.FetchForNextLaunchAsync();
+                return;
+            }
+            FetchFromUnityRemoteConfigAsync();
+        }
+
+        /// <summary>Lays configuration JSON over the built-in configuration, keeping the defaults when it is missing or invalid.</summary>
+        public static GameConfiguration Parse(string json)
+        {
+            var configuration = new GameConfiguration();
+            if (string.IsNullOrWhiteSpace(json))
+            {
+                return configuration;
+            }
+            try
+            {
+                JsonUtility.FromJsonOverwrite(json, configuration);
+            }
+            catch (Exception exception)
+            {
+                Debug.LogWarning("The cached configuration is not valid JSON; using the built-in configuration. " + exception.Message);
+                return new GameConfiguration();
+            }
+            return configuration.IsValid ? configuration : new GameConfiguration();
+        }
+
+        /// <summary>Signs in anonymously and fetches the latest configuration, which Unity Remote Config caches for the next launch; never throws.</summary>
+        private static async void FetchFromUnityRemoteConfigAsync()
         {
             try
             {

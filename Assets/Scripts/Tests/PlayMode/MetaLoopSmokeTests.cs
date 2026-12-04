@@ -23,6 +23,7 @@ using UnityTemplate.UserInterface;
 using UnityTemplate.UserInterface.ConditionalMenus;
 using UnityTemplate.UserInterface.Kit;
 using UnityTemplate.UserInterface.MainMenus;
+using UnityTemplate.UserInterface.MainMenus.StageSelection;
 using UnityTemplate.UserInterface.PopUpMenus;
 using Object = UnityEngine.Object;
 
@@ -137,6 +138,89 @@ namespace UnityTemplate.Tests.PlayMode
             Assert.AreEqual(TutorialStageScene, SceneManager.GetActiveScene().name);
         }
 
+        /// <summary>Confirms RESET ALL and checks that the save is wiped and the game boots again as a first launch, with the welcome popup.</summary>
+        [UnityTest]
+        public IEnumerator ResetAllDeletesTheSaveAndRestartsTheGame()
+        {
+            WriteSave(new SaveData { timesOpened = 3, credits = 500, firstOpenDateTicks = DateTime.Today.AddDays(-2).Ticks, lastDailyBonusDay = DayNumber(DateTime.Today) });
+            yield return LoadInitialisation();
+            var firstBoot = Object.FindFirstObjectByType<GameInitialiser>();
+            Assert.AreEqual(500, ServiceLocator.Get<CreditsService>().GetBalance(Currency.Credits));
+
+            FindLoadedButton("BTN_Settings").onClick.Invoke();
+            FindLoadedButton("BTN_DeleteAllData").onClick.Invoke();
+            var confirmation = default(ConfirmationPopUp);
+            yield return WaitUntil(() => (confirmation = Object.FindFirstObjectByType<ConfirmationPopUp>()) != null && confirmation.State == PopUpState.Open);
+            FindButtonByName(confirmation.gameObject, "BTN_Yes").onClick.Invoke();
+
+            yield return WaitUntil(() => firstBoot == null && ServiceLocator.TryGet<EngagementService>(out _));
+            Assert.AreEqual(0, ServiceLocator.Get<CreditsService>().GetBalance(Currency.Credits));
+            Assert.AreEqual(1, ServiceLocator.Get<EngagementService>().TimesOpened, "The restart should count as a first launch.");
+            yield return WaitUntil(() => Object.FindFirstObjectByType<FirstOpenPopUpMenu>() != null);
+        }
+
+        /// <summary>Claims the Store's daily credits and checks they are paid once, after which the button counts down; coins fly to the balance and land, and none fly with effects off.</summary>
+        [UnityTest]
+        public IEnumerator StoreDailyCreditsPayOnceThenCountDown()
+        {
+            WriteSave(new SaveData { timesOpened = 3, firstOpenDateTicks = DateTime.Today.AddDays(-2).Ticks, lastDailyBonusDay = DayNumber(DateTime.Today) });
+            yield return LoadInitialisation();
+            FindLoadedButton("BTN_Store").onClick.Invoke();
+            Assert.IsFalse(Object.FindObjectsByType<RewardedAdOffer>(FindObjectsInactive.Include, FindObjectsSortMode.None).Single().gameObject.activeSelf, "The watch-an-ad row should stay hidden while ads are off.");
+            Assert.IsFalse(Object.FindObjectsByType<RemoveAdsOffer>(FindObjectsInactive.Include, FindObjectsSortMode.None).Single().gameObject.activeSelf, "The remove-ads row should stay hidden while the pass is off.");
+            Assert.IsFalse(Object.FindObjectsByType<RestorePurchasesOffer>(FindObjectsInactive.Include, FindObjectsSortMode.None).Single().gameObject.activeSelf, "The restore row should stay hidden while the pass is off.");
+            var dailyRow = Object.FindObjectsByType<FreeCreditsOffer>(FindObjectsSortMode.None).Single(offer => offer.name == "ROW_DailyCredits");
+            var claim = FindButtonByName(dailyRow.gameObject, "BTN_Action");
+            yield return null;
+            Assert.IsTrue(claim.interactable);
+
+            claim.onClick.Invoke();
+
+            Assert.AreEqual(ServiceLocator.Get<FreeCreditsService>().DailyCredits, ServiceLocator.Get<CreditsService>().GetBalance(Currency.Credits));
+            Assert.IsFalse(claim.interactable);
+            StringAssert.Contains(":", claim.GetComponentInChildren<TMP_Text>().text, "The button should show the time until the next claim.");
+
+            var effects = Object.FindFirstObjectByType<CoinEffects>();
+            Assert.Greater(effects.transform.childCount, 0, "No coins flew from the claim button.");
+            yield return WaitUntil(() => effects.transform.childCount == 0, 5);
+
+            ServiceLocator.Get<AccessibilityService>().SetEffectsOn(false);
+            ServiceLocator.Get<FreeCreditsService>().ClaimHourly(DateTime.Now);
+            Assert.IsFalse(ServiceLocator.Get<UserInterfaceManager>().PlayRewardEffect(Currency.Credits, 50, claim.transform as RectTransform), "Coins flew with effects off.");
+        }
+
+        /// <summary>Opens the stage map, taps a stage so the marker walks there (no scene, so PLAY stays off), then walks back to the tutorial and taps it again to start it.</summary>
+        [UnityTest]
+        public IEnumerator StageMapWalksTheMarkerAndStartsTheStageItStandsOn()
+        {
+            WriteSave(new SaveData { timesOpened = 3, firstOpenDateTicks = DateTime.Today.AddDays(-2).Ticks, lastDailyBonusDay = DayNumber(DateTime.Today), accessibilitySaved = true, reduceMotion = true });
+            yield return LoadInitialisation();
+            FindLoadedButton("BTN_StageSelection").onClick.Invoke();
+            yield return null;
+            var play = FindLoadedButton("BTN_Play");
+            var playLabel = play.GetComponentInChildren<TMP_Text>();
+            yield return WaitUntil(() => playLabel.text != "PLAY");
+            Assert.AreEqual("PLAY 0-0", playLabel.text);
+            Assert.IsTrue(play.interactable);
+
+            var stageTwo = Object.FindObjectsByType<StageListItem>(FindObjectsSortMode.None).Single(item => item.StageNameDisplay.text == "0-2");
+            stageTwo.Button.onClick.Invoke();
+            yield return null;
+            yield return null;
+            Assert.AreEqual("PLAY 0-2", playLabel.text);
+            Assert.IsFalse(play.interactable, "Stage 0-2 has no scene, so PLAY should be off.");
+
+            var tutorial = Object.FindObjectsByType<StageListItem>(FindObjectsSortMode.None).Single(item => item.StageNameDisplay.text == "0-0");
+            tutorial.Button.onClick.Invoke();
+            yield return null;
+            yield return null;
+            Assert.AreEqual("PLAY 0-0", playLabel.text);
+            tutorial.Button.onClick.Invoke();
+            var stageLoader = ServiceLocator.Get<StageLoader>();
+            yield return WaitUntil(() => stageLoader.IsInStage && !stageLoader.IsLoading, 15);
+            Assert.AreEqual(TutorialStageScene, SceneManager.GetActiveScene().name);
+        }
+
         /// <summary>Starts the tutorial stage, presses BACK and checks that the stage unloads and the main menu shows again.</summary>
         [UnityTest]
         public IEnumerator BackLeavesTheStageForTheMainMenu()
@@ -159,7 +243,7 @@ namespace UnityTemplate.Tests.PlayMode
             Assert.IsFalse(back.interactable, "BACK should be inactive on the main menu.");
         }
 
-        /// <summary>Flips the dark mode switch in Settings and checks that the UI recolours, the choice is saved, and flipping it back returns to light.</summary>
+        /// <summary>Flips the dark mode switch in Settings and checks that the UI recolours, the choice is saved, and flipping it back returns to light; then turns EFFECTS off and checks it is saved.</summary>
         [UnityTest]
         public IEnumerator DarkModeSwitchRecoloursTheUiAndIsSaved()
         {
@@ -184,6 +268,12 @@ namespace UnityTemplate.Tests.PlayMode
             yield return null;
             Assert.AreEqual(ThemeMode.Light, theme.Mode);
             Assert.AreEqual(lightBackground, backdrop.color);
+
+            var effectsSwitch = Object.FindFirstObjectByType<SettingsMenu>().GetComponentsInChildren<ToggleSwitch>(true).Single(toggle => toggle.transform.parent.name == "GRP_Effects");
+            Assert.IsTrue(effectsSwitch.Toggle.isOn);
+            effectsSwitch.Toggle.isOn = false;
+            Assert.IsTrue(ServiceLocator.Get<AccessibilityService>().IsMotionOff);
+            StringAssert.Contains("\"effectsOff\":true", File.ReadAllText(Path.Combine(Application.persistentDataPath, RealSaveBackup.SaveFileName)));
         }
 
         /// <summary>Opens the accessibility options from Settings and checks that text size, high contrast and reduced motion apply at once and are saved.</summary>

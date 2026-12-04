@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityTemplate.Core;
+using UnityTemplate.Economy;
+using UnityTemplate.UserInterface;
 
 namespace UnityTemplate.Achievements
 {
@@ -48,7 +50,7 @@ namespace UnityTemplate.Achievements
             Show(achievement, idlePopUps.Dequeue());
         }
 
-        /// <summary>Shows an achievement on a toast, then shows the next queued one or returns the toast to the idle queue.</summary>
+        /// <summary>Shows an achievement on a toast (flying its reward's stars from it), then shows the next queued one or returns the toast to the idle queue.</summary>
         private void Show(AchievementInfo achievement, AchievementPopUpItem popUp)
         {
             popUp.transform.SetAsLastSibling();
@@ -58,6 +60,7 @@ namespace UnityTemplate.Achievements
                 if (waitingAchievements.Count > 0) Show(waitingAchievements.Dequeue(), popUp);
                 else idlePopUps.Enqueue(popUp);
             });
+            ServiceLocator.Get<UserInterfaceManager>().PlayRewardEffect(Currency.PremiumCredits, achievement.Reward, (RectTransform)popUp.transform);
         }
     }
 }

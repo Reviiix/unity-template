@@ -9,7 +9,7 @@ using UnityTemplate.Core;
 
 namespace UnityTemplate.Progression
 {
-    /// <summary>Shows the player's level, an experience bar and "current/needed" text, animating every experience gain unless reduced motion is on.</summary>
+    /// <summary>Shows the player's level, an experience bar and "current/needed" text, animating every experience gain unless motion is off.</summary>
     public class ExperienceDisplay : MonoBehaviour, IScreenReaderLabelSource
     {
         private const float AnimationSeconds = 3;
@@ -58,10 +58,10 @@ namespace UnityTemplate.Progression
             ShowState(experience.CurrentLevel, experience.TotalExperience);
         }
 
-        /// <summary>Animates the gain, queues it while another gain is animating, or shows it at once with reduced motion.</summary>
+        /// <summary>Animates the gain, queues it while another gain is animating, or shows it at once when motion is off.</summary>
         private void OnExperienceChanged(ValueChange change)
         {
-            if (accessibility.IsReducedMotion)
+            if (accessibility.IsMotionOff)
             {
                 ShowCurrentExperience();
                 return;
