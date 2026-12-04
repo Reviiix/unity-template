@@ -18,5 +18,7 @@ namespace UnityTemplate.Theming
         Danger,
         Dim,
         StarUnearned,
+        Coin,
+        PremiumCoin,
     }
 }

@@ -31,7 +31,7 @@ namespace UnityTemplate.UserInterface.ConditionalMenus
             ClaimAndClose();
         }
 
-        /// <summary>Pays the welcome reward if it is still owed and slides the popup away.</summary>
+        /// <summary>Pays the welcome reward if it is still owed, flying coins from each reward chip, and slides the popup away.</summary>
         private void ClaimAndClose()
         {
             if (ServiceLocator.Get<EngagementService>().ClaimWelcomeReward())
@@ -39,6 +39,9 @@ namespace UnityTemplate.UserInterface.ConditionalMenus
                 var credits = ServiceLocator.Get<CreditsService>();
                 credits.Add(Currency.Credits, EngagementService.WelcomeCredits);
                 credits.Add(Currency.PremiumCredits, EngagementService.WelcomePremiumCredits);
+                var userInterface = ServiceLocator.Get<UserInterfaceManager>();
+                userInterface.PlayRewardEffect(Currency.Credits, EngagementService.WelcomeCredits, (RectTransform)creditsAmount.transform.parent);
+                userInterface.PlayRewardEffect(Currency.PremiumCredits, EngagementService.WelcomePremiumCredits, (RectTransform)premiumCreditsAmount.transform.parent);
             }
             CloseWithSlide();
         }

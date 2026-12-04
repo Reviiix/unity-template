@@ -13,12 +13,39 @@ namespace UnityTemplate.Economy
     public class CreditsDisplay : MonoBehaviour
     {
         public const float RollUpSeconds = 101 / 30f;
+        private const float BounceSeconds = 0.2f;
         [SerializeField] private CreditDisplay credits;
         [SerializeField] private CreditDisplay premiumCredits;
         private CreditsService creditsService;
         private AccessibilityService accessibility;
 
         private SaveService saveService;
+        private Canvas rootCanvas;
+
+        /// <summary>True while this display is drawn, i.e. its menu is the one showing.</summary>
+        public bool IsShown
+        {
+            get
+            {
+                if (rootCanvas == null)
+                {
+                    rootCanvas = GetComponentInParent<Canvas>().rootCanvas;
+                }
+                return isActiveAndEnabled && rootCanvas.isActiveAndEnabled;
+            }
+        }
+
+        /// <summary>Returns the chip that shows a currency, where reward coins fly to.</summary>
+        public RectTransform ChipFor(Currency currency)
+        {
+            return (currency == Currency.Credits ? credits : premiumCredits).Chip;
+        }
+
+        /// <summary>Gives a chip a short bounce, as a coin lands in it.</summary>
+        public void Bounce(Currency currency)
+        {
+            (currency == Currency.Credits ? credits : premiumCredits).Bounce(gameObject);
+        }
 
         /// <summary>Shows the current balances and follows changes and resets.</summary>
         private void OnEnable()
@@ -65,6 +92,9 @@ namespace UnityTemplate.Economy
             private readonly Queue<ValueChange> queuedChanges = new();
             private readonly StringBuilder textBuilder = new();
             private Tween rollUp;
+            private Tween bounce;
+
+            public RectTransform Chip => (RectTransform)creditsDisplay.transform.parent;
 
             /// <summary>Shows a value immediately, cancelling any roll-up and queued changes.</summary>
             public void Show(long value)
@@ -97,6 +127,15 @@ namespace UnityTemplate.Economy
                         rollUp = null;
                         if (queuedChanges.Count > 0) Animate(queuedChanges.Dequeue(), owner);
                     });
+            }
+
+            /// <summary>Scales the chip up a little and back, restarting if it is already bouncing.</summary>
+            public void Bounce(GameObject owner)
+            {
+                bounce?.Kill();
+                var chip = Chip;
+                chip.localScale = Vector3.one;
+                bounce = DOTween.To(() => 1.18f, scale => chip.localScale = Vector3.one * scale, 1f, BounceSeconds).SetEase(Ease.OutBack).SetLink(owner);
             }
 
             /// <summary>Stops the current roll-up.</summary>

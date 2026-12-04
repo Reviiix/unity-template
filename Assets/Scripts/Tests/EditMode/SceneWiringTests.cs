@@ -89,6 +89,16 @@ namespace UnityTemplate.Tests
         }
 
         [Test]
+        public void CoinEffectsAreAssignedWithBothSprites()
+        {
+            var effects = new SerializedObject(FindInScene<UserInterfaceManager>()).FindProperty("coinEffects").objectReferenceValue as CoinEffects;
+            Assert.IsNotNull(effects, "UserInterfaceManager.coinEffects is not assigned.");
+            var serialized = new SerializedObject(effects);
+            Assert.IsNotNull(serialized.FindProperty("creditsSprite").objectReferenceValue, "CoinEffects.creditsSprite is not assigned.");
+            Assert.IsNotNull(serialized.FindProperty("premiumCreditsSprite").objectReferenceValue, "CoinEffects.premiumCreditsSprite is not assigned.");
+        }
+
+        [Test]
         public void EveryMenuIsAVariantOfTheMenuBase()
         {
             var userInterface = new SerializedObject(FindInScene<UserInterfaceManager>());

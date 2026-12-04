@@ -978,6 +978,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   buttonClick: {fileID: 8300000, guid: 119df94c2e114453fa654d37dca25d21, type: 3}
   menuMovement: {fileID: 8300000, guid: 006d2ed7051e743aaa5c4d6f80163461, type: 3}
+  coinBurst: {fileID: 8300000, guid: b506168ab534641338eb3c8488eefcdc, type: 3}
+  coinPickup: {fileID: 8300000, guid: 171d11a48e34143618742c59bc2a121f, type: 3}
 --- !u!82 &182879712
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1582,6 +1584,7 @@ RectTransform:
   - {fileID: 1413685601}
   - {fileID: 404254420}
   - {fileID: 8447601566899522674}
+  - {fileID: 1928176976}
   - {fileID: 2044023541}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3070,6 +3073,10 @@ MonoBehaviour:
     prefab: {fileID: 8770521175962974300, guid: 875522d60a99041f599a50112a7a70ca,
       type: 3}
     size: 1
+  - key: 2
+    prefab: {fileID: 9190170498492144455, guid: 6715fa62d7110409db1bc45355f366f7,
+      type: 3}
+    size: 24
 --- !u!1 &773248998
 GameObject:
   m_ObjectHideFlags: 0
@@ -3134,6 +3141,7 @@ MonoBehaviour:
   confirmationScreen: {fileID: 8447601566899522678}
   accessibilityPopUp: {fileID: 404254421}
   noticeToast: {fileID: 2044023542}
+  coinEffects: {fileID: 1928176977}
   firstOpenPopUp:
     m_AssetGUID: 44a931bb7562946378bb5b047e92020c
     m_SubObjectName: 
@@ -6565,6 +6573,92 @@ MonoBehaviour:
   dailyFreeCredits: 250
   hourlyFreeCredits: 50
   hourlyFreeCreditsInterval: 4
+--- !u!1001 &1928176975
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 349200000}
+    m_Modifications:
+    - target: {fileID: 2398382151519203220, guid: a9c0881cd2a4c4536812815ce04d1103,
+        type: 3}
+      propertyPath: m_Name
+      value: CoinEffects
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198362597117266813, guid: a9c0881cd2a4c4536812815ce04d1103,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198362597117266813, guid: a9c0881cd2a4c4536812815ce04d1103,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198362597117266813, guid: a9c0881cd2a4c4536812815ce04d1103,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198362597117266813, guid: a9c0881cd2a4c4536812815ce04d1103,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198362597117266813, guid: a9c0881cd2a4c4536812815ce04d1103,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198362597117266813, guid: a9c0881cd2a4c4536812815ce04d1103,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198362597117266813, guid: a9c0881cd2a4c4536812815ce04d1103,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198362597117266813, guid: a9c0881cd2a4c4536812815ce04d1103,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198362597117266813, guid: a9c0881cd2a4c4536812815ce04d1103,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198362597117266813, guid: a9c0881cd2a4c4536812815ce04d1103,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a9c0881cd2a4c4536812815ce04d1103, type: 3}
+--- !u!224 &1928176976 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3198362597117266813, guid: a9c0881cd2a4c4536812815ce04d1103,
+    type: 3}
+  m_PrefabInstance: {fileID: 1928176975}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1928176977 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 205049539308586837, guid: a9c0881cd2a4c4536812815ce04d1103,
+    type: 3}
+  m_PrefabInstance: {fileID: 1928176975}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb9b2bae1fc2445d985c6926b8931990, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityTemplate::UnityTemplate.UserInterface.CoinEffects
 --- !u!1 &1937695682
 GameObject:
   m_ObjectHideFlags: 0

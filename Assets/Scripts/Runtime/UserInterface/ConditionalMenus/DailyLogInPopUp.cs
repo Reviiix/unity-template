@@ -93,12 +93,16 @@ namespace UnityTemplate.UserInterface.ConditionalMenus
             RollUpWheelWin(payout, 0, CloseImmediately);
         }
 
-        /// <summary>Pays the streak bonus plus the wheel win once per day and returns the payout.</summary>
+        /// <summary>Pays the streak bonus plus the wheel win once per day, flying stars from the wheel win, and returns the payout.</summary>
         private int Claim()
         {
             var today = DateTime.Now;
             var payout = engagement.GetDailyBonusCredits(today) + wheelWinnings;
-            if (engagement.ClaimDailyBonus(today)) credits.Add(Currency.PremiumCredits, payout);
+            if (engagement.ClaimDailyBonus(today))
+            {
+                credits.Add(Currency.PremiumCredits, payout);
+                ServiceLocator.Get<UserInterfaceManager>().PlayRewardEffect(Currency.PremiumCredits, payout, (RectTransform)wheelWinDisplay.transform);
+            }
             return payout;
         }
 
