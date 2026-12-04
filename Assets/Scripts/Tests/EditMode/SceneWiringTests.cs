@@ -44,7 +44,7 @@ namespace UnityTemplate.Tests
         public void GameInitialiserReferencesAreAssigned()
         {
             var initialiser = new SerializedObject(FindInScene<GameInitialiser>());
-            foreach (var field in new[] { "objectPooler", "audioManager", "userInterfaceManager", "menuCamera", "stageCatalogue", "achievementCatalogue", "lightTheme", "darkTheme", "highContrastLightTheme", "highContrastDarkTheme" })
+            foreach (var field in new[] { "objectPooler", "audioManager", "userInterfaceManager", "menuCamera", "stageCatalogue", "achievementCatalogue", "lightTheme", "darkTheme", "highContrastLightTheme", "highContrastDarkTheme", "adsSettings" })
             {
                 Assert.IsNotNull(initialiser.FindProperty(field).objectReferenceValue, $"GameInitialiser.{field} is not assigned.");
             }
