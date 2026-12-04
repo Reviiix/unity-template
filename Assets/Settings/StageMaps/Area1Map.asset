@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09089a8d8813e404fa8e382ac53bb888, type: 3}
+  m_Name: Area1Map
+  m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Progression.StageMap
+  areaName: Green Hills
+  width: 1500
+  exitNode: 5
+  nodes:
+  - stage: 0
+    position: {x: 0.02, y: 0.55}
+    next: 01000000
+  - stage: 1
+    position: {x: 0.18, y: 0.55}
+    next: 0200000006000000
+  - stage: 2
+    position: {x: 0.38, y: 0.55}
+    next: 0300000004000000
+  - stage: 3
+    position: {x: 0.58, y: 0.1}
+    next: 05000000
+  - stage: 4
+    position: {x: 0.58, y: 0.95}
+    next: 05000000
+  - stage: 5
+    position: {x: 0.8, y: 0.55}
+    next: 
+  - stage: 6
+    position: {x: 0.3, y: 0.05}
+    next: 
