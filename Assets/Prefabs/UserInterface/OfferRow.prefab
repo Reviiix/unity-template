@@ -108,8 +108,8 @@ MonoBehaviour:
   m_Padding:
     m_Left: 32
     m_Right: 24
-    m_Top: 16
-    m_Bottom: 16
+    m_Top: 12
+    m_Bottom: 12
   m_ChildAlignment: 3
   m_Spacing: 24
   m_ChildForceExpandWidth: 0
@@ -133,9 +133,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
   m_IgnoreLayout: 0
   m_MinWidth: -1
-  m_MinHeight: 112
+  m_MinHeight: 96
   m_PreferredWidth: -1
-  m_PreferredHeight: 112
+  m_PreferredHeight: 96
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -562,6 +562,16 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3339663105045754943}
     m_Modifications:
+    - target: {fileID: 2156080694107624085, guid: e66cf840ec73a4015ba88b8723518e1e,
+        type: 3}
+      propertyPath: m_RaycastPadding.w
+      value: -8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2156080694107624085, guid: e66cf840ec73a4015ba88b8723518e1e,
+        type: 3}
+      propertyPath: m_RaycastPadding.y
+      value: -8
+      objectReference: {fileID: 0}
     - target: {fileID: 2800285133249394063, guid: e66cf840ec73a4015ba88b8723518e1e,
         type: 3}
       propertyPath: m_Name
@@ -717,9 +727,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
   m_IgnoreLayout: 0
   m_MinWidth: 260
-  m_MinHeight: 88
+  m_MinHeight: 72
   m_PreferredWidth: 260
-  m_PreferredHeight: 88
+  m_PreferredHeight: 72
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1

@@ -6,18 +6,20 @@ using UnityTemplate.Economy;
 
 namespace UnityTemplate.Ads
 {
-    /// <summary>Rewarded ads through LevelPlay: initialises the SDK (after Apple's tracking prompt on iOS), keeps one rewarded ad loaded and pays credits when the player finishes one. Does nothing while AdsSettings has ads off or no keys for this platform.</summary>
-    public sealed class AdsService : IDisposable
+    /// <summary>Rewarded ads through LevelPlay: initialises the SDK (after Apple's tracking prompt on iOS), keeps one rewarded ad loaded and pays credits when the player finishes one. Does nothing while AdsSettings has ads off or no keys for this platform, or once the player owns the remove-ads pass (saved).</summary>
+    public sealed class AdsService : IDisposable, ISaveable
     {
         private const float RetrySeconds = 30f;
         private readonly AdsSettings settings;
         private readonly CreditsService credits;
+        private readonly SaveService saveService;
         private LevelPlayRewardedAd rewardedAd;
         private bool isInitialising;
         private bool isDisposed;
 
-        public bool IsActive => settings != null && settings.IsReadyForThisPlatform;
-        public bool IsRewardedAdReady => rewardedAd != null && rewardedAd.IsAdReady();
+        public bool IsActive => settings != null && settings.IsReadyForThisPlatform && !IsAdFree;
+        public bool IsAdFree { get; private set; }
+        public bool IsRewardedAdReady => !IsAdFree && rewardedAd != null && rewardedAd.IsAdReady();
         public int RewardedAdCredits => settings != null ? settings.RewardedAdCredits : 0;
 
         /// <summary>Raised when a rewarded ad becomes ready or stops being ready, so buttons can follow.</summary>
@@ -27,10 +29,11 @@ namespace UnityTemplate.Ads
         public event Action<int> RewardPaid;
 
         /// <summary>Creates the service; nothing starts until Initialise.</summary>
-        public AdsService(AdsSettings settings, CreditsService credits)
+        public AdsService(AdsSettings settings, CreditsService credits, SaveService saveService)
         {
             this.settings = settings;
             this.credits = credits;
+            this.saveService = saveService;
         }
 
         /// <summary>Asks for tracking permission on iOS, then initialises LevelPlay; called once from GameInitialiser.Start, and does nothing while ads are off.</summary>
@@ -49,6 +52,31 @@ namespace UnityTemplate.Ads
             LevelPlay.OnInitSuccess += OnInitialised;
             LevelPlay.OnInitFailed += OnInitialiseFailed;
             LevelPlay.Init(settings.AppKey);
+        }
+
+        /// <summary>Turns ads off for good once the remove-ads pass is owned (or back on if a restore finds it isn't), and saves it.</summary>
+        public void SetAdFree(bool isAdFree)
+        {
+            if (isAdFree == IsAdFree)
+            {
+                return;
+            }
+            IsAdFree = isAdFree;
+            saveService?.Save();
+            AvailabilityChanged?.Invoke();
+        }
+
+        /// <summary>Restores whether the remove-ads pass is owned.</summary>
+        public void Load(SaveData data)
+        {
+            IsAdFree = data.adsRemoved;
+            AvailabilityChanged?.Invoke();
+        }
+
+        /// <summary>Writes whether the remove-ads pass is owned.</summary>
+        public void Save(SaveData data)
+        {
+            data.adsRemoved = IsAdFree;
         }
 
         /// <summary>Shows the loaded rewarded ad; returns false when none is ready.</summary>
