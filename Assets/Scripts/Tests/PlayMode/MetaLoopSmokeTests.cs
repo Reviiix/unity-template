@@ -158,6 +158,25 @@ namespace UnityTemplate.Tests.PlayMode
             yield return WaitUntil(() => Object.FindFirstObjectByType<FirstOpenPopUpMenu>() != null);
         }
 
+        /// <summary>Claims the Store's daily credits and checks they are paid once, after which the button counts down.</summary>
+        [UnityTest]
+        public IEnumerator StoreDailyCreditsPayOnceThenCountDown()
+        {
+            WriteSave(new SaveData { timesOpened = 3, firstOpenDateTicks = DateTime.Today.AddDays(-2).Ticks, lastDailyBonusDay = DayNumber(DateTime.Today) });
+            yield return LoadInitialisation();
+            FindLoadedButton("BTN_Store").onClick.Invoke();
+            var dailyRow = Object.FindObjectsByType<FreeCreditsOffer>(FindObjectsSortMode.None).Single(offer => offer.name == "ROW_DailyCredits");
+            var claim = FindButtonByName(dailyRow.gameObject, "BTN_Action");
+            yield return null;
+            Assert.IsTrue(claim.interactable);
+
+            claim.onClick.Invoke();
+
+            Assert.AreEqual(ServiceLocator.Get<FreeCreditsService>().DailyCredits, ServiceLocator.Get<CreditsService>().GetBalance(Currency.Credits));
+            Assert.IsFalse(claim.interactable);
+            StringAssert.Contains(":", claim.GetComponentInChildren<TMP_Text>().text, "The button should show the time until the next claim.");
+        }
+
         /// <summary>Starts the tutorial stage, presses BACK and checks that the stage unloads and the main menu shows again.</summary>
         [UnityTest]
         public IEnumerator BackLeavesTheStageForTheMainMenu()
