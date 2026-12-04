@@ -31,6 +31,10 @@ namespace UnityTemplate.Theming
         [Tooltip("The overlay behind popups and the pause screen (alpha included).")]
         [SerializeField] private Color dim = new(0f, 0f, 0f, 0.6f);
         [SerializeField] private Color starUnearned = Color.grey;
+        [Tooltip("Flying credits coins.")]
+        [SerializeField] private Color coin = new(0.95f, 0.72f, 0.02f);
+        [Tooltip("Flying premium-credits stars.")]
+        [SerializeField] private Color premiumCoin = new(0.55f, 0.36f, 0.96f);
 
         /// <summary>Returns this palette's colour for a ThemeColour.</summary>
         public Color Get(ThemeColour colour)
@@ -52,6 +56,8 @@ namespace UnityTemplate.Theming
                 ThemeColour.Danger => danger,
                 ThemeColour.Dim => dim,
                 ThemeColour.StarUnearned => starUnearned,
+                ThemeColour.Coin => coin,
+                ThemeColour.PremiumCoin => premiumCoin,
                 _ => throw new ArgumentOutOfRangeException(nameof(colour), colour, "ThemePalette has no field for this colour."),
             };
         }

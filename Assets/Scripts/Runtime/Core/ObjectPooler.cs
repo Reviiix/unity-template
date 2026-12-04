@@ -95,5 +95,6 @@ namespace UnityTemplate.Core
     {
         AudioSource = 0,
         AchievementPopUp = 1,
+        RewardCoin = 2,
     }
 }

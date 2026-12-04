@@ -12,6 +12,9 @@ namespace UnityTemplate.Core
 
         public long credits;
         public long premiumCredits;
+        public int lastDailyCreditsDay = -1;
+        public long lastHourlyCreditsTicks;
+        public bool adsRemoved;
 
         public long totalExperience;
 
@@ -36,6 +39,7 @@ namespace UnityTemplate.Core
         public bool boldText;
         public bool highContrast;
         public bool reduceMotion;
+        public bool effectsOff;
 
         public string[] unlockedAchievements = Array.Empty<string>();
     }

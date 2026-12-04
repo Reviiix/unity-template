@@ -44,7 +44,7 @@ namespace UnityTemplate.Tests
         public void GameInitialiserReferencesAreAssigned()
         {
             var initialiser = new SerializedObject(FindInScene<GameInitialiser>());
-            foreach (var field in new[] { "objectPooler", "audioManager", "userInterfaceManager", "menuCamera", "stageCatalogue", "achievementCatalogue", "lightTheme", "darkTheme", "highContrastLightTheme", "highContrastDarkTheme" })
+            foreach (var field in new[] { "objectPooler", "audioManager", "userInterfaceManager", "menuCamera", "stageCatalogue", "achievementCatalogue", "lightTheme", "darkTheme", "highContrastLightTheme", "highContrastDarkTheme", "adsSettings" })
             {
                 Assert.IsNotNull(initialiser.FindProperty(field).objectReferenceValue, $"GameInitialiser.{field} is not assigned.");
             }
@@ -86,6 +86,16 @@ namespace UnityTemplate.Tests
             var toast = new SerializedObject(FindInScene<UserInterfaceManager>()).FindProperty("noticeToast").objectReferenceValue as NoticeToast;
             Assert.IsNotNull(toast, "UserInterfaceManager.noticeToast is not assigned.");
             Assert.IsNotNull(new SerializedObject(toast).FindProperty("message").objectReferenceValue, "NoticeToast.message is not assigned.");
+        }
+
+        [Test]
+        public void CoinEffectsAreAssignedWithBothSprites()
+        {
+            var effects = new SerializedObject(FindInScene<UserInterfaceManager>()).FindProperty("coinEffects").objectReferenceValue as CoinEffects;
+            Assert.IsNotNull(effects, "UserInterfaceManager.coinEffects is not assigned.");
+            var serialized = new SerializedObject(effects);
+            Assert.IsNotNull(serialized.FindProperty("creditsSprite").objectReferenceValue, "CoinEffects.creditsSprite is not assigned.");
+            Assert.IsNotNull(serialized.FindProperty("premiumCreditsSprite").objectReferenceValue, "CoinEffects.premiumCreditsSprite is not assigned.");
         }
 
         [Test]

@@ -22,12 +22,35 @@ namespace UnityTemplate.Progression
             stageRatings = new int[catalogue.GetTotalStageCount()];
         }
 
-        /// <summary>Returns true for the first stage and for every stage whose previous stage has been rated, or for every stage when the catalogue unlocks them all.</summary>
+        /// <summary>Returns whether a stage can be played: on an area with a map, an area's start stage once the previous area is finished (always for the first area) and any other stage once a completed stage leads to it; on an area without one, its first stage once the previous area is finished and every other stage once the stage before it is rated; or every stage when the catalogue unlocks them all.</summary>
         public bool IsUnlocked(int group, int stage)
         {
-            if (catalogue.AllStagesUnlocked) return true;
-            var index = catalogue.GetStageIndex(group, stage);
-            return index == 0 || stageRatings[index - 1] > 0;
+            if (catalogue.AllStagesUnlocked)
+            {
+                return true;
+            }
+            var map = catalogue.GetMap(group);
+            if (map != null && map.TryGetNodeForStage(stage, out var node))
+            {
+                if (map.IsStartNode(node))
+                {
+                    return group == 0 || IsAreaFinished(group - 1);
+                }
+                return map.IsUnlocked(node, completed => GetRating(group, map.GetStage(completed)) > 0);
+            }
+            if (stage == 0)
+            {
+                return group == 0 || IsAreaFinished(group - 1);
+            }
+            return stageRatings[catalogue.GetStageIndex(group, stage) - 1] > 0;
+        }
+
+        /// <summary>True once an area's exit stage is completed: its map's exit node, or its last stage when it has no map.</summary>
+        public bool IsAreaFinished(int group)
+        {
+            var map = catalogue.GetMap(group);
+            var exitStage = map != null && map.NodeCount > 0 ? map.GetStage(map.ExitNode) : catalogue.GetStageCount(group) - 1;
+            return exitStage >= 0 && GetRating(group, exitStage) > 0;
         }
 
         /// <summary>Returns the stage CONTINUE should load: the first unlocked, unrated stage, or the last stage when all are rated.</summary>
@@ -39,7 +62,10 @@ namespace UnityTemplate.Progression
                 for (var stage = 0; stage < catalogue.GetStageCount(group); stage++)
                 {
                     lastStage = (group, stage);
-                    if (stageRatings[catalogue.GetStageIndex(group, stage)] == 0) return lastStage;
+                    if (stageRatings[catalogue.GetStageIndex(group, stage)] == 0 && IsUnlocked(group, stage))
+                    {
+                        return lastStage;
+                    }
                 }
             }
             return lastStage;
