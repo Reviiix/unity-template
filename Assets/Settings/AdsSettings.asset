@@ -18,5 +18,7 @@ MonoBehaviour:
   androidRewardedAdUnitId: 
   iosRewardedAdUnitId: 
   rewardedAdCredits: 100
+  removeAdsForSale: 0
+  removeAdsProductId: remove_ads
   trackingUsageDescription: Your data is used to show you more relevant ads, which
     keeps the game free to play.

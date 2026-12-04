@@ -14,6 +14,7 @@ namespace UnityTemplate.Core
         public long premiumCredits;
         public int lastDailyCreditsDay = -1;
         public long lastHourlyCreditsTicks;
+        public bool adsRemoved;
 
         public long totalExperience;
 

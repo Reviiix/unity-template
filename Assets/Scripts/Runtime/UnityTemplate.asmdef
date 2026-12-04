@@ -9,7 +9,8 @@
         "Unity.Services.Core",
         "Unity.Services.Authentication",
         "Unity.Services.RemoteConfig",
-        "Unity.LevelPlay"
+        "Unity.LevelPlay",
+        "Unity.Purchasing"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

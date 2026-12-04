@@ -167,6 +167,8 @@ namespace UnityTemplate.Tests.PlayMode
             yield return LoadInitialisation();
             FindLoadedButton("BTN_Store").onClick.Invoke();
             Assert.IsFalse(Object.FindObjectsByType<RewardedAdOffer>(FindObjectsInactive.Include, FindObjectsSortMode.None).Single().gameObject.activeSelf, "The watch-an-ad row should stay hidden while ads are off.");
+            Assert.IsFalse(Object.FindObjectsByType<RemoveAdsOffer>(FindObjectsInactive.Include, FindObjectsSortMode.None).Single().gameObject.activeSelf, "The remove-ads row should stay hidden while the pass is off.");
+            Assert.IsFalse(Object.FindObjectsByType<RestorePurchasesOffer>(FindObjectsInactive.Include, FindObjectsSortMode.None).Single().gameObject.activeSelf, "The restore row should stay hidden while the pass is off.");
             var dailyRow = Object.FindObjectsByType<FreeCreditsOffer>(FindObjectsSortMode.None).Single(offer => offer.name == "ROW_DailyCredits");
             var claim = FindButtonByName(dailyRow.gameObject, "BTN_Action");
             yield return null;

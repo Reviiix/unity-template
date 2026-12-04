@@ -8,7 +8,7 @@ using UnityTemplate.Economy;
 
 namespace UnityTemplate.UserInterface.MainMenus
 {
-    /// <summary>The Store's "watch an ad" row: shown only while ads are on, its button reads WATCH once a rewarded ad is loaded and pays credits (with flying coins) when the ad is finished.</summary>
+    /// <summary>The Store's "watch an ad" row: shown only while ads are on and the remove-ads pass isn't owned, its button reads WATCH once a rewarded ad is loaded and pays credits (with flying coins) when the ad is finished.</summary>
     public class RewardedAdOffer : MonoBehaviour
     {
         private const string WatchText = "WATCH";

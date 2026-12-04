@@ -54,6 +54,7 @@ namespace UnityTemplate.Core
         private EngagementService engagementService;
         private ScreenReaderService screenReader;
         private AdsService ads;
+        private AdPassService adPass;
 
         /// <summary>Creates, registers and initialises every service in order, then counts the app open.</summary>
         private void Awake()
@@ -64,7 +65,8 @@ namespace UnityTemplate.Core
             saveService = new SaveService(Application.persistentDataPath);
             var configuration = RemoteConfiguration.LoadCachedConfiguration();
             var credits = new CreditsService(saveService);
-            ads = new AdsService(adsSettings, credits);
+            ads = new AdsService(adsSettings, credits, saveService);
+            adPass = new AdPassService(adsSettings, ads);
             var freeCredits = new FreeCreditsService(saveService, credits, dailyFreeCredits, hourlyFreeCredits, TimeSpan.FromHours(hourlyFreeCreditsInterval));
             var experience = new ExperienceService(saveService, configuration.AmountOfExperienceLevels);
             var progress = new ProgressService(saveService, stageCatalogue);
@@ -74,7 +76,7 @@ namespace UnityTemplate.Core
             var theme = new ThemeService(lightTheme, darkTheme, highContrastLightTheme, highContrastDarkTheme, saveService, accessibility);
             var achievements = new AchievementService(saveService, credits, achievementCatalogue, configuration.DynamicAchievements, achievementsEnabled);
 
-            foreach (var saveable in new ISaveable[] { credits, freeCredits, experience, progress, engagementService, achievements, audioManager, accessibility, theme })
+            foreach (var saveable in new ISaveable[] { credits, freeCredits, ads, experience, progress, engagementService, achievements, audioManager, accessibility, theme })
             {
                 saveService.Register(saveable);
             }
@@ -86,6 +88,7 @@ namespace UnityTemplate.Core
             ServiceLocator.Register(credits);
             ServiceLocator.Register(freeCredits);
             ServiceLocator.Register(ads);
+            ServiceLocator.Register(adPass);
             ServiceLocator.Register(experience);
             ServiceLocator.Register(progress);
             ServiceLocator.Register(engagementService);
@@ -104,11 +107,12 @@ namespace UnityTemplate.Core
             engagementService.ResumeSession();
         }
 
-        /// <summary>Starts the background Remote Config fetch and the ads (if enabled), and shows the start-up popups.</summary>
+        /// <summary>Starts the background Remote Config fetch, the ads and the ad pass store (if enabled), and shows the start-up popups.</summary>
         private async void Start()
         {
             RemoteConfiguration.FetchForNextLaunchAsync();
             ads.Initialise();
+            adPass.Initialise();
             await userInterfaceManager.ShowStartUpPopUpsAsync(dailyBonusEnabled);
         }
 
@@ -147,6 +151,7 @@ namespace UnityTemplate.Core
         {
             screenReader?.Dispose();
             ads?.Dispose();
+            adPass?.Dispose();
             ServiceLocator.Reset();
         }
     }
