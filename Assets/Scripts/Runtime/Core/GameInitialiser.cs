@@ -1,6 +1,7 @@
 using System;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 using UnityTemplate.Accessibility;
 using UnityTemplate.Achievements;
@@ -19,6 +20,7 @@ namespace UnityTemplate.Core
     {
         private const int TweenCapacity = 200;
         private const int SequenceCapacity = 20;
+        private const string InitialisationScene = "Initialisation";
 
         [Header("Scene objects")]
         [FormerlySerializedAs("objectPool")] [SerializeField] private ObjectPooler objectPooler;
@@ -74,6 +76,7 @@ namespace UnityTemplate.Core
             ServiceLocator.Register(progress);
             ServiceLocator.Register(engagementService);
             ServiceLocator.Register(achievements);
+            ServiceLocator.Register(this);
             ServiceLocator.Register(objectPooler);
             ServiceLocator.Register(audioManager);
             ServiceLocator.Register(userInterfaceManager);
@@ -92,6 +95,15 @@ namespace UnityTemplate.Core
         {
             RemoteConfiguration.FetchForNextLaunchAsync();
             await userInterfaceManager.ShowStartUpPopUpsAsync(dailyBonusEnabled);
+        }
+
+        /// <summary>Restarts the game as if it had just been launched: destroys the boot objects, and with them every service, then loads the boot scene again.</summary>
+        public void Restart()
+        {
+            DOTween.KillAll();
+            Destroy(userInterfaceManager.transform.root.gameObject);
+            Destroy(transform.root.gameObject);
+            SceneManager.LoadScene(InitialisationScene);
         }
 
         /// <summary>Saves and pauses the play-time clock when the app goes to the background, and resumes it on return.</summary>
