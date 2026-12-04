@@ -1,11 +1,10 @@
 {
   "dependencies": {
     "com.google.external-dependency-manager": {
-      "version": "1.2.190",
+      "version": "file:com.google.external-dependency-manager",
       "depth": 0,
-      "source": "registry",
-      "dependencies": {},
-      "url": "https://package.openupm.com"
+      "source": "embedded",
+      "dependencies": {}
     },
     "com.google.play.games": {
       "version": "2.3.0",
@@ -43,6 +42,15 @@
       "depth": 1,
       "source": "builtin",
       "dependencies": {}
+    },
+    "com.unity.external-dependency-manager": {
+      "version": "2.1.1",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {
+        "com.unity.modules.uielements": "1.0.0"
+      },
+      "url": "https://packages.unity.com"
     },
     "com.unity.ide.rider": {
       "version": "3.1.0",
