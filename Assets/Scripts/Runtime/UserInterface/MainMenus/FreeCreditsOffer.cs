@@ -21,9 +21,6 @@ namespace UnityTemplate.UserInterface.MainMenus
         private readonly WaitForSecondsRealtime oneSecond = new(1);
         private FreeCreditsService freeCredits;
 
-        /// <summary>Raised with the button after a claim pays out, so effects can start from it.</summary>
-        public event Action<RectTransform> Claimed;
-
         /// <summary>Wires the claim button.</summary>
         private void Awake()
         {
@@ -90,14 +87,15 @@ namespace UnityTemplate.UserInterface.MainMenus
             claimLabel.SetText(textBuilder);
         }
 
-        /// <summary>Claims the credits and refreshes the button.</summary>
+        /// <summary>Claims the credits, flies coins from the button to the balance and refreshes the button.</summary>
         private void Claim()
         {
             var now = DateTime.Now;
             var isPaid = kind == FreeCreditsKind.Daily ? freeCredits.ClaimDaily(now) : freeCredits.ClaimHourly(now);
             if (isPaid)
             {
-                Claimed?.Invoke((RectTransform)claimButton.transform);
+                var amount = kind == FreeCreditsKind.Daily ? freeCredits.DailyCredits : freeCredits.HourlyCredits;
+                ServiceLocator.Get<UserInterfaceManager>().PlayRewardEffect(Currency.Credits, amount, (RectTransform)claimButton.transform);
             }
             Refresh();
         }

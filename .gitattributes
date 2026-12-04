@@ -51,6 +51,9 @@ Assets/Graphics/SocialNetworkIcons.png -filter binary
 Assets/Graphics/VolumeIcons.psd -filter binary
 Assets/Graphics/Wheel.png -filter binary
 Assets/Graphics/CodeLinkIcon.png -filter binary
+Assets/Graphics/Coin.png -filter binary
+Assets/Audio/CoinPickup.wav -filter binary
+Assets/Audio/CoinBurst.wav -filter binary
 
 # Other binaries stay in git.
 *.dll  binary

@@ -158,7 +158,7 @@ namespace UnityTemplate.Tests.PlayMode
             yield return WaitUntil(() => Object.FindFirstObjectByType<FirstOpenPopUpMenu>() != null);
         }
 
-        /// <summary>Claims the Store's daily credits and checks they are paid once, after which the button counts down.</summary>
+        /// <summary>Claims the Store's daily credits and checks they are paid once, after which the button counts down; coins fly to the balance and land, and none fly with effects off.</summary>
         [UnityTest]
         public IEnumerator StoreDailyCreditsPayOnceThenCountDown()
         {
@@ -175,6 +175,14 @@ namespace UnityTemplate.Tests.PlayMode
             Assert.AreEqual(ServiceLocator.Get<FreeCreditsService>().DailyCredits, ServiceLocator.Get<CreditsService>().GetBalance(Currency.Credits));
             Assert.IsFalse(claim.interactable);
             StringAssert.Contains(":", claim.GetComponentInChildren<TMP_Text>().text, "The button should show the time until the next claim.");
+
+            var effects = Object.FindFirstObjectByType<CoinEffects>();
+            Assert.Greater(effects.transform.childCount, 0, "No coins flew from the claim button.");
+            yield return WaitUntil(() => effects.transform.childCount == 0, 5);
+
+            ServiceLocator.Get<AccessibilityService>().SetEffectsOn(false);
+            ServiceLocator.Get<FreeCreditsService>().ClaimHourly(DateTime.Now);
+            Assert.IsFalse(ServiceLocator.Get<UserInterfaceManager>().PlayRewardEffect(Currency.Credits, 50, claim.transform as RectTransform), "Coins flew with effects off.");
         }
 
         /// <summary>Starts the tutorial stage, presses BACK and checks that the stage unloads and the main menu shows again.</summary>
