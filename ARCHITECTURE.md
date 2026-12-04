@@ -30,6 +30,7 @@ Because all of this happens in `Awake`, every other component can resolve servic
 | `FreeCreditsService` | C# | The Store's free credits: daily (once per calendar day) and hourly (once per interval); moving the clock back never pays early | last claim times | - |
 | `AdsService` | C# | Rewarded ads through LevelPlay (Unity's ad mediation); off until `Assets/Settings/AdsSettings.asset` is enabled with keys; asks for App Tracking Transparency first on iOS | - | `AvailabilityChanged`, `RewardPaid` |
 | `AdPassService` | C# | The remove-ads pass (Unity IAP non-consumable): connects the store, fetches the product and past purchases, grants and confirms orders, restores on request; off until on sale in `AdsSettings` | via `AdsService` (`adsRemoved`) | `Changed` |
+| `PlayGamesAchievements` | C# | Android only: signs in to Google Play Games and reports unlocked achievements that have a Google Play id; off until enabled on `GameInitialiser` | - | - |
 | `ExperienceService` | C# | Experience and level (table precomputed once) | total experience | `ExperienceChanged`, `LevelChanged` |
 | `ProgressService` | C# | Stage ratings, unlocks, CONTINUE target, high score | ratings, high score | - |
 | `EngagementService` | C# | App opens, play time, the welcome reward, daily bonus and streak, anniversaries | yes | - |

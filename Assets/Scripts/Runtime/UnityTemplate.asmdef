@@ -10,7 +10,8 @@
         "Unity.Services.Authentication",
         "Unity.Services.RemoteConfig",
         "Unity.LevelPlay",
-        "Unity.Purchasing"
+        "Unity.Purchasing",
+        "Google.Play.Games"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
