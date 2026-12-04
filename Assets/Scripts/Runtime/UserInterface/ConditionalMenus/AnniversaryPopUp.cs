@@ -38,7 +38,7 @@ namespace UnityTemplate.UserInterface.ConditionalMenus
                 .ToString();
         }
 
-        /// <summary>Pays the reward once and hides the popup.</summary>
+        /// <summary>Pays the reward once, flying coins from CLAIM, and hides the popup.</summary>
         private void ClaimAndClose()
         {
             if (engagement.ClaimAnniversary(DateTime.Now))
@@ -46,6 +46,10 @@ namespace UnityTemplate.UserInterface.ConditionalMenus
                 var credits = ServiceLocator.Get<CreditsService>();
                 credits.Add(Currency.Credits, rewardCredits);
                 credits.Add(Currency.PremiumCredits, rewardPremiumCredits);
+                var userInterface = ServiceLocator.Get<UserInterfaceManager>();
+                var source = (RectTransform)claimRewardButton.transform;
+                userInterface.PlayRewardEffect(Currency.Credits, rewardCredits, source);
+                userInterface.PlayRewardEffect(Currency.PremiumCredits, rewardPremiumCredits, source);
             }
             CloseImmediately();
         }

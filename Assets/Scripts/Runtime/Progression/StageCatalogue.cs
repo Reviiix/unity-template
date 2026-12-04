@@ -4,7 +4,7 @@ using UnityEngine.AddressableAssets;
 
 namespace UnityTemplate.Progression
 {
-    /// <summary>Designer-editable list of stage groups with each stage's Addressable scene and optional name; an empty scene slot shows as a locked stage.</summary>
+    /// <summary>Designer-editable list of stage groups (areas) with each stage's Addressable scene, optional name and optional StageMap; an empty scene slot shows as a locked stage.</summary>
     [CreateAssetMenu(fileName = "StageCatalogue", menuName = "Unity Template/Stage Catalogue")]
     public class StageCatalogue : ScriptableObject
     {
@@ -50,6 +50,12 @@ namespace UnityTemplate.Progression
             return names != null && stage < names.Length && !string.IsNullOrWhiteSpace(names[stage]) ? names[stage] : null;
         }
 
+        /// <summary>Returns the group's map, or null when it has none (the stage selection screen then lays its stages out in a line).</summary>
+        public StageMap GetMap(int group)
+        {
+            return groups[group].map;
+        }
+
         /// <summary>Returns true when a scene is assigned to the stage, so it can be loaded.</summary>
         public bool HasScene(int group, int stage)
         {
@@ -63,6 +69,8 @@ namespace UnityTemplate.Progression
             public AssetReference[] scenes;
             [Tooltip("Optional button labels, one per scene slot; empty entries show group-stage.")]
             public string[] names;
+            [Tooltip("Optional map of this area: stage positions and the paths between them, which also decide unlocks. Without one, stages unlock in order.")]
+            public StageMap map;
         }
     }
 }

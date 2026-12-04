@@ -5,6 +5,7 @@ using UnityEngine.AddressableAssets;
 using UnityEngine.UI;
 using UnityTemplate.Accessibility;
 using UnityTemplate.Core;
+using UnityTemplate.Economy;
 using UnityTemplate.Engagement;
 using UnityTemplate.Progression;
 using UnityTemplate.UserInterface.ConditionalMenus;
@@ -33,6 +34,7 @@ namespace UnityTemplate.UserInterface
         [SerializeField] private ConfirmationPopUp confirmationScreen;
         [SerializeField] private AccessibilityPopUp accessibilityPopUp;
         [SerializeField] private NoticeToast noticeToast;
+        [SerializeField] private CoinEffects coinEffects;
         [SerializeField] private AssetReferenceGameObject firstOpenPopUp;
         [SerializeField] private AssetReferenceGameObject dailyLogInPopUp;
         [SerializeField] private AssetReferenceGameObject anniversaryPopUp;
@@ -74,6 +76,7 @@ namespace UnityTemplate.UserInterface
             menuBackdrop = MenuBackdrop();
             returnToMainMenuButton.onClick.AddListener(PressBack);
             mainMenu.Initialise(() => ShowMenu(stageSelectionMenu), () => ShowMenu(statisticsMenu), () => ShowMenu(settingsMenu), () => ShowMenu(storeMenu));
+            coinEffects.Initialise();
             stageSelectionMenu.Initialise();
             statisticsMenu.Initialise();
             settingsMenu.Initialise(this);
@@ -110,7 +113,13 @@ namespace UnityTemplate.UserInterface
             screenReader.Announce(text);
         }
 
-        /// <summary>Opens a popup that already lives in the scene and waits until it has closed.</summary>
+        /// <summary>Flies reward coins from a source (a button, a popup's text) to the balance chip on screen, if effects are on; returns whether they played.</summary>
+        public bool PlayRewardEffect(Currency currency, long amount, RectTransform source)
+        {
+            return coinEffects.Play(currency, amount, source);
+        }
+
+        /// <summary>Opens a popup that already lives in the scene and waits until it has closed; does nothing more if the user interface was destroyed meanwhile, as on a restart.</summary>
         public async Awaitable OpenPopUpAsync(PopUpWindow popUp)
         {
             var closed = new AwaitableCompletionSource();
@@ -120,6 +129,10 @@ namespace UnityTemplate.UserInterface
             popUp.Open();
             ReportScreenToScreenReader();
             await closed.Awaitable;
+            if (this == null)
+            {
+                return;
+            }
             popUp.Closed -= OnClosed;
             openPopUps.Remove(popUp);
             ReportScreenToScreenReader();

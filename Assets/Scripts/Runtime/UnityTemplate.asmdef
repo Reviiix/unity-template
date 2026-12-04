@@ -8,7 +8,10 @@
         "UnityEngine.UI",
         "Unity.Services.Core",
         "Unity.Services.Authentication",
-        "Unity.Services.RemoteConfig"
+        "Unity.Services.RemoteConfig",
+        "Unity.LevelPlay",
+        "Unity.Purchasing",
+        "Google.Play.Games"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
@@ -17,6 +20,12 @@
     "precompiledReferences": [],
     "autoReferenced": true,
     "defineConstraints": [],
-    "versionDefines": [],
+    "versionDefines": [
+        {
+            "name": "com.google.firebase.remote-config",
+            "expression": "",
+            "define": "FIREBASE_REMOTE_CONFIG"
+        }
+    ],
     "noEngineReferences": false
 }

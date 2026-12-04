@@ -1,8 +1,10 @@
 using System;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 using UnityTemplate.Accessibility;
+using UnityTemplate.Ads;
 using UnityTemplate.Achievements;
 using UnityTemplate.Audio;
 using UnityTemplate.Economy;
@@ -19,6 +21,7 @@ namespace UnityTemplate.Core
     {
         private const int TweenCapacity = 200;
         private const int SequenceCapacity = 20;
+        private const string InitialisationScene = "Initialisation";
 
         [Header("Scene objects")]
         [FormerlySerializedAs("objectPool")] [SerializeField] private ObjectPooler objectPooler;
@@ -33,15 +36,30 @@ namespace UnityTemplate.Core
         [SerializeField] private ThemePalette darkTheme;
         [SerializeField] private ThemePalette highContrastLightTheme;
         [SerializeField] private ThemePalette highContrastDarkTheme;
+        [Tooltip("LevelPlay ads; off until enabled with keys in the asset.")]
+        [SerializeField] private AdsSettings adsSettings;
 
         [Header("Features")]
+        [Tooltip("Where the game configuration (levels, holiday, dynamic achievements) comes from. Firebase needs Tools > Firebase > Install Remote Config and the game's Firebase config files.")]
+        [SerializeField] private RemoteConfigSource remoteConfigSource = RemoteConfigSource.UnityRemoteConfig;
         [SerializeField] private bool achievementsEnabled;
         [SerializeField] private bool dailyBonusEnabled = true;
+        [Tooltip("Report achievements to Google Play Games on Android. Needs Window > Google Play Games > Setup and the ids in the AchievementCatalogue.")]
+        [SerializeField] private bool playGamesEnabled;
         [SerializeField] private int targetFrameRate = 60;
+
+        [Header("Free credits (Store)")]
+        [SerializeField] private int dailyFreeCredits = 250;
+        [SerializeField] private int hourlyFreeCredits = 50;
+        [Tooltip("Hours between claims of the hourly free credits.")]
+        [SerializeField] private float hourlyFreeCreditsInterval = 4;
 
         private SaveService saveService;
         private EngagementService engagementService;
         private ScreenReaderService screenReader;
+        private AdsService ads;
+        private AdPassService adPass;
+        private PlayGamesAchievements playGames;
 
         /// <summary>Creates, registers and initialises every service in order, then counts the app open.</summary>
         private void Awake()
@@ -50,8 +68,11 @@ namespace UnityTemplate.Core
             DOTween.Init(recycleAllByDefault: false, useSafeMode: true, logBehaviour: LogBehaviour.ErrorsOnly).SetCapacity(TweenCapacity, SequenceCapacity);
 
             saveService = new SaveService(Application.persistentDataPath);
-            var configuration = RemoteConfiguration.LoadCachedConfiguration();
+            var configuration = RemoteConfiguration.LoadCachedConfiguration(remoteConfigSource);
             var credits = new CreditsService(saveService);
+            ads = new AdsService(adsSettings, credits, saveService);
+            adPass = new AdPassService(adsSettings, ads);
+            var freeCredits = new FreeCreditsService(saveService, credits, dailyFreeCredits, hourlyFreeCredits, TimeSpan.FromHours(hourlyFreeCreditsInterval));
             var experience = new ExperienceService(saveService, configuration.AmountOfExperienceLevels);
             var progress = new ProgressService(saveService, stageCatalogue);
             engagementService = new EngagementService(saveService, () => Time.realtimeSinceStartupAsDouble);
@@ -59,8 +80,9 @@ namespace UnityTemplate.Core
             screenReader = new ScreenReaderService();
             var theme = new ThemeService(lightTheme, darkTheme, highContrastLightTheme, highContrastDarkTheme, saveService, accessibility);
             var achievements = new AchievementService(saveService, credits, achievementCatalogue, configuration.DynamicAchievements, achievementsEnabled);
+            playGames = new PlayGamesAchievements(achievements, achievementCatalogue, playGamesEnabled);
 
-            foreach (var saveable in new ISaveable[] { credits, experience, progress, engagementService, achievements, audioManager, accessibility, theme })
+            foreach (var saveable in new ISaveable[] { credits, freeCredits, ads, experience, progress, engagementService, achievements, audioManager, accessibility, theme })
             {
                 saveService.Register(saveable);
             }
@@ -70,10 +92,15 @@ namespace UnityTemplate.Core
             ServiceLocator.Register(screenReader);
             ServiceLocator.Register(theme);
             ServiceLocator.Register(credits);
+            ServiceLocator.Register(freeCredits);
+            ServiceLocator.Register(ads);
+            ServiceLocator.Register(adPass);
             ServiceLocator.Register(experience);
             ServiceLocator.Register(progress);
             ServiceLocator.Register(engagementService);
             ServiceLocator.Register(achievements);
+            ServiceLocator.Register(playGames);
+            ServiceLocator.Register(this);
             ServiceLocator.Register(objectPooler);
             ServiceLocator.Register(audioManager);
             ServiceLocator.Register(userInterfaceManager);
@@ -87,11 +114,23 @@ namespace UnityTemplate.Core
             engagementService.ResumeSession();
         }
 
-        /// <summary>Starts the background Remote Config fetch and shows the start-up popups.</summary>
+        /// <summary>Starts the background Remote Config fetch, the ads, the ad pass store and Play Games (if enabled), and shows the start-up popups.</summary>
         private async void Start()
         {
-            RemoteConfiguration.FetchForNextLaunchAsync();
+            RemoteConfiguration.FetchForNextLaunch(remoteConfigSource);
+            ads.Initialise();
+            adPass.Initialise();
+            playGames.Initialise();
             await userInterfaceManager.ShowStartUpPopUpsAsync(dailyBonusEnabled);
+        }
+
+        /// <summary>Restarts the game as if it had just been launched: destroys the boot objects, and with them every service, then loads the boot scene again.</summary>
+        public void Restart()
+        {
+            DOTween.KillAll();
+            Destroy(userInterfaceManager.transform.root.gameObject);
+            Destroy(transform.root.gameObject);
+            SceneManager.LoadScene(InitialisationScene);
         }
 
         /// <summary>Saves and pauses the play-time clock when the app goes to the background, and resumes it on return.</summary>
@@ -119,6 +158,9 @@ namespace UnityTemplate.Core
         private void OnDestroy()
         {
             screenReader?.Dispose();
+            ads?.Dispose();
+            adPass?.Dispose();
+            playGames?.Dispose();
             ServiceLocator.Reset();
         }
     }

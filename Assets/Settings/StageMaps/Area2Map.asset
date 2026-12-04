@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09089a8d8813e404fa8e382ac53bb888, type: 3}
+  m_Name: Area2Map
+  m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Progression.StageMap
+  areaName: Crystal Caves
+  width: 1500
+  exitNode: 6
+  nodes:
+  - stage: 0
+    position: {x: 0.02, y: 0.5}
+    next: 0100000002000000
+  - stage: 1
+    position: {x: 0.2, y: 0.1}
+    next: 03000000
+  - stage: 2
+    position: {x: 0.2, y: 0.9}
+    next: 0400000005000000
+  - stage: 3
+    position: {x: 0.42, y: 0.1}
+    next: 05000000
+  - stage: 4
+    position: {x: 0.42, y: 0.95}
+    next: 
+  - stage: 5
+    position: {x: 0.64, y: 0.5}
+    next: 06000000
+  - stage: 6
+    position: {x: 0.9, y: 0.5}
+    next: 
