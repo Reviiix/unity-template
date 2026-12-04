@@ -36,6 +36,7 @@ namespace UnityTemplate.Core
         public bool boldText;
         public bool highContrast;
         public bool reduceMotion;
+        public bool effectsOff;
 
         public string[] unlockedAchievements = Array.Empty<string>();
     }
