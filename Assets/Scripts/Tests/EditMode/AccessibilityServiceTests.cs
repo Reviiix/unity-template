@@ -66,6 +66,25 @@ namespace UnityTemplate.Tests
         }
 
         [Test]
+        public void EffectsAreOnByDefaultAndTurningThemOffStopsMotionAndIsSaved()
+        {
+            var accessibility = new AccessibilityService(null, DefaultDevice);
+            accessibility.Load(new SaveData { accessibilitySaved = true });
+            Assert.IsTrue(accessibility.AreEffectsOn, "A save from before the EFFECTS switch should keep effects on.");
+
+            accessibility.SetEffectsOn(false);
+            Assert.IsTrue(accessibility.IsMotionOff);
+            Assert.IsFalse(accessibility.IsReducedMotion, "EFFECTS doesn't change the REDUCE MOTION setting itself.");
+            Assert.AreEqual(0, accessibility.MotionSeconds(0.87f));
+            var data = new SaveData();
+            accessibility.Save(data);
+
+            var reloaded = new AccessibilityService(null, DefaultDevice);
+            reloaded.Load(data);
+            Assert.IsFalse(reloaded.AreEffectsOn);
+        }
+
+        [Test]
         public void ReducedMotionRemovesAnimationTime()
         {
             var accessibility = new AccessibilityService(null, DefaultDevice);

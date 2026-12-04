@@ -77,3 +77,10 @@ mono_crash.*.json
 /[Aa]ssets/AddressableAssetsData/iOS*
 /[Aa]ssets/AddressableAssetsData/WebGL*
 /[Aa]ssets/AddressableAssetsData/Standalone*
+
+# Temporary files from Android builds.
+/.utmp/
+
+# LevelPlay's version cache, rewritten whenever the Editor opens.
+/Assets/LevelPlay/Editor/LevelPlayVersions.json
+/Assets/LevelPlay/Editor/LevelPlayVersions.json.meta

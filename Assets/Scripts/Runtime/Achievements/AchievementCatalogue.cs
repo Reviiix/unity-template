@@ -15,7 +15,7 @@ namespace UnityTemplate.Achievements
         public AssetReferenceSprite DynamicAchievementIcon => dynamicAchievementIcon;
     }
 
-    /// <summary>One permanent achievement as authored in the AchievementCatalogue asset.</summary>
+    /// <summary>One permanent achievement as authored in the AchievementCatalogue asset, with its optional Google Play Games id.</summary>
     [Serializable]
     public struct AchievementDefinition
     {
@@ -23,5 +23,7 @@ namespace UnityTemplate.Achievements
         public string description;
         public int reward;
         public AssetReferenceSprite icon;
+        [Tooltip("The achievement's id in Google Play Console (Play Games Services > Achievements); leave empty to keep it in the game only.")]
+        public string googlePlayId;
     }
 }
