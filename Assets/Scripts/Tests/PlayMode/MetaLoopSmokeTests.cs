@@ -166,6 +166,7 @@ namespace UnityTemplate.Tests.PlayMode
             WriteSave(new SaveData { timesOpened = 3, firstOpenDateTicks = DateTime.Today.AddDays(-2).Ticks, lastDailyBonusDay = DayNumber(DateTime.Today) });
             yield return LoadInitialisation();
             FindLoadedButton("BTN_Store").onClick.Invoke();
+            Assert.IsFalse(Object.FindObjectsByType<RewardedAdOffer>(FindObjectsInactive.Include, FindObjectsSortMode.None).Single().gameObject.activeSelf, "The watch-an-ad row should stay hidden while ads are off.");
             var dailyRow = Object.FindObjectsByType<FreeCreditsOffer>(FindObjectsSortMode.None).Single(offer => offer.name == "ROW_DailyCredits");
             var claim = FindButtonByName(dailyRow.gameObject, "BTN_Action");
             yield return null;
