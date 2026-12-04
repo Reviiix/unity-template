@@ -40,6 +40,8 @@ namespace UnityTemplate.Core
         [SerializeField] private AdsSettings adsSettings;
 
         [Header("Features")]
+        [Tooltip("Where the game configuration (levels, holiday, dynamic achievements) comes from. Firebase needs Tools > Firebase > Install Remote Config and the game's Firebase config files.")]
+        [SerializeField] private RemoteConfigSource remoteConfigSource = RemoteConfigSource.UnityRemoteConfig;
         [SerializeField] private bool achievementsEnabled;
         [SerializeField] private bool dailyBonusEnabled = true;
         [Tooltip("Report achievements to Google Play Games on Android. Needs Window > Google Play Games > Setup and the ids in the AchievementCatalogue.")]
@@ -66,7 +68,7 @@ namespace UnityTemplate.Core
             DOTween.Init(recycleAllByDefault: false, useSafeMode: true, logBehaviour: LogBehaviour.ErrorsOnly).SetCapacity(TweenCapacity, SequenceCapacity);
 
             saveService = new SaveService(Application.persistentDataPath);
-            var configuration = RemoteConfiguration.LoadCachedConfiguration();
+            var configuration = RemoteConfiguration.LoadCachedConfiguration(remoteConfigSource);
             var credits = new CreditsService(saveService);
             ads = new AdsService(adsSettings, credits, saveService);
             adPass = new AdPassService(adsSettings, ads);
@@ -115,7 +117,7 @@ namespace UnityTemplate.Core
         /// <summary>Starts the background Remote Config fetch, the ads, the ad pass store and Play Games (if enabled), and shows the start-up popups.</summary>
         private async void Start()
         {
-            RemoteConfiguration.FetchForNextLaunchAsync();
+            RemoteConfiguration.FetchForNextLaunch(remoteConfigSource);
             ads.Initialise();
             adPass.Initialise();
             playGames.Initialise();
