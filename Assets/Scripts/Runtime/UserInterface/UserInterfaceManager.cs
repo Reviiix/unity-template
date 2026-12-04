@@ -110,7 +110,7 @@ namespace UnityTemplate.UserInterface
             screenReader.Announce(text);
         }
 
-        /// <summary>Opens a popup that already lives in the scene and waits until it has closed.</summary>
+        /// <summary>Opens a popup that already lives in the scene and waits until it has closed; does nothing more if the user interface was destroyed meanwhile, as on a restart.</summary>
         public async Awaitable OpenPopUpAsync(PopUpWindow popUp)
         {
             var closed = new AwaitableCompletionSource();
@@ -120,6 +120,10 @@ namespace UnityTemplate.UserInterface
             popUp.Open();
             ReportScreenToScreenReader();
             await closed.Awaitable;
+            if (this == null)
+            {
+                return;
+            }
             popUp.Closed -= OnClosed;
             openPopUps.Remove(popUp);
             ReportScreenToScreenReader();
