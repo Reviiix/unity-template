@@ -6,7 +6,7 @@ using UnityTemplate.UserInterface.Kit;
 
 namespace UnityTemplate.UserInterface.MainMenus
 {
-    /// <summary>The settings menu: the dark mode switch, the ACCESSIBILITY button, which opens the accessibility options, and the RESET ALL button, which deletes the save after a confirmation.</summary>
+    /// <summary>The settings menu: the dark mode switch, the ACCESSIBILITY button, which opens the accessibility options, and the RESET ALL button, which deletes the save and restarts the game after a confirmation.</summary>
     public class SettingsMenu : MenuBase
     {
         [SerializeField] private ToggleSwitch darkModeSwitch;
@@ -45,12 +45,17 @@ namespace UnityTemplate.UserInterface.MainMenus
             await userInterface.OpenPopUpAsync(userInterface.AccessibilityPopUp);
         }
 
-        /// <summary>Asks for confirmation and, on YES, deletes the save and resets the game.</summary>
+        /// <summary>Asks for confirmation and, on YES, deletes the save and restarts the game as if freshly installed.</summary>
         private async void DeleteAllDataPressed()
         {
             var confirmation = userInterface.ConfirmationScreen;
             await userInterface.OpenPopUpAsync(confirmation);
-            if (confirmation.Confirmed) ServiceLocator.Get<SaveService>().DeleteAll();
+            if (!confirmation.Confirmed)
+            {
+                return;
+            }
+            ServiceLocator.Get<SaveService>().DeleteAll();
+            ServiceLocator.Get<GameInitialiser>().Restart();
         }
     }
 }

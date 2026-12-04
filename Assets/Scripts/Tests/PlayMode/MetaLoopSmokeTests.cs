@@ -137,6 +137,27 @@ namespace UnityTemplate.Tests.PlayMode
             Assert.AreEqual(TutorialStageScene, SceneManager.GetActiveScene().name);
         }
 
+        /// <summary>Confirms RESET ALL and checks that the save is wiped and the game boots again as a first launch, with the welcome popup.</summary>
+        [UnityTest]
+        public IEnumerator ResetAllDeletesTheSaveAndRestartsTheGame()
+        {
+            WriteSave(new SaveData { timesOpened = 3, credits = 500, firstOpenDateTicks = DateTime.Today.AddDays(-2).Ticks, lastDailyBonusDay = DayNumber(DateTime.Today) });
+            yield return LoadInitialisation();
+            var firstBoot = Object.FindFirstObjectByType<GameInitialiser>();
+            Assert.AreEqual(500, ServiceLocator.Get<CreditsService>().GetBalance(Currency.Credits));
+
+            FindLoadedButton("BTN_Settings").onClick.Invoke();
+            FindLoadedButton("BTN_DeleteAllData").onClick.Invoke();
+            var confirmation = default(ConfirmationPopUp);
+            yield return WaitUntil(() => (confirmation = Object.FindFirstObjectByType<ConfirmationPopUp>()) != null && confirmation.State == PopUpState.Open);
+            FindButtonByName(confirmation.gameObject, "BTN_Yes").onClick.Invoke();
+
+            yield return WaitUntil(() => firstBoot == null && ServiceLocator.TryGet<EngagementService>(out _));
+            Assert.AreEqual(0, ServiceLocator.Get<CreditsService>().GetBalance(Currency.Credits));
+            Assert.AreEqual(1, ServiceLocator.Get<EngagementService>().TimesOpened, "The restart should count as a first launch.");
+            yield return WaitUntil(() => Object.FindFirstObjectByType<FirstOpenPopUpMenu>() != null);
+        }
+
         /// <summary>Starts the tutorial stage, presses BACK and checks that the stage unloads and the main menu shows again.</summary>
         [UnityTest]
         public IEnumerator BackLeavesTheStageForTheMainMenu()

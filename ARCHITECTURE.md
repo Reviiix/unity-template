@@ -52,7 +52,7 @@ Rules:
 - Writes go to `save.json.tmp` and are swapped in with `File.Replace`, which keeps the previous file as `save.json.backup`. An unreadable file falls back to the backup, then to a new game.
 - Nothing is saved before the first load, so quitting during boot never overwrites progress with defaults.
 - Change rules: add fields freely; never rename or retype one; for a change in meaning, bump `SaveData.CurrentVersion` and migrate in `SaveService`.
-- RESET ALL (`SaveService.DeleteAll`) deletes the files, hands every service a new game and raises `DataLoaded` so views refresh.
+- RESET ALL (`SaveService.DeleteAll`) deletes the files, hands every service a new game and raises `DataLoaded` so views refresh; Settings then calls `GameInitialiser.Restart`, which destroys the boot objects and loads `Initialisation.unity` again, so the game starts as a first launch (welcome popup included). `DataLoaded` is still what the cheat page's RESET PLAYER relies on.
 
 ## User interface
 
