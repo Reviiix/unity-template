@@ -9,7 +9,7 @@ using UnityTemplate.Core;
 
 namespace UnityTemplate.Economy
 {
-    /// <summary>Shows both currency balances and rolls the number up whenever a balance changes, or jumps to it with reduced motion.</summary>
+    /// <summary>Shows both currency balances and rolls the number up whenever a balance changes, or jumps to it when motion is off.</summary>
     public class CreditsDisplay : MonoBehaviour
     {
         public const float RollUpSeconds = 101 / 30f;
@@ -47,11 +47,11 @@ namespace UnityTemplate.Economy
             premiumCredits.Show(creditsService.GetBalance(Currency.PremiumCredits));
         }
 
-        /// <summary>Rolls the changed balance's read-out up to its new value, or shows it at once with reduced motion.</summary>
+        /// <summary>Rolls the changed balance's read-out up to its new value, or shows it at once when motion is off.</summary>
         private void OnBalanceChanged(Currency currency, ValueChange change)
         {
             var display = currency == Currency.Credits ? credits : premiumCredits;
-            if (accessibility.IsReducedMotion) display.Show(change.NewValue);
+            if (accessibility.IsMotionOff) display.Show(change.NewValue);
             else display.Animate(change, gameObject);
         }
 

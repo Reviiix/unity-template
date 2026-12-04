@@ -3,7 +3,7 @@ using UnityTemplate.Core;
 
 namespace UnityTemplate.Accessibility
 {
-    /// <summary>The player's accessibility settings (text size, bold text, high contrast, reduced motion): a new save starts from the device's settings, every change is saved and announced.</summary>
+    /// <summary>The player's accessibility settings (text size, bold text, high contrast, reduced motion) and the EFFECTS switch: a new save starts from the device's settings, every change is saved and announced.</summary>
     public class AccessibilityService : ISaveable
     {
         public const float LargeTextScale = 1.15f;
@@ -16,6 +16,8 @@ namespace UnityTemplate.Accessibility
         public bool IsBoldText { get; private set; }
         public bool IsHighContrast { get; private set; }
         public bool IsReducedMotion { get; private set; }
+        public bool AreEffectsOn { get; private set; } = true;
+        public bool IsMotionOff => IsReducedMotion || !AreEffectsOn;
         public float TextScale => TextSize switch
         {
             TextSize.Large => LargeTextScale,
@@ -65,10 +67,21 @@ namespace UnityTemplate.Accessibility
             AnnounceAndSave();
         }
 
-        /// <summary>Returns an animation's length, or 0 so it jumps straight to its end when reduced motion is on.</summary>
+        /// <summary>Turns effects on or off; off also stops motion, as reduced motion does, and hides effects such as flying coins.</summary>
+        public void SetEffectsOn(bool isOn)
+        {
+            if (isOn == AreEffectsOn)
+            {
+                return;
+            }
+            AreEffectsOn = isOn;
+            AnnounceAndSave();
+        }
+
+        /// <summary>Returns an animation's length, or 0 so it jumps straight to its end when reduced motion is on or effects are off.</summary>
         public float MotionSeconds(float seconds)
         {
-            return IsReducedMotion ? 0 : seconds;
+            return IsMotionOff ? 0 : seconds;
         }
 
         /// <summary>Restores the saved settings, or the device's settings for a save that has none yet, and announces them.</summary>
@@ -85,6 +98,7 @@ namespace UnityTemplate.Accessibility
             {
                 ApplySystemSettings();
             }
+            AreEffectsOn = !data.effectsOff;
             Changed?.Invoke();
         }
 
@@ -95,6 +109,7 @@ namespace UnityTemplate.Accessibility
             data.boldText = IsBoldText;
             data.highContrast = IsHighContrast;
             data.reduceMotion = IsReducedMotion;
+            data.effectsOff = !AreEffectsOn;
             data.accessibilitySaved = true;
         }
 

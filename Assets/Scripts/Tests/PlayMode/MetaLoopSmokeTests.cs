@@ -180,7 +180,7 @@ namespace UnityTemplate.Tests.PlayMode
             Assert.IsFalse(back.interactable, "BACK should be inactive on the main menu.");
         }
 
-        /// <summary>Flips the dark mode switch in Settings and checks that the UI recolours, the choice is saved, and flipping it back returns to light.</summary>
+        /// <summary>Flips the dark mode switch in Settings and checks that the UI recolours, the choice is saved, and flipping it back returns to light; then turns EFFECTS off and checks it is saved.</summary>
         [UnityTest]
         public IEnumerator DarkModeSwitchRecoloursTheUiAndIsSaved()
         {
@@ -205,6 +205,12 @@ namespace UnityTemplate.Tests.PlayMode
             yield return null;
             Assert.AreEqual(ThemeMode.Light, theme.Mode);
             Assert.AreEqual(lightBackground, backdrop.color);
+
+            var effectsSwitch = Object.FindFirstObjectByType<SettingsMenu>().GetComponentsInChildren<ToggleSwitch>(true).Single(toggle => toggle.transform.parent.name == "GRP_Effects");
+            Assert.IsTrue(effectsSwitch.Toggle.isOn);
+            effectsSwitch.Toggle.isOn = false;
+            Assert.IsTrue(ServiceLocator.Get<AccessibilityService>().IsMotionOff);
+            StringAssert.Contains("\"effectsOff\":true", File.ReadAllText(Path.Combine(Application.persistentDataPath, RealSaveBackup.SaveFileName)));
         }
 
         /// <summary>Opens the accessibility options from Settings and checks that text size, high contrast and reduced motion apply at once and are saved.</summary>
