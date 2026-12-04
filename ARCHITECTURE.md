@@ -133,7 +133,8 @@ When code needs a new package, add its assembly to the `references` list of the 
 - Kept the menu loop exactly as it was: no in-stage HUD, pause or game-over screens (the canvases remain in the scene, unused, for future gameplay), but a stage can now be left with BACK.
 - Menus and popups are prefab variants of two bases, `Menu.prefab` and `PopUp.prefab`, so set-up they share is edited once and the scene holds only their instances.
 - The UI uses one light palette with a single accent, Inter, and shapes drawn from a few tinted sprites, so a game can rebrand by changing a handful of prefabs (see Look).
-- Remote Config changes apply from the next launch, so nothing changes mid-session and boot never waits for the network.
+- Remote Config changes apply from the next launch, so nothing changes mid-session and boot never waits for the network. The source is Unity Remote Config by default or Firebase Remote Config (`GameInitialiser.remoteConfigSource`); both deliver the same `Configuration` JSON, which `RemoteConfiguration.Parse` lays over the built-in defaults.
+- Firebase isn't shipped: its core package is about 61 MB, which every copy of the template would carry (template copies can't use LFS). **Tools > Firebase > Install Remote Config** downloads it per game, and the `FIREBASE_REMOTE_CONFIG` version define (on the `UnityTemplate` assembly) switches `FirebaseConfiguration` on when the package is present.
 - Animations are time-based and pinned to what devices showed at the original 30 fps, now running at 60 fps.
 - Ratings are stored by stage position: append stages to the catalogue rather than inserting them.
 - `[FormerlySerializedAs]` attributes stay on renamed fields until every scene and prefab has been re-saved in the Editor (`AssetDatabase.ForceReserializeAssets`).
