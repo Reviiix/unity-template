@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityTemplate.Achievements;
 using UnityTemplate.Core;
 using UnityTemplate.Economy;
@@ -22,6 +23,7 @@ namespace UnityTemplate.Analytics
         private ExperienceService experience;
         private AchievementService achievements;
         private bool isFirebaseReady;
+        private Task<bool> readyTask;
 
         public event Action Changed;
 
@@ -70,8 +72,19 @@ namespace UnityTemplate.Analytics
             {
                 achievements.AchievementUnlocked += OnAchievementUnlocked;
             }
-            isFirebaseReady = !isUsingFirebase || await firebase.WaitUntilReadyAsync();
+            readyTask = isUsingFirebase ? firebase.WaitUntilReadyAsync() : Task.FromResult(true);
+            isFirebaseReady = await readyTask;
             ApplyConsent();
+        }
+
+        /// <summary>Returns true when the player should be asked to share usage data: analytics is on, they haven't answered and Firebase can run, so a project without its Firebase config files never asks.</summary>
+        public async Task<bool> ShouldAskForConsentAsync()
+        {
+            if (!ShouldAskForConsent || readyTask == null)
+            {
+                return false;
+            }
+            return await readyTask && !HasAnswered;
         }
 
         /// <summary>Records the player's answer, applies it to Firebase and saves.</summary>
