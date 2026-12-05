@@ -3,7 +3,7 @@ using UnityTemplate.Core;
 
 namespace UnityTemplate.Tests
 {
-    /// <summary>Checks how cached configuration JSON (from Unity Remote Config or Firebase) is laid over the built-in defaults, and that the template ships with Firebase installed.</summary>
+    /// <summary>Checks how cached configuration JSON (from Unity Remote Config or Firebase) is laid over the built-in defaults or the fallback configuration, and that the template ships with Firebase installed.</summary>
     public class RemoteConfigurationTests
     {
         [Test]
@@ -23,6 +23,43 @@ namespace UnityTemplate.Tests
         public void MissingOrInvalidJsonKeepsTheDefaults(string json)
         {
             Assert.AreEqual(new GameConfiguration().AmountOfExperienceLevels, RemoteConfiguration.Parse(json).AmountOfExperienceLevels);
+        }
+
+        [TestCase(null)]
+        [TestCase("not json")]
+        [TestCase("{\"AmountOfExperienceLevels\":0}")]
+        public void MissingOrInvalidJsonUsesTheFallback(string json)
+        {
+            var fallback = new GameConfiguration { AmountOfExperienceLevels = 60, Holiday = "Halloween" };
+
+            var configuration = RemoteConfiguration.Parse(json, fallback);
+
+            Assert.AreEqual(60, configuration.AmountOfExperienceLevels);
+            Assert.AreEqual("Halloween", configuration.Holiday);
+        }
+
+        [Test]
+        public void JsonOverridesOnlyTheFallbackValuesItNames()
+        {
+            var fallback = new GameConfiguration { AmountOfExperienceLevels = 60, Holiday = "Halloween" };
+
+            var configuration = RemoteConfiguration.Parse("{\"AmountOfExperienceLevels\":80}", fallback);
+
+            Assert.AreEqual(80, configuration.AmountOfExperienceLevels);
+            Assert.AreEqual("Halloween", configuration.Holiday);
+        }
+
+        [Test]
+        public void ChangingTheResultLeavesTheFallbackAlone()
+        {
+            var fallback = new GameConfiguration { AmountOfExperienceLevels = 60 };
+
+            var configuration = RemoteConfiguration.Parse(null, fallback);
+            configuration.AmountOfExperienceLevels = 10;
+            configuration.DynamicAchievements.highScore = 5;
+
+            Assert.AreEqual(60, fallback.AmountOfExperienceLevels);
+            Assert.AreEqual(DynamicAchievementTargets.DisabledTarget, fallback.DynamicAchievements.highScore);
         }
 
         [Test]
