@@ -12,9 +12,11 @@ using Firebase.Analytics;
 
 namespace UnityTemplate.Analytics
 {
-    /// <summary>Sends gameplay events and the player's statistics (as user properties) to Firebase Analytics, only after the player agrees to share usage data (asked once at start-up, changeable in Settings). Ad storage, ad user data and ad personalisation are always denied.</summary>
+    /// <summary>Sends gameplay events and the player's statistics (as user properties) to Firebase Analytics, and turns on Crashlytics crash reports (CrashReporting), only after the player agrees to share usage data (asked once at start-up, changeable in Settings). Ad storage, ad user data and ad personalisation are always denied.</summary>
     public sealed class AnalyticsService : ISaveable, IDisposable
     {
+        private const string CrashStageKey = "stage";
+        private const string NoStage = "none";
         private readonly SaveService saveService;
         private readonly FirebaseStartup firebase;
         private readonly bool isEnabled;
@@ -118,13 +120,16 @@ namespace UnityTemplate.Analytics
         /// <summary>Logs that a stage started.</summary>
         public void LogStageStart(int group, int stage)
         {
-            Send("level_start", ("level_name", StageName(group, stage)));
+            var stageName = StageName(group, stage);
+            Send("level_start", ("level_name", stageName));
+            SetCrashKey(CrashStageKey, stageName);
         }
 
         /// <summary>Logs that the player left a stage.</summary>
         public void LogStageEnd(int group, int stage)
         {
             Send("level_end", ("level_name", StageName(group, stage)));
+            SetCrashKey(CrashStageKey, NoStage);
         }
 
         /// <summary>Logs a stage's final score.</summary>
@@ -254,7 +259,7 @@ namespace UnityTemplate.Analytics
             setUserProperty(name, value);
         }
 
-        /// <summary>Sends an event when analytics is available, Firebase is ready and the player has agreed.</summary>
+        /// <summary>Sends an event when analytics is available, Firebase is ready and the player has agreed, and adds it to the crash report trail.</summary>
         private void Send(string eventName, params (string Name, object Value)[] parameters)
         {
             if (!IsAvailable || !isFirebaseReady || !IsSharingAllowed)
@@ -262,15 +267,30 @@ namespace UnityTemplate.Analytics
                 return;
             }
             send(eventName, parameters);
+            if (isUsingFirebase)
+            {
+                CrashReporting.Log(parameters.Length > 0 ? $"{eventName} {parameters[0].Value}" : eventName);
+            }
         }
 
-        /// <summary>Turns collection on or off to match the answer; ad-related consent is always denied.</summary>
+        /// <summary>Sets a value shown with later crash reports, under the same conditions as sending an event.</summary>
+        private void SetCrashKey(string key, string value)
+        {
+            if (!IsAvailable || !isFirebaseReady || !IsSharingAllowed || !isUsingFirebase)
+            {
+                return;
+            }
+            CrashReporting.SetKey(key, value);
+        }
+
+        /// <summary>Turns analytics collection and crash reports on or off to match the answer; ad-related consent is always denied.</summary>
         private void ApplyConsent()
         {
             if (!IsAvailable || !isFirebaseReady || !isUsingFirebase)
             {
                 return;
             }
+            CrashReporting.SetCollectionEnabled(HasAnswered && IsSharingAllowed);
 #if FIREBASE_ANALYTICS && (UNITY_ANDROID || UNITY_IOS || UNITY_EDITOR)
             var isGranted = HasAnswered && IsSharingAllowed;
             FirebaseAnalytics.SetConsent(new Dictionary<ConsentType, ConsentStatus>
