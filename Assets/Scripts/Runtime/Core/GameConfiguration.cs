@@ -1,4 +1,5 @@
 using System;
+using UnityTemplate.Achievements;
 
 namespace UnityTemplate.Core
 {
@@ -10,31 +11,8 @@ namespace UnityTemplate.Core
 
         public string Holiday = "None";
         public int AmountOfExperienceLevels = 50;
-        public DynamicAchievementTargets DynamicAchievements = new();
+        public WeeklyAchievementSchedule WeeklyAchievements = new();
 
-        public bool IsValid => AmountOfExperienceLevels is > 0 and <= MaximumExperienceLevels && DynamicAchievements != null && DynamicAchievements.IsValid;
-    }
-
-    /// <summary>Targets and rewards of the remotely configured achievements; a target of -1 disables that achievement.</summary>
-    [Serializable]
-    public class DynamicAchievementTargets
-    {
-        public const int DisabledTarget = -1;
-
-        public int highScore = DisabledTarget;
-        public int highScoreReward;
-        public int consecutivePlayTimeInSeconds = DisabledTarget;
-        public int consecutivePlayTimeInSecondsReward;
-        public int totalPlayTimeInSeconds = DisabledTarget;
-        public int totalPlayTimeInSecondsReward;
-        public int experienceGained = DisabledTarget;
-        public int experienceGainedReward;
-        public int stagesComplete = DisabledTarget;
-        public int stagesCompleteReward;
-
-        public bool IsValid => highScore >= DisabledTarget && consecutivePlayTimeInSeconds >= DisabledTarget && totalPlayTimeInSeconds >= DisabledTarget
-                               && experienceGained >= DisabledTarget && stagesComplete >= DisabledTarget
-                               && highScoreReward >= 0 && consecutivePlayTimeInSecondsReward >= 0 && totalPlayTimeInSecondsReward >= 0
-                               && experienceGainedReward >= 0 && stagesCompleteReward >= 0;
+        public bool IsValid => AmountOfExperienceLevels is > 0 and <= MaximumExperienceLevels && WeeklyAchievements != null;
     }
 }

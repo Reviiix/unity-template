@@ -5,35 +5,30 @@ using UnityTemplate.Economy;
 
 namespace UnityTemplate.Achievements
 {
-    /// <summary>Holds the permanent and remotely configured achievements, unlocks them (paying their premium-credit reward) and saves them by id.</summary>
+    /// <summary>Holds the permanent achievements, unlocks them and saves them by id, and pays and announces every unlock, weekly ones (WeeklyAchievementService) included.</summary>
     public class AchievementService : ISaveable
     {
         private readonly SaveService saveService;
         private readonly CreditsService credits;
-        private readonly AchievementCatalogue catalogue;
-        private readonly List<AchievementInfo> permanentAchievements = new();
-        private readonly List<AchievementInfo> dynamicAchievements = new();
+        private readonly List<PermanentAchievementInfo> permanentAchievements = new();
         private readonly HashSet<Achievement> unlocked = new();
 
         public bool IsEnabled { get; }
-        public IReadOnlyList<AchievementInfo> PermanentAchievements => permanentAchievements;
-        public IReadOnlyList<AchievementInfo> DynamicAchievements => dynamicAchievements;
+        public IReadOnlyList<PermanentAchievementInfo> PermanentAchievements => permanentAchievements;
 
         public event Action<AchievementInfo> AchievementUnlocked;
 
-        /// <summary>Builds the achievement lists; when the feature is disabled the lists still exist but nothing can be unlocked.</summary>
-        public AchievementService(SaveService saveService, CreditsService credits, AchievementCatalogue catalogue, DynamicAchievementTargets dynamicTargets, bool isEnabled)
+        /// <summary>Builds the permanent list; when the feature is disabled the list still exists but nothing can be unlocked.</summary>
+        public AchievementService(SaveService saveService, CreditsService credits, AchievementCatalogue catalogue, bool isEnabled)
         {
             this.saveService = saveService;
             this.credits = credits;
-            this.catalogue = catalogue;
             IsEnabled = isEnabled;
 
             foreach (var definition in catalogue.PermanentAchievements)
             {
-                permanentAchievements.Add(new AchievementInfo(definition.achievement, definition.description, definition.reward, definition.icon));
+                permanentAchievements.Add(new PermanentAchievementInfo(definition.achievement, definition.description, definition.reward, definition.icon));
             }
-            BuildDynamicAchievements(dynamicTargets);
         }
 
         /// <summary>Unlocks an achievement once, pays its reward and announces it; ignored when the feature is disabled.</summary>
@@ -46,6 +41,12 @@ namespace UnityTemplate.Achievements
 
             unlocked.Add(achievement);
             info.IsUnlocked = true;
+            Reward(info);
+        }
+
+        /// <summary>Pays an achievement's reward, announces it and saves; the caller has already marked it unlocked.</summary>
+        internal void Reward(AchievementInfo info)
+        {
             credits.Add(Currency.PremiumCredits, info.Reward);
             AchievementUnlocked?.Invoke(info);
             saveService.Save();
@@ -83,8 +84,7 @@ namespace UnityTemplate.Achievements
             {
                 if (Enum.TryParse<Achievement>(id, out var achievement)) unlocked.Add(achievement);
             }
-            RefreshUnlockedFlags(permanentAchievements);
-            RefreshUnlockedFlags(dynamicAchievements);
+            RefreshUnlockedFlags();
         }
 
         /// <summary>Writes the ids of every unlocked achievement.</summary>
@@ -96,38 +96,17 @@ namespace UnityTemplate.Achievements
             data.unlockedAchievements = ids;
         }
 
-        /// <summary>Returns the permanent or weekly achievement with this id, or null.</summary>
-        private AchievementInfo Find(Achievement achievement)
+        /// <summary>Returns the permanent achievement with this id, or null.</summary>
+        private PermanentAchievementInfo Find(Achievement achievement)
         {
             foreach (var info in permanentAchievements) if (info.Id == achievement) return info;
-            foreach (var info in dynamicAchievements) if (info.Id == achievement) return info;
             return null;
         }
 
-        /// <summary>Copies the saved unlock state onto each achievement in the list.</summary>
-        private void RefreshUnlockedFlags(List<AchievementInfo> achievements)
+        /// <summary>Copies the saved unlock state onto each permanent achievement.</summary>
+        private void RefreshUnlockedFlags()
         {
-            foreach (var info in achievements) info.IsUnlocked = unlocked.Contains(info.Id);
-        }
-
-        /// <summary>Recreates the weekly achievements from the remote targets, skipping disabled ones.</summary>
-        private void BuildDynamicAchievements(DynamicAchievementTargets targets)
-        {
-            dynamicAchievements.Clear();
-            AddDynamic(Achievement.HighScore, targets.highScore, targets.highScoreReward, "Achieve a high score of {0}");
-            AddDynamic(Achievement.ConsecutivePlayTimeInSeconds, targets.consecutivePlayTimeInSeconds, targets.consecutivePlayTimeInSecondsReward, "Play for {0} seconds consecutively.");
-            AddDynamic(Achievement.TotalPlayTimeInSeconds, targets.totalPlayTimeInSeconds, targets.totalPlayTimeInSecondsReward, "Play for {0} seconds.");
-            AddDynamic(Achievement.ExperienceGained, targets.experienceGained, targets.experienceGainedReward, "Gain {0} experience.");
-            AddDynamic(Achievement.LevelsComplete, targets.stagesComplete, targets.stagesCompleteReward, "Complete {0} levels.");
-            RefreshUnlockedFlags(dynamicAchievements);
-        }
-
-        /// <summary>Adds one weekly achievement unless its target is disabled (-1).</summary>
-        private void AddDynamic(Achievement achievement, int target, int reward, string descriptionFormat)
-        {
-            if (target == DynamicAchievementTargets.DisabledTarget) return;
-
-            dynamicAchievements.Add(new AchievementInfo(achievement, string.Format(descriptionFormat, target), reward, catalogue.DynamicAchievementIcon));
+            foreach (var info in permanentAchievements) info.IsUnlocked = unlocked.Contains(info.Id);
         }
     }
 }

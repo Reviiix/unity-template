@@ -41,7 +41,7 @@ namespace UnityTemplate.Core
         [SerializeField] private AdsSettings adsSettings;
 
         [Header("Features")]
-        [Tooltip("Where the game configuration (levels, holiday, dynamic achievements) comes from. Firebase needs Tools > Firebase > Install and the game's Firebase config files.")]
+        [Tooltip("Where the game configuration (levels, holiday, weekly achievement schedule) comes from. Firebase needs Tools > Firebase > Install and the game's Firebase config files.")]
         [SerializeField] private RemoteConfigSource remoteConfigSource = RemoteConfigSource.UnityRemoteConfig;
         [Tooltip("The configuration used until Remote Config has been fetched once. The Editor keeps it in step with the live Remote Config.")]
         [SerializeField] private FallbackConfiguration fallbackConfiguration;
@@ -91,10 +91,11 @@ namespace UnityTemplate.Core
             var accessibility = new AccessibilityService(saveService, SystemAccessibility.Read());
             screenReader = new ScreenReaderService();
             var theme = new ThemeService(lightTheme, darkTheme, highContrastLightTheme, highContrastDarkTheme, saveService, accessibility);
-            achievements = new AchievementService(saveService, credits, achievementCatalogue, configuration.DynamicAchievements, achievementsEnabled);
+            achievements = new AchievementService(saveService, credits, achievementCatalogue, achievementsEnabled);
+            var weeklyAchievements = new WeeklyAchievementService(achievements, engagementService, achievementCatalogue, new ScheduledWeeklyAchievements(configuration.WeeklyAchievements, new RotatingWeeklyAchievements()), AchievementWeeks.GetWeekNumber(DateTime.UtcNow));
             playGames = new PlayGamesAchievements(achievements, achievementCatalogue, playGamesEnabled);
 
-            foreach (var saveable in new ISaveable[] { credits, freeCredits, ads, experience, progress, engagementService, achievements, audioManager, accessibility, theme, analytics })
+            foreach (var saveable in new ISaveable[] { credits, freeCredits, ads, experience, progress, engagementService, achievements, weeklyAchievements, audioManager, accessibility, theme, analytics })
             {
                 saveService.Register(saveable);
             }
@@ -111,6 +112,7 @@ namespace UnityTemplate.Core
             ServiceLocator.Register(progress);
             ServiceLocator.Register(engagementService);
             ServiceLocator.Register(achievements);
+            ServiceLocator.Register(weeklyAchievements);
             ServiceLocator.Register(playGames);
             ServiceLocator.Register(analytics);
             ServiceLocator.Register(this);
