@@ -10,11 +10,12 @@ using UnityTemplate.Accessibility;
 using UnityTemplate.Core;
 using UnityTemplate.Progression;
 using UnityTemplate.Theming;
+using UnityTemplate.UserInterface.Kit;
 using UnityTemplate.Utilities;
 
 namespace UnityTemplate.UserInterface.MainMenus.StageSelection
 {
-    /// <summary>The stage selection screen: one map per area (stage group) with paths between its stages. A marker walks along the paths to the tapped stage; tapping the stage it stands on, or PLAY, starts it. PREV and NEXT change area.</summary>
+    /// <summary>The stage selection screen: one map per area (stage group) with paths between its stages, running across the screen in landscape and down it in portrait. A marker walks along the paths to the tapped stage; tapping the stage it stands on, or PLAY, starts it. PREV and NEXT change area.</summary>
     public class StageSelectionMenu : MenuBase
     {
         private const float HopSeconds = 0.22f;
@@ -40,6 +41,7 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
         private AsyncOperationHandle<GameObject> stageItemHandle;
         private AreaPage[] pages = Array.Empty<AreaPage>();
         private int currentGroup;
+        private bool isPortraitLayout;
         private Sequence walk;
         private ProgressService progress;
         private SaveService saveService;
@@ -203,22 +205,32 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
             }
         }
 
-        /// <summary>Sizes the page to the map (scrolling sideways when wider than the screen) and places nodes, paths and the marker on it.</summary>
+        /// <summary>Sizes the page to the map (scrolling sideways in landscape, or down in portrait, when longer than the screen) and places nodes, paths and the marker on it; after a rotation it scrolls back to the marker.</summary>
         private void LayoutPage(AreaPage page)
         {
-            var viewportWidth = levelScroller.viewport.rect.width;
+            var viewport = levelScroller.viewport.rect.size;
+            var isPortrait = ScreenShape.IsPortrait(viewport);
+            var hasRotated = isPortrait != isPortraitLayout;
+            isPortraitLayout = isPortrait;
+            levelScroller.horizontal = !isPortrait;
+            levelScroller.vertical = isPortrait;
             page.Root.anchorMin = Vector2.zero;
             page.Root.anchorMax = Vector2.one;
             page.Root.pivot = new Vector2(0, 1);
-            page.Root.sizeDelta = new Vector2(Mathf.Max(0, page.Map.Width - viewportWidth), 0);
-            page.Root.anchoredPosition = new Vector2(page.Root.anchoredPosition.x, 0);
+            page.Root.sizeDelta = StageMapLayout.PageOverflow(page.Map.Width, viewport, isPortrait);
+            if (hasRotated)
+            {
+                levelScroller.StopMovement();
+                page.Root.anchoredPosition = Vector2.zero;
+            }
+            else
+            {
+                page.Root.anchoredPosition = isPortrait ? new Vector2(0, page.Root.anchoredPosition.y) : new Vector2(page.Root.anchoredPosition.x, 0);
+            }
             var size = page.Root.rect.size;
-            var half = nodeSize * 0.5f;
-            var top = half + MarkerSpace;
             for (var node = 0; node < page.Map.NodeCount; node++)
             {
-                var position = page.Map.GetPosition(node);
-                var point = new Vector2(half + position.x * Mathf.Max(0, size.x - nodeSize), -(top + position.y * Mathf.Max(0, size.y - top - half)));
+                var point = StageMapLayout.NodePoint(page.Map.GetPosition(node), size, nodeSize, MarkerSpace, isPortrait);
                 page.NodePositions[node] = point;
                 ((RectTransform)page.Items[node].transform).anchoredPosition = point;
             }
@@ -233,6 +245,10 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
             if (marker.parent == page.Root && (walk == null || !walk.IsActive()))
             {
                 marker.anchoredPosition = MarkerPosition(page, page.CurrentNode);
+            }
+            if (hasRotated)
+            {
+                ScrollTo(page, page.CurrentNode);
             }
         }
 
@@ -335,16 +351,24 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
             playLabel.SetText(labelBuilder.Clear().Append(PlayText).Append(stageName));
         }
 
-        /// <summary>Scrolls a wide map so a node is in the middle of the screen where possible.</summary>
+        /// <summary>Scrolls a map longer than the screen so a node is in the middle of the screen where possible. Sets the page's position directly: the ScrollRect's normalised position reads stale bounds in the frame the page is resized.</summary>
         private void ScrollTo(AreaPage page, int node)
         {
-            var overflow = page.Root.rect.width - levelScroller.viewport.rect.width;
+            var viewport = levelScroller.viewport.rect.size;
+            var overflow = isPortraitLayout ? page.Root.rect.height - viewport.y : page.Root.rect.width - viewport.x;
             if (overflow <= 0)
             {
                 return;
             }
-            var centred = page.NodePositions[node].x - levelScroller.viewport.rect.width * 0.5f;
-            levelScroller.horizontalNormalizedPosition = Mathf.Clamp01(centred / overflow);
+            levelScroller.StopMovement();
+            if (isPortraitLayout)
+            {
+                var centredDown = -page.NodePositions[node].y - viewport.y * 0.5f;
+                page.Root.anchoredPosition = new Vector2(0, Mathf.Clamp(centredDown, 0, overflow));
+                return;
+            }
+            var centred = page.NodePositions[node].x - viewport.x * 0.5f;
+            page.Root.anchoredPosition = new Vector2(-Mathf.Clamp(centred, 0, overflow), 0);
         }
 
         /// <summary>Shows one area's map (wrapping around), with the marker on its current stage.</summary>
