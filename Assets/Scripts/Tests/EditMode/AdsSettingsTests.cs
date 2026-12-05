@@ -53,5 +53,24 @@ namespace UnityTemplate.Tests
             ads.Dispose();
             Object.DestroyImmediate(settings);
         }
+
+        [Test]
+        public void AdsKeepTheUsageDataAnswerAsTheirConsent()
+        {
+            var settings = ScriptableObject.CreateInstance<AdsSettings>();
+            var inactive = new AdsService(settings, new CreditsService(null), null);
+            Assert.IsFalse(inactive.IsDataSharingAllowed, "Ads have no consent until the player answers.");
+
+            inactive.SetDataConsent(true);
+            Assert.IsTrue(inactive.IsDataSharingAllowed, "Switched-off ads still remember the answer for when they start.");
+
+            JsonUtility.FromJsonOverwrite("{\"adsEnabled\":true,\"androidAppKey\":\"key\",\"iosAppKey\":\"key\",\"androidRewardedAdUnitId\":\"unit\",\"iosRewardedAdUnitId\":\"unit\"}", settings);
+            var active = new AdsService(settings, new CreditsService(null), null);
+            Assert.IsTrue(active.IsActive);
+            active.SetDataConsent(true);
+            active.SetDataConsent(false);
+            Assert.IsFalse(active.IsDataSharingAllowed);
+            Object.DestroyImmediate(settings);
+        }
     }
 }

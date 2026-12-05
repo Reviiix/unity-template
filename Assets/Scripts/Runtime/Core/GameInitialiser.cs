@@ -135,13 +135,15 @@ namespace UnityTemplate.Core
             await userInterfaceManager.ShowStartUpPopUpsAsync(dailyBonusEnabled, StartServicesAfterConsent);
         }
 
-        /// <summary>Starts the ads (with Apple's tracking prompt on iOS), the ad pass store and Play Games sign-in, which come after the usage data question.</summary>
+        /// <summary>Starts the ads (with Apple's tracking prompt on iOS, and the usage data answer as LevelPlay's consent), the ad pass store and Play Games sign-in, which come after the usage data question.</summary>
         private void StartServicesAfterConsent()
         {
             if (this == null)
             {
                 return;
             }
+            ads.SetDataConsent(analytics.IsSharingAllowed);
+            analytics.Changed += OnUsageDataAnswerChanged;
             ads.Initialise();
             adPass.Initialise();
             playGames.Initialise();
@@ -177,9 +179,19 @@ namespace UnityTemplate.Core
             saveService.Save();
         }
 
+        /// <summary>Passes a changed SHARE USAGE DATA answer (from Settings) on to the ads.</summary>
+        private void OnUsageDataAnswerChanged()
+        {
+            ads.SetDataConsent(analytics.IsSharingAllowed);
+        }
+
         /// <summary>Takes the nodes away from the screen reader and clears the service registry when the boot objects are destroyed.</summary>
         private void OnDestroy()
         {
+            if (analytics != null)
+            {
+                analytics.Changed -= OnUsageDataAnswerChanged;
+            }
             screenReader?.Dispose();
             ads?.Dispose();
             adPass?.Dispose();
