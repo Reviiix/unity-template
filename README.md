@@ -69,15 +69,15 @@ Linux IL2CPP builds need `com.unity.toolchain.linux-x86_64-linux`, which the tem
 - To switch analytics off, untick **Analytics Enabled** on `GameInitialiser`: no question, no switch, no events.
 - The Firebase API key in the config files is public by design (it ships in every build); it can't read or change the project. Restrict it in Google Cloud console (**APIs & Services > Credentials**) to the game's app (each platform has its own key: Android by package and SHA-1, iOS by bundle ID) and the Firebase APIs, and before a real release switch on **App Check** with Play Integrity (and App Attest on iOS) so Firebase only accepts the genuine app. Never put secrets in Remote Config: every player downloads it.
 - Declare Firebase Analytics in the App Store privacy details and the Play Data safety form (usage data, linked to an app instance ID, not used for tracking or ads).
-- Without its config files Firebase stays off: no errors, no SHARE USAGE DATA? question, and the built-in configuration is used. Android, iOS and desktop builds warn when a file they need is missing (`FirebaseConfigCheck`).
-- In the Editor and desktop builds, Firebase runs its desktop version (Google calls it beta, for development): Remote Config works, analytics events go nowhere, and desktop builds don't ask SHARE USAGE DATA?. The Android key can't be used there, because it only accepts the Android app, so desktop has its own key in `StreamingAssets/firebase-desktop-key.json` (`apiKey`, plus the `packageName` it belongs to). Create it in Google Cloud console with no application restriction and only the Firebase Installations and Remote Config APIs; anyone can read it out of a desktop build, so it gets no other API. Without the file, Firebase stays off in the Editor and on desktop. WebGL has no Firebase; the built-in configuration is used.
+- Without its config files Firebase stays off: no errors, no SHARE USAGE DATA? question, and the fallback configuration is used. Android, iOS and desktop builds warn when a file they need is missing (`FirebaseConfigCheck`).
+- In the Editor and desktop builds, Firebase runs its desktop version (Google calls it beta, for development): Remote Config works, analytics events go nowhere, and desktop builds don't ask SHARE USAGE DATA?. The Android key can't be used there, because it only accepts the Android app, so desktop has its own key in `StreamingAssets/firebase-desktop-key.json` (`apiKey`, plus the `packageName` it belongs to). Create it in Google Cloud console with no application restriction and only the Firebase Installations and Remote Config APIs; anyone can read it out of a desktop build, so it gets no other API. Without the file, Firebase stays off in the Editor and on desktop. WebGL has no Firebase; the fallback configuration is used.
 
 ### Unity Gaming Services (Remote Config)
 
 - Used when **Remote Config Source** is Unity Remote Config.
 
-- The template ships **unlinked** from Unity Cloud. Link each game to its own cloud project in **Edit > Project Settings > Services**; until then Remote Config logs a warning and the built-in defaults are used.
-- At start-up the game reads the Remote Config values cached on the previous launch and fetches fresh ones in the background, so **dashboard changes apply from the next launch**. Offline or unlinked, the built-in defaults in `GameConfiguration` are used and a warning is logged.
+- The template ships **unlinked** from Unity Cloud. Link each game to its own cloud project in **Edit > Project Settings > Services**; until then Remote Config logs a warning and the fallback configuration is used.
+- At start-up the game reads the Remote Config values cached on the previous launch and fetches fresh ones in the background, so **dashboard changes apply from the next launch**. Offline or unlinked, the last fetched values stay; with none yet, the fallback configuration is used and a warning is logged.
 - Signing in is anonymous, which creates one Unity player per install: mention this in the App Store and Play privacy declarations.
 - The fetch uses the default `production` environment. If your dashboard only has other environments, the sign-in fails with "invalid environment name" (a warning, the game carries on): create a `production` environment or set one with `InitializationOptions.SetEnvironmentName` in `RemoteConfiguration.FetchForNextLaunchAsync`.
 - The dashboard key is `Configuration` (type JSON). Field names must match `GameConfiguration`:
@@ -96,7 +96,17 @@ Linux IL2CPP builds need `com.unity.toolchain.linux-x86_64-linux`, which the tem
 }
 ```
 
-A target of `-1` disables that weekly achievement. Missing or invalid values keep their defaults.
+A target of `-1` disables that weekly achievement. Missing values keep the fallback's, and an invalid configuration is ignored.
+
+#### Fallback configuration
+
+`Assets/Settings/FallbackConfiguration.asset` (on `GameInitialiser` > **Fallback Configuration**) holds the values used until Remote Config has been fetched once: a first launch offline, or Remote Config unreachable or not set up. The Editor keeps it matching the live Remote Config: whenever it fetches a different configuration (every Play Mode session, from either source), `FallbackConfigurationSync` updates the asset and logs it, so commit the asset when it shows up as changed. To update it on demand use **Tools > Remote Config > Update Fallback From Firebase** (or **From Unity Remote Config**), or headlessly:
+
+```bash
+unity run . --no-tail -- -executeMethod UnityTemplate.EditorTools.FallbackConfigurationSync.UpdateFromCommandLine
+```
+
+Add `-source UnityRemoteConfig` for Unity Remote Config. Batch-mode test runs never change the asset.
 
 ## Project layout
 
