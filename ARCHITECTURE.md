@@ -65,7 +65,7 @@ Rules:
 - `UserInterfaceManager` references the menu instances in `Initialisation.unity` and initialises them in a fixed order; showing a menu enables its canvas and hides the others.
 - Popups derive from `PopUpWindow` and move through Hidden, Opening, Open and Closing. They slide in from the left with DOTween (`Ease.OutExpo`, 0.87 s, from `Screen.width * 2 + 500` units off-screen), which matches the original frame-based movement at 30 fps.
 - Three ways to close a popup, matching the original game: `CloseImmediately` (vanish with the menu whoosh; daily CLAIM, anniversary CLAIM), `CloseWithSlide` (slide out silently; every X button and the welcome CLAIM), `CloseWithSlide(playSound: true)` (confirmation YES/NO).
-- Every popup prefab is a variant of `Prefabs/UserInterface/PopUps/PopUp.prefab`, the shared frame: a dimmed backdrop and a white rounded panel with a title and a round close button. `ConfirmationPopUp.prefab` removes the title and close button (it shows its own question with NO and YES); like every popup, its backdrop dims and blocks taps on the menus behind it.
+- Every popup prefab is a variant of `Prefabs/UserInterface/PopUps/PopUp.prefab`, the shared frame: a dimmed backdrop and a rounded surface-coloured panel with a title and a round close button. `ConfirmationPopUp.prefab` removes the title and close button (it shows its own question with NO and YES); like every popup, its backdrop dims and blocks taps on the menus behind it.
 - Conditional popups are Addressable prefabs instantiated with `Addressables.InstantiateAsync` and released with `ReleaseInstance` after closing. The confirmation popup is an instance of `ConfirmationPopUp.prefab` in the scene and is reused.
 - Canvas sort orders: background and the unused in-stage HUD 0, menus 1 (set on `Menu.prefab`), the unused pause and game-over screens 2 and 4, popups 5, confirmation, achievement toast and cheats 10, reward coins 15, notices 20, stage fade 100.
 - `MenuRenderThrottle` saves battery in the menus: once nothing has been touched, moved or tweened for 2 s it renders only every 4th frame (`OnDemandRendering.renderFrameInterval`). Any input or playing tween, and every frame inside a stage, renders at the full rate. Scripts still update every frame, so timers and logic are unaffected; an animation that isn't a DOTween tween must keep the frame rate up itself.
@@ -82,14 +82,14 @@ Every colour is a `ThemeColour`. `Assets/Settings/Themes/LightTheme.asset` and `
 
 | Token | Light | Dark | Used for |
 |---|---|---|---|
-| Background | `#F3F4F6` | `#0E1013` | Behind the content card |
-| Surface | `#FFFFFF` | `#181B20` | Content card, popup panels, the main menu's credit chips |
-| Raised | `#FFFFFF` | `#2C313A` | The selected tab on a tab bar |
-| Muted | `#EEF0F3` | `#22262D` | Secondary buttons, rows, tab bars, stage tiles, the store's credit chips |
-| Border | `#E4E7EB` | `#30353E` | Progress tracks, outlines, dividers, the wheel's lines |
+| Background | `#EBEDF0` | `#0E1013` | Behind the content card |
+| Surface | `#F5F6F8` | `#181B20` | Content card, popup panels, the main menu's credit chips |
+| Raised | `#F9FAFB` | `#2C313A` | The selected tab on a tab bar |
+| Muted | `#E8EAEE` | `#22262D` | Secondary buttons, rows, tab bars, stage tiles, the store's credit chips |
+| Border | `#DCE0E5` | `#30353E` | Progress tracks, outlines, dividers, the wheel's lines |
 | Track | `#C9CED6` | `#3A404A` | The volume slider track, switches when off |
-| TextPrimary, TextSecondary, TextTertiary | `#15171C`, `#5C6370`, `#666D7A` | `#F1F2F4`, `#A3A9B4`, `#8C929D` | Primary, secondary and caption text |
-| Accent | `#3E63DD` | `#5B7FF0` | Primary buttons, progress, earned stars, switches when on, the wheel pointer |
+| TextPrimary, TextSecondary, TextTertiary | `#15171C`, `#5C6370`, `#636A77` | `#F1F2F4`, `#A3A9B4`, `#8C929D` | Primary, secondary and caption text |
+| Accent | `#3B5FD9` | `#5B7FF0` | Primary buttons, progress, earned stars, switches when on, the wheel pointer |
 | OnAccent | `#FFFFFF` | `#FFFFFF` | Text on the accent or danger colour, the switch knob |
 | AccentSoft | `#DBE5FC` | `#24305A` | Unlocked achievement rows |
 | Danger | `#D63B3F` | `#EF5B5E` | RESET ALL, YES on the confirmation, the cheats label |

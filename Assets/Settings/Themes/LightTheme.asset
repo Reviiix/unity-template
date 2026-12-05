@@ -12,16 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d84cf2f789a8b479fb2a0111dbf44fc6, type: 3}
   m_Name: LightTheme
   m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Theming.ThemePalette
-  background: {r: 0.9529412, g: 0.95686275, b: 0.9647059, a: 1}
-  surface: {r: 1, g: 1, b: 1, a: 1}
-  raised: {r: 1, g: 1, b: 1, a: 1}
-  muted: {r: 0.93333334, g: 0.9411765, b: 0.9529412, a: 1}
-  border: {r: 0.89411765, g: 0.90588236, b: 0.92156863, a: 1}
+  background: {r: 0.9215686, g: 0.9294118, b: 0.9411765, a: 1}
+  surface: {r: 0.9607843, g: 0.9647059, b: 0.972549, a: 1}
+  raised: {r: 0.9764706, g: 0.9803922, b: 0.9843137, a: 1}
+  muted: {r: 0.9098039, g: 0.9176471, b: 0.9333333, a: 1}
+  border: {r: 0.8627451, g: 0.8784314, b: 0.8980392, a: 1}
   track: {r: 0.7882353, g: 0.80784315, b: 0.8392157, a: 1}
   textPrimary: {r: 0.08235294, g: 0.09019608, b: 0.10980392, a: 1}
   textSecondary: {r: 0.36078432, g: 0.3882353, b: 0.4392157, a: 1}
-  textTertiary: {r: 0.4, g: 0.42745098, b: 0.47843137, a: 1}
-  accent: {r: 0.24313726, g: 0.3882353, b: 0.8666667, a: 1}
+  textTertiary: {r: 0.3882353, g: 0.4156863, b: 0.4666667, a: 1}
+  accent: {r: 0.2313725, g: 0.372549, b: 0.8509804, a: 1}
   onAccent: {r: 1, g: 1, b: 1, a: 1}
   accentSoft: {r: 0.85882354, g: 0.8980392, b: 0.9882353, a: 1}
   danger: {r: 0.8392157, g: 0.23137255, b: 0.24705882, a: 1}
