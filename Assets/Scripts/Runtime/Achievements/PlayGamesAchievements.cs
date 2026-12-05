@@ -78,10 +78,10 @@ namespace UnityTemplate.Achievements
         }
 #endif
 
-        /// <summary>Unlocks the achievement on Play Games if it has a Google Play id.</summary>
+        /// <summary>Unlocks a permanent achievement on Play Games if it has a Google Play id; weekly ones stay in the game, because Play Games achievements can't be reset or rotated.</summary>
         private void Report(AchievementInfo achievement)
         {
-            if (!IsSignedIn || !playIds.TryGetValue(achievement.Id, out var playId))
+            if (!IsSignedIn || achievement is not PermanentAchievementInfo permanent || !playIds.TryGetValue(permanent.Id, out var playId))
             {
                 return;
             }
@@ -90,7 +90,7 @@ namespace UnityTemplate.Achievements
             {
                 if (!isSuccess)
                 {
-                    Debug.LogWarning("Play Games did not accept the unlock of " + achievement.Id);
+                    Debug.LogWarning("Play Games did not accept the unlock of " + achievement.Key);
                 }
             });
 #endif
