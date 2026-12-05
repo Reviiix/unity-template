@@ -15,7 +15,7 @@
 
 Because all of this happens in `Awake`, every other component can resolve services in its own `Awake`/`OnEnable`.
 
-`GameInitialiser.Start` (asynchronous) starts the background Remote Config fetch and analytics, and runs the start-up popups: the welcome popup until its one-off reward (1000 credits and 100 premium credits) is claimed, then the SHARE USAGE DATA? question if analytics is on and the player hasn't answered; otherwise that question (if still unanswered), the anniversary popup and then the daily bonus popup, one after another.
+`GameInitialiser.Start` (asynchronous) starts the background Remote Config fetch and analytics, and runs the start-up popups. The SHARE USAGE DATA? question comes first, before anything else, if analytics is on and the player hasn't answered. Only once it is answered (or not needed) do the ads (with Apple's tracking prompt on iOS), the ad pass store and Play Games sign-in start. Then come the welcome popup until its one-off reward (1000 credits and 100 premium credits) is claimed, or otherwise the anniversary popup and then the daily bonus popup, one after another.
 
 `OnApplicationPause(true)` and `OnApplicationQuit` save, because mobile operating systems kill backgrounded apps without warning.
 
