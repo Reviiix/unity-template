@@ -1520,6 +1520,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   popUpMenu: {fileID: 1147024440466441285}
   closeButton: {fileID: 1147024439875895151}
+  dimmedBackground: {fileID: 8417195135966634301}
   title: {fileID: 1147024439581739400}
   creditsAmount: {fileID: 8392749342880747108}
   premiumCreditsAmount: {fileID: 3121421408227702623}
@@ -1554,3 +1555,15 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 7227139754540894560}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8417195135966634301 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1190101703302342749, guid: 4cbd37fd26440426c94a9ed11e3446a0,
+    type: 3}
+  m_PrefabInstance: {fileID: 7227139754540894560}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

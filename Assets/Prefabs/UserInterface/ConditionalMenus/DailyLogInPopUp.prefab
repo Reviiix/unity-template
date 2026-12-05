@@ -3130,8 +3130,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   popUpMenu: {fileID: 1882538072969307118}
   closeButton: {fileID: 1882538073694410948}
+  dimmedBackground: {fileID: 6990977094753027734}
   bonusWheel: {fileID: 7307053988370366780}
   proceedButton: {fileID: 5034767200278065035}
   buttonText: {fileID: 6200554579776974222}
   consecutiveOpensDisplay: {fileID: 5426467246821159755}
   wheelWinDisplay: {fileID: 547364634037770733}
+--- !u!114 &6990977094753027734 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1190101703302342749, guid: 4cbd37fd26440426c94a9ed11e3446a0,
+    type: 3}
+  m_PrefabInstance: {fileID: 8178791533970583243}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

@@ -154,6 +154,38 @@ namespace UnityTemplate.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator ClosingAPopUpClearsTheDimmedBackgroundBeforeThePanelMoves()
+        {
+            WriteSave(new SaveData { timesOpened = 3, firstOpenDateTicks = DateTime.Today.AddDays(-2).Ticks, lastDailyBonusDay = DayNumber(DateTime.Today) });
+            yield return LoadInitialisation();
+
+            FindLoadedButton("BTN_Settings").onClick.Invoke();
+            FindLoadedButton("BTN_DeleteAllData").onClick.Invoke();
+            var confirmation = ServiceLocator.Get<UserInterfaceManager>().ConfirmationScreen;
+            yield return WaitUntil(() => confirmation.State == PopUpState.Open);
+            var background = confirmation.transform.Find("IMG_GreyBackground").GetComponent<Graphic>();
+            var panel = confirmation.transform.Find("GRP_Content");
+            Assert.AreEqual(1f, background.canvasRenderer.GetAlpha(), "The dimmed background isn't showing while the popup is open.");
+
+            FindButtonByName(confirmation.gameObject, "BTN_No").onClick.Invoke();
+            var hasBackgroundCleared = false;
+            while (confirmation.State != PopUpState.Hidden)
+            {
+                var backgroundAlpha = background.canvasRenderer.GetAlpha();
+                hasBackgroundCleared |= backgroundAlpha <= 0f;
+                Assert.IsFalse(panel.localPosition.x < -1f && backgroundAlpha > 0f, $"The panel moved while the dimmed background was still showing (alpha {backgroundAlpha}).");
+                yield return null;
+            }
+            Assert.IsTrue(hasBackgroundCleared, "The dimmed background never faded out.");
+
+            FindLoadedButton("BTN_DeleteAllData").onClick.Invoke();
+            yield return WaitUntil(() => confirmation.State == PopUpState.Open);
+            Assert.AreEqual(1f, background.canvasRenderer.GetAlpha(), "The dimmed background didn't come back when the popup opened again.");
+            FindButtonByName(confirmation.gameObject, "BTN_No").onClick.Invoke();
+            yield return WaitUntil(() => confirmation.State == PopUpState.Hidden);
+        }
+
+        [UnityTest]
         public IEnumerator StartFadesOutAndLoadsTheTutorialStage()
         {
             WriteSave(new SaveData { timesOpened = 3, firstOpenDateTicks = DateTime.Today.AddDays(-2).Ticks, lastDailyBonusDay = DayNumber(DateTime.Today) });
