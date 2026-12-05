@@ -138,6 +138,28 @@ namespace UnityTemplate.Tests
             }
         }
 
+        /// <summary>Checks that every popup prefab names its dimmed background, the full-screen image beside its panel that fades out before the panel slides away.</summary>
+        [Test]
+        public void EveryPopUpNamesItsDimmedBackground()
+        {
+            var popUpBase = AssetDatabase.LoadAssetAtPath<GameObject>(PopUpBasePath);
+            var popUps = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Prefabs/UserInterface" })
+                .Select(guid => AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(guid)))
+                .Where(prefab => PrefabUtility.GetCorrespondingObjectFromOriginalSource(prefab) == popUpBase && prefab != popUpBase)
+                .ToList();
+            Assert.GreaterOrEqual(popUps.Count, 5, "Expected the five popup variants of PopUp.prefab.");
+            foreach (var popUp in popUps)
+            {
+                var window = popUp.GetComponent<PopUpWindow>();
+                Assert.IsNotNull(window, $"{popUp.name} has no PopUpWindow on its root.");
+                var serialized = new SerializedObject(window);
+                var background = serialized.FindProperty("dimmedBackground").objectReferenceValue as Component;
+                var panel = serialized.FindProperty("popUpMenu").objectReferenceValue as Transform;
+                Assert.IsNotNull(background, $"{popUp.name}.dimmedBackground is not assigned.");
+                Assert.IsFalse(panel != null && background.transform.IsChildOf(panel), $"{popUp.name}.dimmedBackground is inside the panel, so it would slide with it.");
+            }
+        }
+
         /// <summary>Asserts that a component sits on the root of a scene instance of a variant of the given base prefab, and comes from the variant rather than a scene override.</summary>
         private void AssertIsSceneInstanceOfVariant(Component component, string basePrefabPath)
         {
