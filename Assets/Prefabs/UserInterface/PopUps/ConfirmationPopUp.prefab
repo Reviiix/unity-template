@@ -453,6 +453,18 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 559801b84eb49488382e2561d0b26cce, type: 3}
+--- !u!114 &7162628943728940228 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8031437059008511673, guid: 559801b84eb49488382e2561d0b26cce,
+    type: 3}
+  m_PrefabInstance: {fileID: 870215490729486973}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!114 &8121424497065498305 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8982069838562704572, guid: 559801b84eb49488382e2561d0b26cce,
@@ -684,6 +696,10 @@ MonoBehaviour:
   closeButton: {fileID: 0}
   confirm: {fileID: 5204171461390478264}
   deny: {fileID: 8121424497065498305}
+  title: {fileID: 4937208328621661276}
+  message: {fileID: 3379258086295495456}
+  confirmLabel: {fileID: 6623444581993949629}
+  denyLabel: {fileID: 7162628943728940228}
 --- !u!1001 &8785306318905301262
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -825,3 +841,15 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 8785306318905301262}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6623444581993949629 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2450132254436126899, guid: 3bfeebbd1b3f845a3a5af39df63a7739,
+    type: 3}
+  m_PrefabInstance: {fileID: 8785306318905301262}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI

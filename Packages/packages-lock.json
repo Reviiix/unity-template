@@ -6,6 +6,30 @@
       "source": "embedded",
       "dependencies": {}
     },
+    "com.google.firebase.analytics": {
+      "version": "file:Firebase/com.google.firebase.analytics-14.2.0.tgz",
+      "depth": 0,
+      "source": "local-tarball",
+      "dependencies": {
+        "com.google.firebase.app": "14.2.0"
+      }
+    },
+    "com.google.firebase.app": {
+      "version": "file:Firebase/com.google.firebase.app-14.2.0.tgz",
+      "depth": 0,
+      "source": "local-tarball",
+      "dependencies": {
+        "com.google.external-dependency-manager": "1.2.190"
+      }
+    },
+    "com.google.firebase.remote-config": {
+      "version": "file:Firebase/com.google.firebase.remote-config-14.2.0.tgz",
+      "depth": 0,
+      "source": "local-tarball",
+      "dependencies": {
+        "com.google.firebase.app": "14.2.0"
+      }
+    },
     "com.google.play.games": {
       "version": "2.3.0",
       "depth": 0,

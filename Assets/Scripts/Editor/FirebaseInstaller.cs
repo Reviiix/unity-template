@@ -6,21 +6,21 @@ using UnityEngine.Networking;
 
 namespace UnityTemplate.EditorTools
 {
-    /// <summary>Tools > Firebase > Install Remote Config: downloads Google's Firebase App and Remote Config packages (about 63 MB, too big to ship in the template) into Packages/Firebase and adds them to the manifest, which switches on FirebaseConfiguration.</summary>
+    /// <summary>Tools > Firebase > Install: downloads Google's Firebase App, Remote Config and Analytics packages (about 64 MB, too big to ship in the template) into Packages/Firebase and adds them to the manifest, which switches on FirebaseConfiguration and FirebaseAnalytics.</summary>
     public static class FirebaseInstaller
     {
         private const string Version = "14.2.0";
         private const string Folder = "Packages/Firebase";
         private const string ManifestPath = "Packages/manifest.json";
         private const string DownloadUrlFormat = "https://dl.google.com/games/registry/unity/{0}/{0}-{1}.tgz";
-        private static readonly string[] _packageIds = { "com.google.firebase.app", "com.google.firebase.remote-config" };
+        private static readonly string[] _packageIds = { "com.google.firebase.app", "com.google.firebase.remote-config", "com.google.firebase.analytics" };
 
         /// <summary>Asks first (outside batch mode), then downloads both packages and adds them to the manifest.</summary>
-        [MenuItem("Tools/Firebase/Install Remote Config")]
+        [MenuItem("Tools/Firebase/Install")]
         public static void Install()
         {
-            var isConfirmed = Application.isBatchMode || EditorUtility.DisplayDialog("Install Firebase Remote Config",
-                $"Download Firebase App and Remote Config {Version} (about 63 MB) from dl.google.com into {Folder} and add them to the project?\n\nCommit the downloaded files so teammates get them. Then add google-services.json and GoogleService-Info.plist from the Firebase console and set Remote Config Source to Firebase on GameInitialiser.",
+            var isConfirmed = Application.isBatchMode || EditorUtility.DisplayDialog("Install Firebase",
+                $"Download Firebase App, Remote Config and Analytics {Version} (about 64 MB) from dl.google.com into {Folder} and add them to the project?\n\nCommit the downloaded files so teammates get them. Then add google-services.json and GoogleService-Info.plist from the Firebase console and set Remote Config Source to Firebase on GameInitialiser.",
                 "Install", "Cancel");
             if (!isConfirmed)
             {
@@ -45,7 +45,7 @@ namespace UnityTemplate.EditorTools
                 EditorUtility.ClearProgressBar();
             }
             Client.Resolve();
-            Debug.Log("Firebase Remote Config " + Version + " installed.");
+            Debug.Log("Firebase " + Version + " installed.");
         }
 
         /// <summary>Downloads one file with a progress bar; returns false (and logs why) when it fails.</summary>
