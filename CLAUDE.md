@@ -25,7 +25,7 @@ Run New Game Setup once on the `feature/setup` branch. It sets the product name 
 unity run . --no-tail -- -executeMethod UnityTemplate.EditorTools.NewGameSetup.ApplyFromCommandLine -gameName "My Game"
 ```
 
-Pass `-websiteUrl <url>` to point the version text at a page. With a live Editor, `NewGameSetup.Apply("My Game")` does the same. Humans use **Tools > New Game Setup...**. Linking the game to its own Unity Cloud project (for Remote Config) is a separate, manual step.
+Pass `-websiteUrl <url>` to point the version text at a page. With a live Editor, `NewGameSetup.Apply("My Game")` does the same. Humans use **Tools > New Game Setup...**. It also deletes the template's Firebase config files; giving the game its own Firebase project (README, Common tasks) is a separate, manual step.
 
 ## Editing assets headlessly
 
@@ -45,7 +45,7 @@ Edit scenes, prefabs and ScriptableObjects through Editor scripts, never by hand
 
 ## Checking a stage in Play Mode
 
-On a first boot the welcome popup (on later boots, the daily or anniversary popup) covers the menu, and START waits until it closes. `StagePlayCheck` does the steps in one call, also in a batch-mode Editor:
+On a first boot the welcome popup and then the SHARE USAGE DATA? question (on later boots, the daily or anniversary popup) cover the menu, and START waits until they close. `StagePlayCheck` does the steps in one call, also in a batch-mode Editor:
 
 1. With an Editor open on the project, run `UnityTemplate.EditorTools.StagePlayCheck.Play(group, stage)`, e.g. `Play(0, 0)` for the first stage. Humans use **Tools > Scenes > Play First Stage (Skip Start-Up Popups)**.
 2. It enters Play Mode from `Initialisation.unity`, closes the start-up popups and calls `StageLoader.LoadStage`. When the stage shows, it logs `StagePlayCheck: stage loaded: <group>-<stage>`. A missing scene or a 60-second timeout logs an error instead.
