@@ -17,6 +17,8 @@ namespace UnityTemplate.Core
 
         public bool IsLoaded { get; private set; }
         public event Action DataLoaded;
+        /// <summary>Raised on every save with the complete data just collected from every service, whether or not the write succeeded.</summary>
+        public event Action<SaveData> Saved;
 
         /// <summary>Creates the service for a save folder; the game passes Application.persistentDataPath and tests pass a temporary folder.</summary>
         public SaveService(string folder)
@@ -63,6 +65,7 @@ namespace UnityTemplate.Core
             {
                 Debug.LogError("Saving failed: " + exception);
             }
+            Saved?.Invoke(data);
         }
 
         /// <summary>Deletes the save files and resets every registered service to a new game; listeners of DataLoaded refresh their display.</summary>
