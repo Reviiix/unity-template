@@ -88,17 +88,15 @@ Linux IL2CPP builds need `com.unity.toolchain.linux-x86_64-linux`, which the tem
 {
   "Holiday": "None",
   "AmountOfExperienceLevels": 50,
-  "DynamicAchievements": {
-    "highScore": -1, "highScoreReward": 0,
-    "consecutivePlayTimeInSeconds": -1, "consecutivePlayTimeInSecondsReward": 0,
-    "totalPlayTimeInSeconds": -1, "totalPlayTimeInSecondsReward": 0,
-    "experienceGained": -1, "experienceGainedReward": 0,
-    "stagesComplete": -1, "stagesCompleteReward": 0
+  "WeeklyAchievements": {
+    "weeks": [
+      { "start": "2026-12-07", "ids": ["weekly-score-250", "weekly-play-30", "weekly-stages-3"] }
+    ]
   }
 }
 ```
 
-A target of `-1` disables that weekly achievement. Missing values keep the fallback's, and an invalid configuration is ignored.
+`WeeklyAchievements` schedules weeks: `start` is the week's Monday (weeks run from midnight UTC on Monday) and `ids` are ids from the weekly pool in `AchievementCatalogue.asset`. A listed week takes its ids in order, skipping unknown or repeated ones, and tops up from the rotation; a week that isn't listed (or `"weeks": []`) uses the rotation, which gives every phone the same achievements each week. Like the rest of the configuration, a schedule change applies from the next launch, so schedule weeks at least a day ahead. Missing values keep the fallback's, and an invalid configuration is ignored.
 
 #### Fallback configuration
 
@@ -155,7 +153,7 @@ How the code fits together (boot order, services, saves, popups) is described in
 | Add a service | Write a plain C# class (implement `ISaveable` if it saves), create it and register it in `GameInitialiser.Awake`, then resolve it from MonoBehaviours with `ServiceLocator.Get<T>()` in `OnEnable`. |
 | Save a new value | Add a field to `SaveData`, read it in the owning service's `Load` and write it in `Save`. Never rename or retype an existing field; bump `SaveData.CurrentVersion` and migrate if a field's meaning changes. |
 | Pool a new object | Add an entry to `PoolKey` (append only) and a pool on the `ObjectPooler` in `Initialisation.unity`, then use `ObjectPooler.Get`/`Release`. |
-| Change achievements | Edit `Assets/Settings/AchievementCatalogue.asset`. Switch the feature on with **Achievements Enabled** on `GameInitialiser`. |
+| Change achievements | Edit `Assets/Settings/AchievementCatalogue.asset`: the permanent achievements, and the weekly pool (each with an id, title, goal, target and reward; ids are saved and used in the Remote Config schedule, so never change a released one) and how many a week takes. Switch the feature on with **Achievements Enabled** on `GameInitialiser`. Weekly achievements reset each Monday at midnight UTC, count only that week's progress, pay premium credits like permanent ones and are never sent to Play Games. A game feeds them by calling `ProgressService.SubmitScore` when a stage ends and `ProgressService.RecordRating` when a stage is completed; experience and play time are counted automatically. |
 | Play a stage quickly | **Tools > Scenes > Play First Stage (Skip Start-Up Popups)**, or `StagePlayCheck.Play(group, stage)` from a script: boots the game, closes the start-up popups, loads the stage, and restores your save when you leave Play Mode. |
 | Set the menu links | Fill in **Url** on the `OpenURLButton` of each link (the social and store buttons in `SettingsMenu.prefab`; the version text in `Initialisation.unity`, which New Game Setup can set). A link button with no URL hides itself, except the version text. In WebGL the link opens from the browser's own click, so pop-up blockers allow it, and a notice explains for 5 seconds that browsers may block the new tab (`UserInterfaceManager.ShowNotice` shows any short message the same way). |
 | Change the welcome reward | Edit `WelcomeCredits` and `WelcomePremiumCredits` in `EngagementService`. The welcome popup shows on the first launch and again on later launches until CLAIM, X or Android back pays the reward once. |

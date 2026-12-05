@@ -63,19 +63,11 @@ namespace UnityTemplate.Tests
             Assert.AreEqual(10, credits.GetBalance(Currency.PremiumCredits));
         }
 
-        [Test]
-        public void DisabledRemoteTargetsCreateNoDynamicAchievements()
-        {
-            var (achievements, _, _) = CreateServices(true);
-
-            Assert.AreEqual(0, achievements.DynamicAchievements.Count);
-        }
-
         private (AchievementService, CreditsService, SaveService) CreateServices(bool enabled)
         {
             var saveService = folder.CreateSaveService();
             var credits = new CreditsService(saveService);
-            var achievements = new AchievementService(saveService, credits, catalogue, new DynamicAchievementTargets(), enabled);
+            var achievements = new AchievementService(saveService, credits, catalogue, enabled);
             saveService.Register(credits);
             saveService.Register(achievements);
             saveService.Load();

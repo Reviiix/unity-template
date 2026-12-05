@@ -1,4 +1,6 @@
+using System;
 using NUnit.Framework;
+using UnityTemplate.Achievements;
 using UnityTemplate.Core;
 
 namespace UnityTemplate.Tests
@@ -9,11 +11,10 @@ namespace UnityTemplate.Tests
         [Test]
         public void ValidJsonOverridesTheDefaults()
         {
-            var configuration = RemoteConfiguration.Parse("{\"AmountOfExperienceLevels\":80,\"DynamicAchievements\":{\"highScore\":500,\"highScoreReward\":20}}");
+            var configuration = RemoteConfiguration.Parse("{\"AmountOfExperienceLevels\":80,\"WeeklyAchievements\":{\"weeks\":[{\"start\":\"2026-12-07\",\"ids\":[\"weekly-a\"]}]}}");
 
             Assert.AreEqual(80, configuration.AmountOfExperienceLevels);
-            Assert.AreEqual(500, configuration.DynamicAchievements.highScore);
-            Assert.AreEqual(20, configuration.DynamicAchievements.highScoreReward);
+            Assert.AreEqual(new[] { "weekly-a" }, configuration.WeeklyAchievements.GetIds(AchievementWeeks.GetWeekNumber(new DateTime(2026, 12, 7, 0, 0, 0, DateTimeKind.Utc))));
         }
 
         [TestCase(null)]
@@ -56,10 +57,10 @@ namespace UnityTemplate.Tests
 
             var configuration = RemoteConfiguration.Parse(null, fallback);
             configuration.AmountOfExperienceLevels = 10;
-            configuration.DynamicAchievements.highScore = 5;
+            configuration.WeeklyAchievements = null;
 
             Assert.AreEqual(60, fallback.AmountOfExperienceLevels);
-            Assert.AreEqual(DynamicAchievementTargets.DisabledTarget, fallback.DynamicAchievements.highScore);
+            Assert.IsNotNull(fallback.WeeklyAchievements);
         }
 
         [Test]

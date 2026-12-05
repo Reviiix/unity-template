@@ -198,7 +198,7 @@ namespace UnityTemplate.Analytics
         /// <summary>Logs an unlocked achievement.</summary>
         private void OnAchievementUnlocked(AchievementInfo achievement)
         {
-            Send("unlock_achievement", ("achievement_id", achievement.Id.ToString()));
+            Send("unlock_achievement", ("achievement_id", achievement.Key));
         }
 
         /// <summary>Keeps the statistics from the save that just happened and sends any that changed.</summary>
