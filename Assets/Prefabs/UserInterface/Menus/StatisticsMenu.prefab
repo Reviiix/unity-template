@@ -509,7 +509,7 @@ GameObject:
   - component: {fileID: 4473245296846735104}
   - component: {fileID: 2500322892212265536}
   m_Layer: 0
-  m_Name: TXT_NoDynamicAchievementsSet
+  m_Name: TXT_NoWeeklyAchievementsSet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1516,7 +1516,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5341649558015983901}
   m_Layer: 0
-  m_Name: GRP_Dynamic
+  m_Name: GRP_Weekly
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
