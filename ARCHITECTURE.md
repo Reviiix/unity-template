@@ -32,9 +32,10 @@ Because all of this happens in `Awake`, every other component can resolve servic
 | `AdPassService` | C# | The remove-ads pass (Unity IAP non-consumable): connects the store, fetches the product and past purchases, grants and confirms orders, restores on request; off until on sale in `AdsSettings` | via `AdsService` (`adsRemoved`) | `Changed` |
 | `PlayGamesAchievements` | C# | Android only: signs in to Google Play Games and reports unlocked achievements that have a Google Play id; off until enabled on `GameInitialiser` | - | - |
 | `ExperienceService` | C# | Experience and level (table precomputed once) | total experience | `ExperienceChanged`, `LevelChanged` |
-| `ProgressService` | C# | Stage ratings, unlocks, CONTINUE target, high score | ratings, high score | - |
+| `ProgressService` | C# | Stage ratings, unlocks, CONTINUE target, high score | ratings, high score | `StageCompleted`, `ScoreSubmitted` |
 | `EngagementService` | C# | App opens, play time, the welcome reward, daily bonus and streak, anniversaries | yes | - |
-| `AchievementService` | C# | Permanent and remotely configured achievements | unlocked ids | `AchievementUnlocked` |
+| `AchievementService` | C# | Permanent achievements; pays and announces every unlock, weekly ones included | unlocked ids | `AchievementUnlocked` |
+| `WeeklyAchievementService` | C# | This week's achievements: chosen from the catalogue's weekly pool (by `ScheduledWeeklyAchievements` from the Remote Config schedule, topped up by `RotatingWeeklyAchievements`), the week's progress, and a fresh, all-locked set each Monday at midnight UTC (`AchievementWeeks`) | the week, its unlocks and progress | `WeekChanged` |
 | `AccessibilityService` | C# | Text size, bold text, high contrast, reduced motion; a new save starts from the device's settings | yes | `Changed` |
 | `ScreenReaderService` | C# | VoiceOver and TalkBack: turns what is on screen into accessibility nodes while a screen reader is on | - | - |
 | `AnalyticsService` | C# | Firebase Analytics events (screens, stages, scores, levels, achievements, currency), sent only after the player agrees to share usage data; ad-related consent always denied; switches Crashlytics crash reports on and off with the same answer (`CrashReporting`) | consent answer | `Changed` |
