@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Threading.Tasks;
 using UnityTemplate.Achievements;
 using UnityTemplate.Core;
@@ -11,19 +12,22 @@ using Firebase.Analytics;
 
 namespace UnityTemplate.Analytics
 {
-    /// <summary>Sends gameplay events to Firebase Analytics, only after the player agrees to share usage data (asked once at start-up, changeable in Settings). Ad storage, ad user data and ad personalisation are always denied.</summary>
+    /// <summary>Sends gameplay events and the player's statistics (as user properties) to Firebase Analytics, only after the player agrees to share usage data (asked once at start-up, changeable in Settings). Ad storage, ad user data and ad personalisation are always denied.</summary>
     public sealed class AnalyticsService : ISaveable, IDisposable
     {
         private readonly SaveService saveService;
         private readonly FirebaseStartup firebase;
         private readonly bool isEnabled;
         private readonly Action<string, IReadOnlyList<(string Name, object Value)>> send;
+        private readonly Action<string, string> setUserProperty;
+        private readonly Dictionary<string, string> sentUserProperties = new();
         private readonly bool isUsingFirebase;
         private CreditsService credits;
         private ExperienceService experience;
         private AchievementService achievements;
         private bool isFirebaseReady;
         private Task<bool> readyTask;
+        private SaveData latestData;
 
         public event Action Changed;
 
@@ -40,17 +44,18 @@ namespace UnityTemplate.Analytics
         public bool IsSharingAllowed { get; private set; }
         public bool ShouldAskForConsent => IsAvailable && !HasAnswered;
 
-        /// <summary>Creates the service; send replaces Firebase as the event destination (tests pass their own).</summary>
-        public AnalyticsService(SaveService saveService, FirebaseStartup firebase, bool isEnabled, Action<string, IReadOnlyList<(string Name, object Value)>> send = null)
+        /// <summary>Creates the service; send and setUserProperty replace Firebase as the destination of events and user properties (tests pass their own).</summary>
+        public AnalyticsService(SaveService saveService, FirebaseStartup firebase, bool isEnabled, Action<string, IReadOnlyList<(string Name, object Value)>> send = null, Action<string, string> setUserProperty = null)
         {
             this.saveService = saveService;
             this.firebase = firebase;
             this.isEnabled = isEnabled;
             isUsingFirebase = send == null;
             this.send = send ?? SendToFirebase;
+            this.setUserProperty = setUserProperty ?? SetUserPropertyInFirebase;
         }
 
-        /// <summary>Follows currency, level and achievement changes, then waits for Firebase and applies the saved consent.</summary>
+        /// <summary>Follows currency, level and achievement changes and every save, then waits for Firebase, applies the saved consent and sends the player's statistics.</summary>
         public async void Initialise(CreditsService creditsService, ExperienceService experienceService, AchievementService achievementService)
         {
             if (!IsAvailable)
@@ -72,9 +77,11 @@ namespace UnityTemplate.Analytics
             {
                 achievements.AchievementUnlocked += OnAchievementUnlocked;
             }
+            saveService.Saved += OnSaved;
             readyTask = isUsingFirebase ? firebase.WaitUntilReadyAsync() : Task.FromResult(true);
             isFirebaseReady = await readyTask;
             ApplyConsent();
+            SendUserProperties();
         }
 
         /// <summary>Returns true when the player should be asked to share usage data: analytics is on, they haven't answered and Firebase can run, so a project without its Firebase config files never asks.</summary>
@@ -87,11 +94,16 @@ namespace UnityTemplate.Analytics
             return await readyTask && !HasAnswered;
         }
 
-        /// <summary>Records the player's answer, applies it to Firebase and saves.</summary>
+        /// <summary>Records the player's answer, applies it to Firebase and saves (which sends the statistics if they agreed).</summary>
         public void SetSharingAllowed(bool isAllowed)
         {
             HasAnswered = true;
             IsSharingAllowed = isAllowed;
+            if (!isAllowed)
+            {
+                // Agreeing again later sends every statistic afresh.
+                sentUserProperties.Clear();
+            }
             ApplyConsent();
             saveService.Save();
             Changed?.Invoke();
@@ -121,11 +133,12 @@ namespace UnityTemplate.Analytics
             Send("post_score", ("score", (long)score));
         }
 
-        /// <summary>Restores the consent answer.</summary>
+        /// <summary>Restores the consent answer and keeps the loaded statistics to send once Firebase is ready.</summary>
         public void Load(SaveData data)
         {
             HasAnswered = data.usageDataAnswered;
             IsSharingAllowed = data.usageDataAllowed;
+            latestData = data;
         }
 
         /// <summary>Writes the consent answer.</summary>
@@ -150,6 +163,7 @@ namespace UnityTemplate.Analytics
             {
                 achievements.AchievementUnlocked -= OnAchievementUnlocked;
             }
+            saveService.Saved -= OnSaved;
         }
 
         /// <summary>Names a stage by its group and stage numbers, e.g. 0-2, as StagePlayCheck does.</summary>
@@ -180,6 +194,64 @@ namespace UnityTemplate.Analytics
         private void OnAchievementUnlocked(AchievementInfo achievement)
         {
             Send("unlock_achievement", ("achievement_id", achievement.Id.ToString()));
+        }
+
+        /// <summary>Keeps the statistics from the save that just happened and sends any that changed.</summary>
+        private void OnSaved(SaveData data)
+        {
+            latestData = data;
+            SendUserProperties();
+        }
+
+        /// <summary>Sends the player's statistics as user properties when analytics is available, Firebase is ready and the player has agreed; a property is only sent again when its value changes. Names are at most 24 characters and values at most 36, Google Analytics' limits.</summary>
+        private void SendUserProperties()
+        {
+            if (!IsAvailable || !isFirebaseReady || !IsSharingAllowed || latestData == null)
+            {
+                return;
+            }
+            var stagesCompleted = 0;
+            var stageStars = 0;
+            foreach (var rating in latestData.stageRatings ?? Array.Empty<int>())
+            {
+                if (rating > 0)
+                {
+                    stagesCompleted++;
+                    stageStars += rating;
+                }
+            }
+            if (experience != null)
+            {
+                SetUserProperty("experience_level", experience.CurrentLevel + 1);
+            }
+            SetUserProperty("total_experience", latestData.totalExperience);
+            SetUserProperty("times_opened", latestData.timesOpened);
+            SetUserProperty("play_time_minutes", (long)TimeSpan.FromTicks(latestData.totalPlayTimeTicks).TotalMinutes);
+            SetUserProperty("high_score", latestData.highScore);
+            SetUserProperty("stages_completed", stagesCompleted);
+            SetUserProperty("stage_stars", stageStars);
+            SetUserProperty("achievements_unlocked", latestData.unlockedAchievements?.Length ?? 0);
+            SetUserProperty("daily_streak", latestData.dailyBonusStreak);
+            SetUserProperty("credits", latestData.credits);
+            SetUserProperty("premium_credits", latestData.premiumCredits);
+            SetUserProperty("ads_removed", latestData.adsRemoved ? "true" : "false");
+        }
+
+        /// <summary>Sends one user property as a whole number.</summary>
+        private void SetUserProperty(string name, long value)
+        {
+            SetUserProperty(name, value.ToString(CultureInfo.InvariantCulture));
+        }
+
+        /// <summary>Sends one user property unless it was already sent with this value.</summary>
+        private void SetUserProperty(string name, string value)
+        {
+            if (sentUserProperties.TryGetValue(name, out var sentValue) && sentValue == value)
+            {
+                return;
+            }
+            sentUserProperties[name] = value;
+            setUserProperty(name, value);
         }
 
         /// <summary>Sends an event when analytics is available, Firebase is ready and the player has agreed.</summary>
@@ -228,6 +300,14 @@ namespace UnityTemplate.Analytics
                 };
             }
             FirebaseAnalytics.LogEvent(eventName, firebaseParameters);
+#endif
+        }
+
+        /// <summary>Sets a user property in Firebase Analytics.</summary>
+        private static void SetUserPropertyInFirebase(string name, string value)
+        {
+#if FIREBASE_ANALYTICS && (UNITY_ANDROID || UNITY_IOS || UNITY_EDITOR)
+            FirebaseAnalytics.SetUserProperty(name, value);
 #endif
         }
     }
