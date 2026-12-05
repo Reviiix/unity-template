@@ -14,8 +14,11 @@ namespace UnityTemplate.UserInterface.MainMenus
         [SerializeField] private ToggleSwitch darkModeSwitch;
         [SerializeField] private ToggleSwitch effectsSwitch;
         [SerializeField] private ToggleSwitch usageDataSwitch;
-        [Tooltip("The share usage data row, hidden when analytics is off.")]
+        [Tooltip("The share usage data row, hidden with its divider when analytics is off.")]
         [SerializeField] private GameObject usageDataRow;
+        [SerializeField] private GameObject usageDataDivider;
+        [Tooltip("The rows panel, which shrinks by a row when the share usage data row is hidden.")]
+        [SerializeField] private LayoutElement preferencesLayout;
         [SerializeField] private Button accessibilityButton;
         [SerializeField] private Button deleteAllDataButton;
         private UserInterfaceManager userInterface;
@@ -36,7 +39,10 @@ namespace UnityTemplate.UserInterface.MainMenus
             accessibility.Changed += ShowEffects;
             effectsSwitch.Toggle.onValueChanged.AddListener(accessibility.SetEffectsOn);
             analytics = ServiceLocator.Get<AnalyticsService>();
-            usageDataRow.SetActive(analytics.IsAvailable);
+            if (!analytics.IsAvailable)
+            {
+                HideUsageDataRow();
+            }
             ShowUsageData();
             analytics.Changed += ShowUsageData;
             usageDataSwitch.Toggle.onValueChanged.AddListener(analytics.SetSharingAllowed);
@@ -56,6 +62,16 @@ namespace UnityTemplate.UserInterface.MainMenus
             {
                 analytics.Changed -= ShowUsageData;
             }
+        }
+
+        /// <summary>Hides the share usage data row and its divider and shrinks the rows panel to match.</summary>
+        private void HideUsageDataRow()
+        {
+            var rowHeight = ((RectTransform)usageDataRow.transform).rect.height;
+            usageDataRow.SetActive(false);
+            usageDataDivider.SetActive(false);
+            preferencesLayout.minHeight -= rowHeight;
+            preferencesLayout.preferredHeight -= rowHeight;
         }
 
         /// <summary>Sets the share usage data switch to the player's answer.</summary>
