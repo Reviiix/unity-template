@@ -176,6 +176,7 @@ GameObject:
   - component: {fileID: 8184245160246815564}
   - component: {fileID: 8367883733286864121}
   - component: {fileID: 9174428032804451224}
+  - component: {fileID: 5127470643958193802}
   m_Layer: 0
   m_Name: GRP_Content
   m_TagString: Untagged
@@ -243,6 +244,18 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &5127470643958193802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 540734055907532488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edc320f0c9d524dab81299eeabbb3e30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityTemplate::UnityTemplate.UserInterface.Kit.ShrinkToFitHeight
 --- !u!1 &688010844756948418
 GameObject:
   m_ObjectHideFlags: 0
