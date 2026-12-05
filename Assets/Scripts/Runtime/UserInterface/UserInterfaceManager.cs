@@ -86,22 +86,26 @@ namespace UnityTemplate.UserInterface
             storeMenu.Initialise();
         }
 
-        /// <summary>Opens the main menu, then the welcome popup while its reward is unclaimed, or the anniversary and daily bonus popups one after another; stages cannot start until it finishes.</summary>
-        public async Awaitable ShowStartUpPopUpsAsync(bool dailyBonusEnabled)
+        /// <summary>Opens the main menu and asks SHARE USAGE DATA? before anything else, then calls usageDataAnswered (which starts the services that collect data) and shows the welcome popup while its reward is unclaimed, or the anniversary and daily bonus popups one after another; stages cannot start until it finishes.</summary>
+        public async Awaitable ShowStartUpPopUpsAsync(bool dailyBonusEnabled, System.Action usageDataAnswered)
         {
             ShowMenu(mainMenu);
             IsShowingStartUpPopUps = true;
             try
             {
+                await AskToShareUsageDataAsync();
+                if (this == null)
+                {
+                    return;
+                }
+                usageDataAnswered?.Invoke();
                 var engagement = ServiceLocator.Get<EngagementService>();
                 var today = System.DateTime.Now;
                 if (engagement.IsWelcomeRewardPending)
                 {
                     await OpenAddressablePopUpAsync(firstOpenPopUp);
-                    await AskToShareUsageDataAsync();
                     return;
                 }
-                await AskToShareUsageDataAsync();
                 if (engagement.IsAnniversaryAvailable(today)) await OpenAddressablePopUpAsync(anniversaryPopUp);
                 if (dailyBonusEnabled && engagement.IsDailyBonusAvailable(today)) await OpenAddressablePopUpAsync(dailyLogInPopUp);
             }

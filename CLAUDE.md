@@ -45,7 +45,7 @@ Edit scenes, prefabs and ScriptableObjects through Editor scripts, never by hand
 
 ## Checking a stage in Play Mode
 
-On a first boot the welcome popup and then the SHARE USAGE DATA? question (on later boots, the daily or anniversary popup) cover the menu, and START waits until they close. `StagePlayCheck` does the steps in one call, also in a batch-mode Editor:
+On a first boot the SHARE USAGE DATA? question and then the welcome popup (on later boots, the daily or anniversary popup) cover the menu, and START waits until they close. `StagePlayCheck` does the steps in one call, also in a batch-mode Editor:
 
 1. With an Editor open on the project, run `UnityTemplate.EditorTools.StagePlayCheck.Play(group, stage)`, e.g. `Play(0, 0)` for the first stage. Humans use **Tools > Scenes > Play First Stage (Skip Start-Up Popups)**.
 2. It enters Play Mode from `Initialisation.unity`, closes the start-up popups and calls `StageLoader.LoadStage`. When the stage shows, it logs `StagePlayCheck: stage loaded: <group>-<stage>`. A missing scene or a 60-second timeout logs an error instead.

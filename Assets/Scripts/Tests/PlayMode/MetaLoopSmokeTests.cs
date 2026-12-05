@@ -70,6 +70,7 @@ namespace UnityTemplate.Tests.PlayMode
 
             var engagement = ServiceLocator.Get<EngagementService>();
             Assert.AreEqual(1, engagement.TimesOpened);
+            yield return AnswerUsageDataQuestionIfAsked(false);
             var welcome = default(FirstOpenPopUpMenu);
             yield return WaitUntil(() => (welcome = Object.FindFirstObjectByType<FirstOpenPopUpMenu>()) != null && welcome.State == PopUpState.Open);
 
@@ -82,9 +83,9 @@ namespace UnityTemplate.Tests.PlayMode
             Assert.IsFalse(engagement.IsWelcomeRewardPending);
         }
 
-        /// <summary>On a first launch the share usage data question follows the welcome popup, and YES is saved; skipped when the project has no Firebase config files, as the game then doesn't ask.</summary>
+        /// <summary>On a first launch the share usage data question comes before the welcome popup, and YES is saved; skipped when the project has no Firebase config files, as the game then doesn't ask.</summary>
         [UnityTest]
-        public IEnumerator FirstLaunchAsksToShareUsageDataAfterTheWelcomePopUp()
+        public IEnumerator FirstLaunchAsksToShareUsageDataBeforeTheWelcomePopUp()
         {
             yield return LoadInitialisation();
             var analytics = ServiceLocator.Get<AnalyticsService>();
@@ -94,14 +95,16 @@ namespace UnityTemplate.Tests.PlayMode
             {
                 Assert.Ignore("Firebase isn't set up in this project, so the game doesn't ask to share usage data.");
             }
+            var question = Object.FindFirstObjectByType<ConfirmationPopUp>(FindObjectsInactive.Include);
+            yield return WaitUntil(() => question.State == PopUpState.Open);
+            Assert.IsNull(Object.FindFirstObjectByType<FirstOpenPopUpMenu>(), "The welcome popup opened before the share usage data question.");
+            FindButtonByName(question.gameObject, "BTN_Yes").onClick.Invoke();
+            yield return WaitUntil(() => question.State == PopUpState.Hidden);
+
             var welcome = default(FirstOpenPopUpMenu);
             yield return WaitUntil(() => (welcome = Object.FindFirstObjectByType<FirstOpenPopUpMenu>()) != null && welcome.State == PopUpState.Open);
             FindButtonByName(welcome.gameObject, "BTN_Claim").onClick.Invoke();
-
-            var question = Object.FindFirstObjectByType<ConfirmationPopUp>(FindObjectsInactive.Include);
-            yield return WaitUntil(() => question.State == PopUpState.Open);
-            FindButtonByName(question.gameObject, "BTN_Yes").onClick.Invoke();
-            yield return WaitUntil(() => question.State == PopUpState.Hidden);
+            yield return WaitUntil(() => welcome == null);
 
             Assert.IsTrue(analytics.IsSharingAllowed);
             Assert.IsFalse(analytics.ShouldAskForConsent);
@@ -183,6 +186,7 @@ namespace UnityTemplate.Tests.PlayMode
             yield return WaitUntil(() => firstBoot == null && ServiceLocator.TryGet<EngagementService>(out _));
             Assert.AreEqual(0, ServiceLocator.Get<CreditsService>().GetBalance(Currency.Credits));
             Assert.AreEqual(1, ServiceLocator.Get<EngagementService>().TimesOpened, "The restart should count as a first launch.");
+            yield return AnswerUsageDataQuestionIfAsked(false);
             yield return WaitUntil(() => Object.FindFirstObjectByType<FirstOpenPopUpMenu>() != null);
         }
 
@@ -407,6 +411,23 @@ namespace UnityTemplate.Tests.PlayMode
             yield return SceneManager.LoadSceneAsync(InitialisationScene);
             yield return null;
             Assert.IsTrue(ServiceLocator.TryGet<SaveService>(out _), "GameInitialiser did not register its services.");
+        }
+
+        /// <summary>Answers the share usage data question that opens first on a first launch; does nothing when the project has no Firebase config files, as the game then doesn't ask.</summary>
+        private static IEnumerator AnswerUsageDataQuestionIfAsked(bool isAllowed)
+        {
+            var userInterface = default(UserInterfaceManager);
+            yield return WaitUntil(() => ServiceLocator.TryGet(out userInterface) && userInterface.IsShowingStartUpPopUps);
+            var shouldAsk = ServiceLocator.Get<AnalyticsService>().ShouldAskForConsentAsync();
+            yield return WaitUntil(() => shouldAsk.IsCompleted);
+            if (!shouldAsk.Result)
+            {
+                yield break;
+            }
+            var question = userInterface.ConfirmationScreen;
+            yield return WaitUntil(() => question.State == PopUpState.Open);
+            FindButtonByName(question.gameObject, isAllowed ? "BTN_Yes" : "BTN_No").onClick.Invoke();
+            yield return WaitUntil(() => question.State == PopUpState.Hidden);
         }
 
         private static IEnumerator WaitUntil(Func<bool> condition, float timeoutSeconds = TimeoutSeconds)
