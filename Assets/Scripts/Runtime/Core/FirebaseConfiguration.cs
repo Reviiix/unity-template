@@ -56,6 +56,7 @@ namespace UnityTemplate.Core
                 }
                 File.WriteAllText(CachePath, json);
                 GameLog.Info("Firebase Remote Config fetched; it applies from the next launch.");
+                RemoteConfiguration.ReportFetched(json);
             }
             catch (Exception exception)
             {
