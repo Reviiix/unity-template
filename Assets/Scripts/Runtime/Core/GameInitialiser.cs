@@ -43,6 +43,8 @@ namespace UnityTemplate.Core
         [Header("Features")]
         [Tooltip("Where the game configuration (levels, holiday, dynamic achievements) comes from. Firebase needs Tools > Firebase > Install and the game's Firebase config files.")]
         [SerializeField] private RemoteConfigSource remoteConfigSource = RemoteConfigSource.UnityRemoteConfig;
+        [Tooltip("The configuration used until Remote Config has been fetched once. The Editor keeps it in step with the live Remote Config.")]
+        [SerializeField] private FallbackConfiguration fallbackConfiguration;
         [Tooltip("Send gameplay events to Firebase Analytics once the player agrees to share usage data. Needs Tools > Firebase > Install and the game's Firebase config files.")]
         [SerializeField] private bool analyticsEnabled = true;
         [SerializeField] private bool achievementsEnabled;
@@ -76,7 +78,7 @@ namespace UnityTemplate.Core
             DOTween.Init(recycleAllByDefault: false, useSafeMode: true, logBehaviour: LogBehaviour.ErrorsOnly).SetCapacity(TweenCapacity, SequenceCapacity);
 
             saveService = new SaveService(Application.persistentDataPath);
-            var configuration = RemoteConfiguration.LoadCachedConfiguration(remoteConfigSource);
+            var configuration = RemoteConfiguration.LoadCachedConfiguration(remoteConfigSource, fallbackConfiguration != null ? fallbackConfiguration.Configuration : null);
             firebase = new FirebaseStartup();
             analytics = new AnalyticsService(saveService, firebase, analyticsEnabled);
             credits = new CreditsService(saveService);
