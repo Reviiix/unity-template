@@ -1,0 +1,48 @@
+#!/bin/sh
+# Tags every commit that changed the Blender version the project's .blend files were saved
+# with as blender/<version>, dated like the commit. A .blend's header records only the major
+# and minor version (5.2, not 5.2.2), so that is what the tag names; when the files disagree,
+# the newest counts. Reads compressed (zstd or gzip), plain and Git LFS .blend files.
+# Needs the zstd command. Safe to run any time: it scans every local branch and skips
+# existing tags.
+set -eu
+
+command -v zstd >/dev/null || { echo "tag-blender-versions needs zstd" >&2; exit 1; }
+
+# The contents of a blob, fetched from Git LFS when the blob is an LFS pointer.
+contents() {
+    if [ "$(git cat-file blob "$1" | head -c 7 | tr -d '\000')" = version ]; then
+        git cat-file blob "$1" | git lfs smudge
+    else
+        git cat-file blob "$1"
+    fi
+}
+
+# The version a .blend blob was saved with, such as 5.2. The header is BLENDER17-01v0502
+# from Blender 5.0 on, and BLENDER-v405 before it.
+blend_version() {
+    contents "$1" | zstd -dcfq 2>/dev/null | head -c 17 | tr -d '\000' |
+        sed -n -e 's/^BLENDER[0-9][0-9]-[0-9][0-9][vV]\([0-9]\{4\}\).*/\1/p' \
+            -e 's/^BLENDER[-_][vV]\([0-9]\{3\}\).*/\1/p' |
+        awk '{ printf "%d.%d\n", int($1 / 100), $1 % 100 }'
+}
+
+# The newest version any .blend in a commit was saved with; empty when it has none.
+version_at() {
+    git ls-tree -r "$1" 2>/dev/null |
+        awk -F '\t' '$2 ~ /\.blend$/ { split($1, f, " "); if (f[2] == "blob") print f[3] }' |
+        while read -r blob; do blend_version "$blob"; done |
+        sort -t . -k 1,1n -k 2,2n | tail -n 1
+}
+
+git log --branches --reverse --format=%H -- '*.blend' | while read -r commit; do
+    version=$(version_at "$commit")
+    [ -n "$version" ] || continue
+    previous=$(version_at "$commit^")
+    [ "$version" != "$previous" ] || continue
+    tag="blender/$version"
+    git rev-parse -q --verify "refs/tags/$tag" >/dev/null && continue
+    if [ -n "$previous" ]; then message="Blender $previous -> $version"; else message="Blender $version"; fi
+    GIT_COMMITTER_DATE=$(git log -1 --format=%cI "$commit") git tag -a "$tag" -m "$message" "$commit"
+    echo "Tagged $(git rev-parse --short "$commit") as $tag ($message)"
+done

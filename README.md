@@ -122,7 +122,7 @@ Assets/
   Editor/RemoteConfig/      Remote Config editor data (this path is fixed by the package)
 unity-coding-standards/     Git submodule: the coding standards every change follows (outside Assets, so Unity ignores it)
 CLAUDE.md                   One-page map for coding agents (points into these docs)
-.github/                    Workflows (Unity version tags; template origin tags in games), their scripts, and the Bug and Feature issue forms
+.github/                    Workflows (Unity and Blender version tags; template origin tags in games), their scripts, and the Bug and Feature issue forms
 ```
 
 How the code fits together (boot order, services, saves, popups) is described in [ARCHITECTURE.md](ARCHITECTURE.md).
@@ -207,6 +207,13 @@ Every commit that changes the editor version in `ProjectSettings/ProjectVersion.
 
 - The **Unity version tags** GitHub Actions workflow (`.github/workflows/unity-version-tags.yml`) adds and pushes the tags whenever `develop` or `main` is pushed with an editor change; fetch them with `git fetch --tags`. The workflow asks for permission to push tags itself, so it needs no repository setting beyond GitHub Actions being enabled (the default).
 - To tag by hand (no Actions, another clone, a rebase), run `.githooks/tag-unity-versions`; it scans every local branch and skips tags that already exist. Tags stay local until pushed with `git push --tags`.
+
+### Blender version tags
+
+Every commit that changes the Blender version the project's `.blend` files were saved with is tagged `blender/<version>` (for example `blender/5.2`), the same way. A `.blend` records only Blender's major and minor version, so the tag has no patch number; when the files disagree, the newest counts.
+
+- The **Blender version tags** workflow (`.github/workflows/blender-version-tags.yml`) runs whenever `develop` or `main` is pushed with a changed `.blend`, and when the workflow or its script changes, so a game that already has `.blend` files gets its history tagged on the first push.
+- To tag by hand, run `.githooks/tag-blender-versions` (it needs `zstd`); like the Unity script, it scans every local branch and skips existing tags. It reads compressed, plain and Git LFS `.blend` files and ignores `.blend1` backups.
 
 No git hooks or `core.hooksPath` setting are needed: overriding `core.hooksPath` would switch off any hooks your machine already installs. If you set it for an earlier version of this template, undo it with `git config --unset core.hooksPath`.
 
