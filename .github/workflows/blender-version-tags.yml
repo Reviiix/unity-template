@@ -1,0 +1,40 @@
+# Tags every commit on develop or main that changed the Blender version the .blend files were
+# saved with as blender/<version>, using .githooks/tag-blender-versions, and pushes the new
+# tags. It also runs when the script or this workflow changes, so the first push tags the
+# history before it.
+name: Blender version tags
+
+on:
+  push:
+    branches: [develop, main]
+    paths:
+      - '**/*.blend'
+      - .githooks/tag-blender-versions
+      - .github/workflows/blender-version-tags.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blender-version-tags
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Install zstd
+        run: command -v zstd || (sudo apt-get update && sudo apt-get install -y zstd)
+      - name: Tag Blender upgrades
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          sh .githooks/tag-blender-versions
+      - name: Push new tags
+        run: git push origin 'refs/tags/blender/*:refs/tags/blender/*'
