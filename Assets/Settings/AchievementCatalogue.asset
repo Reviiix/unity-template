@@ -323,7 +323,54 @@ MonoBehaviour:
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
     googlePlayId: 
-  dynamicAchievementIcon:
+  weeklyPool:
+  - id: weekly-score-250
+    title: High Scorer
+    goal: 0
+    target: 250
+    reward: 10
+  - id: weekly-score-1000
+    title: Top Scorer
+    goal: 0
+    target: 1000
+    reward: 25
+  - id: weekly-play-30
+    title: Regular
+    goal: 1
+    target: 30
+    reward: 10
+  - id: weekly-play-120
+    title: Dedicated
+    goal: 1
+    target: 120
+    reward: 25
+  - id: weekly-sitting-15
+    title: In The Zone
+    goal: 2
+    target: 15
+    reward: 10
+  - id: weekly-experience-500
+    title: Quick Learner
+    goal: 3
+    target: 500
+    reward: 10
+  - id: weekly-experience-2000
+    title: Scholar
+    goal: 3
+    target: 2000
+    reward: 25
+  - id: weekly-stages-3
+    title: Explorer
+    goal: 4
+    target: 3
+    reward: 10
+  - id: weekly-stages-10
+    title: Adventurer
+    goal: 4
+    target: 10
+    reward: 25
+  weeklyCount: 3
+  weeklyAchievementIcon:
     m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
     m_SubObjectName: 
     m_SubObjectType: 
