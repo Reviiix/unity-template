@@ -15,7 +15,7 @@
 
 Because all of this happens in `Awake`, every other component can resolve services in its own `Awake`/`OnEnable`.
 
-`GameInitialiser.Start` (asynchronous) starts the background Remote Config fetch and runs the start-up popups: the welcome popup until its one-off reward (1000 credits and 100 premium credits) is claimed, otherwise the anniversary popup and then the daily bonus popup, one after another.
+`GameInitialiser.Start` (asynchronous) starts the background Remote Config fetch and analytics, and runs the start-up popups: the welcome popup until its one-off reward (1000 credits and 100 premium credits) is claimed, then the SHARE USAGE DATA? question if analytics is on and the player hasn't answered; otherwise that question (if still unanswered), the anniversary popup and then the daily bonus popup, one after another.
 
 `OnApplicationPause(true)` and `OnApplicationQuit` save, because mobile operating systems kill backgrounded apps without warning.
 
@@ -37,8 +37,9 @@ Because all of this happens in `Awake`, every other component can resolve servic
 | `AchievementService` | C# | Permanent and remotely configured achievements | unlocked ids | `AchievementUnlocked` |
 | `AccessibilityService` | C# | Text size, bold text, high contrast, reduced motion; a new save starts from the device's settings | yes | `Changed` |
 | `ScreenReaderService` | C# | VoiceOver and TalkBack: turns what is on screen into accessibility nodes while a screen reader is on | - | - |
+| `AnalyticsService` | C# | Firebase Analytics events (screens, stages, scores, levels, achievements, currency), sent only after the player agrees to share usage data; ad-related consent always denied | consent answer | `Changed` |
 | `ThemeService` | C# | Light or dark theme and its colours, high-contrast palettes when that setting is on (see Look) | dark mode | `Changed` |
-| `StageLoader` | C# | Fade, load a stage scene, fade back | - | - |
+| `StageLoader` | C# | Fade, load a stage scene, fade back; tells analytics when stages start and end | - | - |
 | `ObjectPooler` | MonoBehaviour | Pools of pre-instantiated prefabs (`PoolKey`) | - | - |
 | `AudioManager` | MonoBehaviour | UI sounds, master volume and mute | volume, mute | `VolumeChanged` |
 | `UserInterfaceManager` | MonoBehaviour | Menus, popups and queue, stage fade, Android back | - | - |
@@ -133,8 +134,9 @@ When code needs a new package, add its assembly to the `references` list of the 
 - Kept the menu loop exactly as it was: no in-stage HUD, pause or game-over screens (the canvases remain in the scene, unused, for future gameplay), but a stage can now be left with BACK.
 - Menus and popups are prefab variants of two bases, `Menu.prefab` and `PopUp.prefab`, so set-up they share is edited once and the scene holds only their instances.
 - The UI uses one light palette with a single accent, Inter, and shapes drawn from a few tinted sprites, so a game can rebrand by changing a handful of prefabs (see Look).
-- Remote Config changes apply from the next launch, so nothing changes mid-session and boot never waits for the network. The source is Unity Remote Config by default or Firebase Remote Config (`GameInitialiser.remoteConfigSource`); both deliver the same `Configuration` JSON, which `RemoteConfiguration.Parse` lays over the built-in defaults.
-- Firebase isn't shipped: its core package is about 61 MB, which every copy of the template would carry (template copies can't use LFS). **Tools > Firebase > Install Remote Config** downloads it per game, and the `FIREBASE_REMOTE_CONFIG` version define (on the `UnityTemplate` assembly) switches `FirebaseConfiguration` on when the package is present.
+- Remote Config changes apply from the next launch, so nothing changes mid-session and boot never waits for the network. The source is Firebase Remote Config in the template, or Unity Remote Config (`GameInitialiser.remoteConfigSource`); both deliver the same `Configuration` JSON, which `RemoteConfiguration.Parse` lays over the built-in defaults.
+- Firebase is shipped in the template (`Packages/Firebase`, about 64 MB, as plain git objects because template copies can't use LFS), so every game starts with Remote Config and Analytics working once it adds its own config files. **Tools > Firebase > Install** downloads the packages again, e.g. after changing the version. The `FIREBASE_APP`, `FIREBASE_REMOTE_CONFIG` and `FIREBASE_ANALYTICS` version defines (on the `UnityTemplate` assembly) switch the Firebase code on only when each package is present, so a game can remove Firebase from the manifest and still compile. `FirebaseStartup` runs Firebase's dependency check once per launch for both.
+- Analytics asks for consent rather than collecting by default (UK and EU rules); the question reuses `ConfirmationPopUp`, whose texts `SetQuestion` changes for one opening.
 - Animations are time-based and pinned to what devices showed at the original 30 fps, now running at 60 fps.
 - Ratings are stored by stage position: append stages to the catalogue rather than inserting them.
 - `[FormerlySerializedAs]` attributes stay on renamed fields until every scene and prefab has been re-saved in the Editor (`AssetDatabase.ForceReserializeAssets`).

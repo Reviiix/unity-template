@@ -3,7 +3,7 @@ using UnityTemplate.Core;
 
 namespace UnityTemplate.Tests
 {
-    /// <summary>Checks how cached configuration JSON (from Unity Remote Config or Firebase) is laid over the built-in defaults, and that the template ships without Firebase installed.</summary>
+    /// <summary>Checks how cached configuration JSON (from Unity Remote Config or Firebase) is laid over the built-in defaults, and that the template ships with Firebase installed.</summary>
     public class RemoteConfigurationTests
     {
         [Test]
@@ -26,9 +26,9 @@ namespace UnityTemplate.Tests
         }
 
         [Test]
-        public void TheTemplateShipsWithoutFirebase()
+        public void TheTemplateShipsWithFirebase()
         {
-            Assert.IsFalse(FirebaseConfiguration.IsInstalled, "Firebase is installed per game with Tools > Firebase > Install Remote Config, not shipped in the template.");
+            Assert.IsTrue(FirebaseConfiguration.IsInstalled, "Firebase App and Remote Config are missing from Packages/Firebase; run Tools > Firebase > Install Remote Config.");
         }
     }
 }

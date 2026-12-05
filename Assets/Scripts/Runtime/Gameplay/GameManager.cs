@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityTemplate.Analytics;
 using UnityTemplate.Audio;
 using UnityTemplate.Core;
 using UnityTemplate.Progression;
@@ -59,6 +60,10 @@ namespace UnityTemplate.Gameplay
         {
             GameTime.Pause();
             ServiceLocator.Get<ProgressService>().SubmitScore(ScoreTracker.Score);
+            if (ServiceLocator.TryGet<AnalyticsService>(out var analytics))
+            {
+                analytics.LogScore(ScoreTracker.Score);
+            }
         }
     }
 }

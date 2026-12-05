@@ -1,15 +1,29 @@
 <dependencies>
   <packages>
     <package>com.google.android.gms:play-services-ads-identifier:18.1.0</package>
+    <package>com.google.android.gms:play-services-base:18.11.1</package>
     <package>com.google.android.gms:play-services-games-v2:22.1.0</package>
     <package>com.google.android.gms:play-services-nearby:18.5.0</package>
+    <package>com.google.firebase:firebase-analytics:24.0.0</package>
+    <package>com.google.firebase:firebase-analytics-unity:14.2.0</package>
+    <package>com.google.firebase:firebase-app-unity:14.2.0</package>
+    <package>com.google.firebase:firebase-common:23.0.0</package>
+    <package>com.google.firebase:firebase-config:24.0.1</package>
+    <package>com.google.firebase:firebase-config-unity:14.2.0</package>
     <package>com.unity3d.ads-mediation:mediation-sdk:9.8.0</package>
     <package>com.unity3d.ads-mediation:unityads-adapter:5.17.0</package>
   </packages>
-  <files />
+  <files>
+    <file>Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-analytics-unity/14.2.0/firebase-analytics-unity-14.2.0.aar</file>
+    <file>Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-analytics-unity/14.2.0/firebase-analytics-unity-14.2.0.pom</file>
+    <file>Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-app-unity/14.2.0/firebase-app-unity-14.2.0.aar</file>
+    <file>Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-app-unity/14.2.0/firebase-app-unity-14.2.0.pom</file>
+    <file>Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-config-unity/14.2.0/firebase-config-unity-14.2.0.aar</file>
+    <file>Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-config-unity/14.2.0/firebase-config-unity-14.2.0.pom</file>
+  </files>
   <settings>
     <setting name="androidAbis" value="arm64-v8a" />
-    <setting name="bundleId" value="com.LeonHiggin.GameTemplate" />
+    <setting name="bundleId" value="com.Reviiix.GameTemplate" />
     <setting name="gradleBuildEnabled" value="True" />
     <setting name="gradlePropertiesTemplateEnabled" value="True" />
     <setting name="gradleTemplateEnabled" value="True" />
