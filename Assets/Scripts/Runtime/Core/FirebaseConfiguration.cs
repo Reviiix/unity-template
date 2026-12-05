@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 using UnityEngine;
-#if FIREBASE_REMOTE_CONFIG && (UNITY_ANDROID || UNITY_IOS || UNITY_EDITOR)
+#if FIREBASE_REMOTE_CONFIG && (UNITY_ANDROID || UNITY_IOS || UNITY_EDITOR || UNITY_STANDALONE)
 using Firebase.RemoteConfig;
 #endif
 
@@ -39,7 +39,7 @@ namespace UnityTemplate.Core
         /// <summary>Waits for Firebase, fetches and activates Remote Config and caches the "Configuration" JSON for the next launch; never throws.</summary>
         public static async void FetchForNextLaunchAsync(FirebaseStartup firebase)
         {
-#if FIREBASE_REMOTE_CONFIG && (UNITY_ANDROID || UNITY_IOS || UNITY_EDITOR)
+#if FIREBASE_REMOTE_CONFIG && (UNITY_ANDROID || UNITY_IOS || UNITY_EDITOR || UNITY_STANDALONE)
             try
             {
                 if (!await firebase.WaitUntilReadyAsync())
@@ -56,6 +56,7 @@ namespace UnityTemplate.Core
                 }
                 File.WriteAllText(CachePath, json);
                 GameLog.Info("Firebase Remote Config fetched; it applies from the next launch.");
+                RemoteConfiguration.ReportFetched(json);
             }
             catch (Exception exception)
             {

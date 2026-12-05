@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityTemplate.Core;
 using UnityTemplate.Economy;
@@ -6,10 +7,11 @@ using UnityTemplate.Progression;
 
 namespace UnityTemplate.Achievements
 {
-    /// <summary>Watches levels, app opens, balances and play time and unlocks the matching permanent achievements.</summary>
+    /// <summary>Watches levels, app opens, balances and play time and unlocks the matching permanent achievements, and feeds scores, completed stages, experience and play time to the weekly ones.</summary>
     public class AchievementTracker : MonoBehaviour
     {
         private const float PlayTimeCheckIntervalSeconds = 600;
+        private const float WeeklyCheckIntervalSeconds = 60;
         private const float OneHourInSeconds = 3600;
         private static readonly (int LevelIndex, Achievement Achievement)[] LevelAchievements =
         {
@@ -39,8 +41,10 @@ namespace UnityTemplate.Achievements
         private ExperienceService experience;
         private CreditsService credits;
         private EngagementService engagement;
+        private ProgressService progress;
+        private WeeklyAchievementService weekly;
 
-        /// <summary>When achievements are enabled, follows level and balance changes.</summary>
+        /// <summary>When achievements are enabled, follows level, balance, experience, score and stage changes.</summary>
         private void OnEnable()
         {
             achievements = ServiceLocator.Get<AchievementService>();
@@ -49,8 +53,13 @@ namespace UnityTemplate.Achievements
             experience = ServiceLocator.Get<ExperienceService>();
             credits = ServiceLocator.Get<CreditsService>();
             engagement = ServiceLocator.Get<EngagementService>();
+            progress = ServiceLocator.Get<ProgressService>();
+            weekly = ServiceLocator.Get<WeeklyAchievementService>();
             experience.LevelChanged += OnLevelChanged;
+            experience.ExperienceChanged += OnExperienceChanged;
             credits.BalanceChanged += OnBalanceChanged;
+            progress.ScoreSubmitted += weekly.RecordScore;
+            progress.StageCompleted += weekly.RecordStageCompleted;
         }
 
         /// <summary>Checks the app-open achievements and starts the play-time checks once every view is listening (Start runs after all OnEnable calls).</summary>
@@ -63,6 +72,7 @@ namespace UnityTemplate.Achievements
                 if (engagement.TimesOpened >= opens) achievements.Unlock(achievement);
             }
             CheckPlayTimePeriodicallyAsync();
+            CheckWeekPeriodicallyAsync();
             UnlockAfterOneHourOfPlayAsync();
         }
 
@@ -72,7 +82,22 @@ namespace UnityTemplate.Achievements
             if (!achievements.IsEnabled) return;
 
             experience.LevelChanged -= OnLevelChanged;
+            experience.ExperienceChanged -= OnExperienceChanged;
             credits.BalanceChanged -= OnBalanceChanged;
+            progress.ScoreSubmitted -= weekly.RecordScore;
+            progress.StageCompleted -= weekly.RecordStageCompleted;
+        }
+
+        /// <summary>Moves the weekly achievements on if a new week began while the app was in the background.</summary>
+        private void OnApplicationPause(bool paused)
+        {
+            if (!paused && achievements.IsEnabled) weekly.SetWeek(AchievementWeeks.GetWeekNumber(DateTime.UtcNow));
+        }
+
+        /// <summary>Adds experience gained to the week's total.</summary>
+        private void OnExperienceChanged(ValueChange change)
+        {
+            weekly.RecordExperience(change.NewValue - change.OldValue);
         }
 
         /// <summary>Unlocks every level achievement the new level has reached.</summary>
@@ -109,6 +134,23 @@ namespace UnityTemplate.Achievements
                 }
             }
             catch (System.OperationCanceledException)
+            {
+            }
+        }
+
+        /// <summary>Every minute until destroyed, moves the weekly achievements on when a new week begins and checks the week's play time against them.</summary>
+        private async void CheckWeekPeriodicallyAsync()
+        {
+            try
+            {
+                while (true)
+                {
+                    weekly.SetWeek(AchievementWeeks.GetWeekNumber(DateTime.UtcNow));
+                    weekly.CheckPlayTime();
+                    await Awaitable.WaitForSecondsAsync(WeeklyCheckIntervalSeconds, destroyCancellationToken);
+                }
+            }
+            catch (OperationCanceledException)
             {
             }
         }

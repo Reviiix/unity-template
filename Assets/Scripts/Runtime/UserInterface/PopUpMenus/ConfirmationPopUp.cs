@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace UnityTemplate.UserInterface.PopUpMenus
 {
-    /// <summary>A reusable YES/NO popup in the scene; open it with UserInterfaceManager.OpenPopUpAsync and read Confirmed afterwards. SetQuestion changes its texts for one opening.</summary>
+    /// <summary>A reusable YES/NO popup in the scene; open it with UserInterfaceManager.OpenPopUpAsync and read Confirmed afterwards. SetQuestion changes its texts for one opening, and the panel grows taller when the message needs more lines than the design allows.</summary>
     public class ConfirmationPopUp : PopUpWindow
     {
         [SerializeField] private Button confirm;
@@ -17,6 +17,9 @@ namespace UnityTemplate.UserInterface.PopUpMenus
         private string defaultMessage;
         private string defaultConfirmLabel;
         private string defaultDenyLabel;
+        private RectTransform panel;
+        private float designPanelHeight;
+        private float designMessageHeight;
 
         public bool Confirmed { get; private set; }
 
@@ -30,6 +33,9 @@ namespace UnityTemplate.UserInterface.PopUpMenus
             defaultMessage = message.text;
             defaultConfirmLabel = confirmLabel.text;
             defaultDenyLabel = denyLabel.text;
+            panel = (RectTransform)message.rectTransform.parent;
+            designPanelHeight = panel.sizeDelta.y;
+            designMessageHeight = message.rectTransform.sizeDelta.y;
         }
 
         /// <summary>Shows a different question the next time the popup opens; the default texts come back when it closes.</summary>
@@ -45,6 +51,7 @@ namespace UnityTemplate.UserInterface.PopUpMenus
         protected override void OnOpening()
         {
             Confirmed = false;
+            FitPanelToMessage();
         }
 
         /// <summary>The back button answers NO.</summary>
@@ -57,6 +64,23 @@ namespace UnityTemplate.UserInterface.PopUpMenus
         protected override void OnClosed()
         {
             SetQuestion(defaultTitle, defaultMessage, defaultConfirmLabel, defaultDenyLabel);
+            FitPanelToMessage();
+        }
+
+        /// <summary>Returns how much taller than its design height a text box must grow to hold text of the needed height; never negative.</summary>
+        public static float ExtraHeight(float neededHeight, float designHeight)
+        {
+            return Mathf.Max(0f, Mathf.Ceil(neededHeight - designHeight));
+        }
+
+        /// <summary>Grows the message box (pinned to the top) and the panel by the same amount, so a long message pushes the buttons down instead of running into the title and the buttons.</summary>
+        private void FitPanelToMessage()
+        {
+            var messageRect = message.rectTransform;
+            var neededHeight = message.GetPreferredValues(message.text, messageRect.rect.width, 0f).y;
+            var extraHeight = ExtraHeight(neededHeight, designMessageHeight);
+            messageRect.sizeDelta = new Vector2(messageRect.sizeDelta.x, designMessageHeight + extraHeight);
+            panel.sizeDelta = new Vector2(panel.sizeDelta.x, designPanelHeight + extraHeight);
         }
 
         /// <summary>Records the answer and slides the popup out with the whoosh.</summary>

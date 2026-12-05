@@ -45,5 +45,12 @@ namespace UnityTemplate.Core
         public bool usageDataAllowed;
 
         public string[] unlockedAchievements = Array.Empty<string>();
+
+        /// <summary>The week the weekly fields below belong to; int.MinValue, which never matches a real week, until the first save.</summary>
+        public int weeklyAchievementsWeek = int.MinValue;
+        public string[] unlockedWeeklyAchievements = Array.Empty<string>();
+        public long weeklyExperienceGained;
+        public int weeklyStagesCompleted;
+        public long weeklyPlayTimeStartTicks;
     }
 }

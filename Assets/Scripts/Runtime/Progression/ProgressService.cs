@@ -14,6 +14,11 @@ namespace UnityTemplate.Progression
         public int HighScore { get; private set; }
         public bool HasProgress => Array.Exists(stageRatings, rating => rating > 0);
 
+        /// <summary>Raised with every rating recorded above zero, a completed stage, even when it doesn't beat the best.</summary>
+        public event Action StageCompleted;
+        /// <summary>Raised with every score submitted, whether or not it is a high score.</summary>
+        public event Action<int> ScoreSubmitted;
+
         /// <summary>Creates the service for the given stage catalogue.</summary>
         public ProgressService(SaveService saveService, StageCatalogue catalogue)
         {
@@ -80,6 +85,7 @@ namespace UnityTemplate.Progression
         /// <summary>Keeps the best rating for a stage and saves when it improves.</summary>
         public void RecordRating(int group, int stage, int rating)
         {
+            if (rating > 0) StageCompleted?.Invoke();
             var index = catalogue.GetStageIndex(group, stage);
             if (rating <= stageRatings[index]) return;
 
@@ -90,6 +96,7 @@ namespace UnityTemplate.Progression
         /// <summary>Stores the score if it beats the high score and returns true when it did.</summary>
         public bool SubmitScore(int score)
         {
+            ScoreSubmitted?.Invoke(score);
             if (score <= HighScore) return false;
 
             HighScore = score;

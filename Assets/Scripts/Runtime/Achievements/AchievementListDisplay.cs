@@ -16,7 +16,8 @@ namespace UnityTemplate.Achievements
         [SerializeField] protected TMP_Text amountOfUnlocksDisplay;
         [SerializeField] private TMP_Text noAchievementsSetText;
         [SerializeField] private AchievementListItem listItemPrefab;
-        private readonly Dictionary<Achievement, AchievementListItem> rows = new();
+        private readonly Dictionary<AchievementInfo, AchievementListItem> rows = new();
+        private readonly List<AchievementListItem> rowPool = new();
         private readonly StringBuilder textBuilder = new();
         private SaveService saveService;
         private ThemeService theme;
@@ -35,7 +36,7 @@ namespace UnityTemplate.Achievements
         }
 
         /// <summary>Listens for unlocks, resets and theme changes, and redraws every row in case any happened while hidden.</summary>
-        private void OnEnable()
+        protected virtual void OnEnable()
         {
             Achievements.AchievementUnlocked += OnAchievementUnlocked;
             saveService.DataLoaded += Refresh;
@@ -44,7 +45,7 @@ namespace UnityTemplate.Achievements
         }
 
         /// <summary>Stops listening for unlocks, resets and theme changes.</summary>
-        private void OnDisable()
+        protected virtual void OnDisable()
         {
             Achievements.AchievementUnlocked -= OnAchievementUnlocked;
             saveService.DataLoaded -= Refresh;
@@ -56,28 +57,45 @@ namespace UnityTemplate.Achievements
         {
             foreach (var achievement in ListedAchievements)
             {
-                if (rows.TryGetValue(achievement.Id, out var row)) row.SetUnlocked(achievement.IsUnlocked, RowColour(achievement.IsUnlocked));
+                if (rows.TryGetValue(achievement, out var row)) row.SetUnlocked(achievement.IsUnlocked, RowColour(achievement.IsUnlocked));
             }
             RefreshTotals();
         }
 
-        /// <summary>Instantiates a row for every listed achievement and shows the empty-list text when there are none.</summary>
+        /// <summary>Shows a row for every listed achievement, reusing rows already made and hiding spare ones, and shows the empty-list text when there are none.</summary>
         private void BuildRows()
         {
-            foreach (var achievement in ListedAchievements)
+            rows.Clear();
+            var listed = ListedAchievements;
+            for (var index = 0; index < listed.Count; index++)
             {
-                var row = Instantiate(listItemPrefab, transform);
-                row.transform.localScale = Vector3.one;
+                if (index == rowPool.Count)
+                {
+                    var newRow = Instantiate(listItemPrefab, transform);
+                    newRow.transform.localScale = Vector3.one;
+                    rowPool.Add(newRow);
+                }
+                var row = rowPool[index];
+                var achievement = listed[index];
+                row.gameObject.SetActive(true);
                 row.Show(achievement, achievement.IsUnlocked, RowColour(achievement.IsUnlocked));
-                rows.Add(achievement.Id, row);
+                rows.Add(achievement, row);
             }
-            if (noAchievementsSetText != null) noAchievementsSetText.enabled = ListedAchievements.Count == 0;
+            for (var index = listed.Count; index < rowPool.Count; index++) rowPool[index].gameObject.SetActive(false);
+            if (noAchievementsSetText != null) noAchievementsSetText.enabled = listed.Count == 0;
+        }
+
+        /// <summary>Shows the rows again for a list whose achievements have changed, such as a new week's, and rewrites the totals.</summary>
+        protected void RebuildRows()
+        {
+            BuildRows();
+            RefreshTotals();
         }
 
         /// <summary>Shows the newly unlocked achievement's row as unlocked and updates the totals.</summary>
         private void OnAchievementUnlocked(AchievementInfo achievement)
         {
-            if (!rows.TryGetValue(achievement.Id, out var row)) return;
+            if (!rows.TryGetValue(achievement, out var row)) return;
 
             row.SetUnlocked(true, RowColour(true));
             RefreshTotals();

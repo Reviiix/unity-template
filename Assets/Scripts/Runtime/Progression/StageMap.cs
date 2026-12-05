@@ -11,7 +11,7 @@ namespace UnityTemplate.Progression
         private const float DefaultWidth = 1400f;
         [Tooltip("Shown as the stage selection title while this area is showing.")]
         [SerializeField] private string areaName;
-        [Tooltip("Width of the map in canvas units; wider than the screen scrolls sideways.")]
+        [Tooltip("Length of the map in canvas units from its first stage to its last: across the screen in landscape and down it in portrait. A map longer than the screen scrolls.")]
         [SerializeField] private float width = DefaultWidth;
         [Tooltip("The node whose stage opens the next area once completed; -1 means the last node in the list.")]
         [SerializeField] private int exitNode = -1;
