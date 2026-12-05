@@ -13,6 +13,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 using UnityTemplate.Accessibility;
+using UnityTemplate.Achievements;
 using UnityTemplate.Analytics;
 using UnityTemplate.Core;
 using UnityTemplate.Economy;
@@ -79,7 +80,7 @@ namespace UnityTemplate.Tests.PlayMode
 
             var credits = ServiceLocator.Get<CreditsService>();
             Assert.AreEqual(EngagementService.WelcomeCredits, credits.GetBalance(Currency.Credits));
-            Assert.AreEqual(EngagementService.WelcomePremiumCredits, credits.GetBalance(Currency.PremiumCredits));
+            Assert.AreEqual(EngagementService.WelcomePremiumCredits + PaidAchievementRewards(), credits.GetBalance(Currency.PremiumCredits), "Premium credits should be the welcome reward plus the rewards of any achievements it unlocked.");
             Assert.IsFalse(engagement.IsWelcomeRewardPending);
         }
 
@@ -470,6 +471,14 @@ namespace UnityTemplate.Tests.PlayMode
                 if (Time.realtimeSinceStartup > deadline) Assert.Fail("Timed out waiting for the game.");
                 yield return null;
             }
+        }
+
+        /// <summary>The premium credits paid so far by unlocked achievements, permanent and weekly; none while achievements are off.</summary>
+        private static int PaidAchievementRewards()
+        {
+            var permanent = ServiceLocator.Get<AchievementService>().PermanentAchievements;
+            var weekly = ServiceLocator.Get<WeeklyAchievementService>().Achievements;
+            return AchievementService.GetTotalReward(permanent, true) + AchievementService.GetTotalReward(weekly, true);
         }
 
         private static Button FindButtonByName(GameObject root, string name)
