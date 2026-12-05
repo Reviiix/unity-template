@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Firebase Analytics collects nothing until the player agrees to share usage data;
+     AnalyticsService then turns collection on with SetAnalyticsCollectionEnabled and SetConsent.
+     Ad-related consent and advertising ID collection stay off. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.reviiix.firebaseanalyticsconsent">
+    <application>
+        <meta-data android:name="firebase_analytics_collection_enabled" android:value="false" />
+        <meta-data android:name="google_analytics_adid_collection_enabled" android:value="false" />
+        <meta-data android:name="google_analytics_default_allow_analytics_storage" android:value="false" />
+        <meta-data android:name="google_analytics_default_allow_ad_storage" android:value="false" />
+        <meta-data android:name="google_analytics_default_allow_ad_user_data" android:value="false" />
+        <meta-data android:name="google_analytics_default_allow_ad_personalization_signals" android:value="false" />
+    </application>
+</manifest>
