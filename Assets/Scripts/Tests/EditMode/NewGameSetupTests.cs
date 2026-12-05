@@ -19,7 +19,7 @@ namespace UnityTemplate.Tests
         private const string RemoteConfigDataPath = "Assets/Editor/RemoteConfig/Data/RemoteConfigDataStoreAsset.asset";
         private const string ProjectSettingsPath = "ProjectSettings/ProjectSettings.asset";
         private const string TemplateProductGuid = "3fb6a1b4701e0400b9937be44863ddb0";
-        private static readonly string[] TemplateIdentifiers = { "com.Reviiix.GameTemplate", "com.Company.ProductName" };
+        private static readonly string[] TemplateIdentifiers = { NewGameSetup.TemplateIdentifier, "com.Company.ProductName" };
 
         [TestCase("Space Race", "com.Reviiix.SpaceRace")]
         [TestCase("space-race!", "com.Reviiix.SpaceRace")]
@@ -54,6 +54,13 @@ namespace UnityTemplate.Tests
             }
             var productGuid = Regex.Match(File.ReadAllText(ProjectSettingsPath), @"productGUID: (\w+)").Groups[1].Value;
             Assert.AreNotEqual(TemplateProductGuid, productGuid, "The product GUID is still the template's; run Tools > New Game Setup.");
+            foreach (var path in NewGameSetup.FirebaseConfigFiles)
+            {
+                if (File.Exists(path))
+                {
+                    StringAssert.DoesNotContain(NewGameSetup.TemplateIdentifier, File.ReadAllText(path), $"{path} is the template's Firebase config; add the game's own from its Firebase project.");
+                }
+            }
         }
 
         /// <summary>In the template itself: no cloud project, Remote Config environments or version-text link.</summary>
