@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UnityTemplate.Achievements;
 using UnityTemplate.Core;
 using UnityTemplate.EditorTools;
 
@@ -27,11 +28,11 @@ namespace UnityTemplate.Tests
         [Test]
         public void ADifferentConfigurationUpdatesTheFallback()
         {
-            var isUpdated = FallbackConfigurationSync.TryUpdate(fallback, "{\"AmountOfExperienceLevels\":60,\"DynamicAchievements\":{\"highScore\":500}}");
+            var isUpdated = FallbackConfigurationSync.TryUpdate(fallback, "{\"AmountOfExperienceLevels\":60,\"WeeklyAchievements\":{\"weeks\":[{\"start\":\"2026-12-07\",\"ids\":[\"weekly-a\"]}]}}");
 
             Assert.IsTrue(isUpdated);
             Assert.AreEqual(60, fallback.Configuration.AmountOfExperienceLevels);
-            Assert.AreEqual(500, fallback.Configuration.DynamicAchievements.highScore);
+            Assert.AreEqual(new[] { "weekly-a" }, fallback.Configuration.WeeklyAchievements.GetIds(AchievementWeeks.GetWeekNumber(new System.DateTime(2026, 12, 7, 0, 0, 0, System.DateTimeKind.Utc))));
         }
 
         [Test]

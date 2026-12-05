@@ -15,14 +15,5 @@ MonoBehaviour:
   configuration:
     Holiday: None
     AmountOfExperienceLevels: 60
-    DynamicAchievements:
-      highScore: -1
-      highScoreReward: 0
-      consecutivePlayTimeInSeconds: -1
-      consecutivePlayTimeInSecondsReward: 0
-      totalPlayTimeInSeconds: -1
-      totalPlayTimeInSecondsReward: 0
-      experienceGained: -1
-      experienceGainedReward: 0
-      stagesComplete: -1
-      stagesCompleteReward: 0
+    WeeklyAchievements:
+      weeks: []
