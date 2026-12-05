@@ -34,11 +34,11 @@ namespace UnityTemplate.Core
         }
 
         /// <summary>Fetches the latest configuration from the chosen source for the next launch; never throws.</summary>
-        public static void FetchForNextLaunch(RemoteConfigSource source)
+        public static void FetchForNextLaunch(RemoteConfigSource source, FirebaseStartup firebase)
         {
             if (source == RemoteConfigSource.Firebase)
             {
-                FirebaseConfiguration.FetchForNextLaunchAsync();
+                FirebaseConfiguration.FetchForNextLaunchAsync(firebase);
                 return;
             }
             FetchFromUnityRemoteConfigAsync();

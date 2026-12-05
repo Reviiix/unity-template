@@ -41,6 +41,9 @@ namespace UnityTemplate.Core
         public bool reduceMotion;
         public bool effectsOff;
 
+        public bool usageDataAnswered;
+        public bool usageDataAllowed;
+
         public string[] unlockedAchievements = Array.Empty<string>();
     }
 }
