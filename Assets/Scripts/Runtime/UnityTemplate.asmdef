@@ -35,6 +35,11 @@
             "name": "com.google.firebase.analytics",
             "expression": "",
             "define": "FIREBASE_ANALYTICS"
+        },
+        {
+            "name": "com.google.firebase.crashlytics",
+            "expression": "",
+            "define": "FIREBASE_CRASHLYTICS"
         }
     ],
     "noEngineReferences": false
