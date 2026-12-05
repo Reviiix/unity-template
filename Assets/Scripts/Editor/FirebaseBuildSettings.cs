@@ -7,12 +7,13 @@ using UnityEditor.iOS.Xcode;
 
 namespace UnityTemplate.EditorTools
 {
-    /// <summary>iOS builds: writes Firebase Analytics' start-up switches into Info.plist so nothing is collected until the player agrees to share usage data (AnalyticsService then turns collection on). Ad-related consent stays off. The Android equivalent is Plugins/Android/FirebaseAnalyticsConsent.androidlib.</summary>
+    /// <summary>iOS builds: writes Firebase Analytics' and Crashlytics' start-up switches into Info.plist so nothing is collected until the player agrees to share usage data (AnalyticsService then turns collection on). Ad-related consent stays off. The Android equivalent is Plugins/Android/FirebaseAnalyticsConsent.androidlib.</summary>
     public sealed class FirebaseBuildSettings : IPostprocessBuildWithReport
     {
         private static readonly string[] _disabledKeys =
         {
             "FIREBASE_ANALYTICS_COLLECTION_ENABLED",
+            "FirebaseCrashlyticsCollectionEnabled",
             "GOOGLE_ANALYTICS_DEFAULT_ALLOW_ANALYTICS_STORAGE",
             "GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_STORAGE",
             "GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_USER_DATA",
