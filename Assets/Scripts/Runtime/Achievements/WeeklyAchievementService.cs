@@ -80,6 +80,21 @@ namespace UnityTemplate.Achievements
             CheckGoal(WeeklyGoal.MinutesInOneSitting, (long)(engagement.SessionPlayTime.TotalSeconds / SecondsPerMinute));
         }
 
+        /// <summary>Unlocks one of this week's achievements whatever its progress, pays its reward and announces it (the cheat page uses this); ignored when achievements are disabled, the key isn't this week's or it is already unlocked.</summary>
+        public void Unlock(string key)
+        {
+            if (!achievements.IsEnabled || unlocked.Contains(key))
+            {
+                return;
+            }
+
+            var index = chosen.FindIndex(definition => definition.id == key);
+            if (index >= 0)
+            {
+                UnlockAt(index);
+            }
+        }
+
         /// <summary>Restores the week's unlocks and progress if the save is from this week; otherwise starts the week afresh.</summary>
         public void Load(SaveData data)
         {
@@ -141,10 +156,16 @@ namespace UnityTemplate.Achievements
                 var definition = chosen[index];
                 if (definition.goal != goal || progress < definition.target || unlocked.Contains(definition.id)) continue;
 
-                unlocked.Add(definition.id);
-                weeklyAchievements[index].IsUnlocked = true;
-                achievements.Reward(weeklyAchievements[index]);
+                UnlockAt(index);
             }
+        }
+
+        /// <summary>Marks the week's achievement at this index unlocked and pays its reward.</summary>
+        private void UnlockAt(int index)
+        {
+            unlocked.Add(chosen[index].id);
+            weeklyAchievements[index].IsUnlocked = true;
+            achievements.Reward(weeklyAchievements[index]);
         }
 
         /// <summary>Copies the unlock state onto each of this week's achievements.</summary>
