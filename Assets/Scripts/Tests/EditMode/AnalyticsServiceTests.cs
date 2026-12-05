@@ -6,13 +6,14 @@ using UnityTemplate.Economy;
 
 namespace UnityTemplate.Tests
 {
-    /// <summary>Checks that analytics sends nothing until the player agrees, sends the expected events once they do, and saves the answer.</summary>
+    /// <summary>Checks that analytics sends nothing until the player agrees, sends the expected events and statistics once they do, and saves the answer.</summary>
     public class AnalyticsServiceTests
     {
         private TestSaveFolder folder;
         private SaveService saveService;
         private CreditsService credits;
         private List<(string Name, IReadOnlyList<(string Name, object Value)> Parameters)> sent;
+        private List<(string Name, string Value)> userProperties;
 
         [SetUp]
         public void CreateServices()
@@ -21,6 +22,7 @@ namespace UnityTemplate.Tests
             saveService = folder.CreateSaveService();
             credits = new CreditsService(saveService);
             sent = new List<(string, IReadOnlyList<(string, object)>)>();
+            userProperties = new List<(string, string)>();
         }
 
         [TearDown]
@@ -101,11 +103,58 @@ namespace UnityTemplate.Tests
             Assert.IsEmpty(sent);
         }
 
-        /// <summary>Creates an initialised service that records events instead of sending them to Firebase.</summary>
+        [Test]
+        public void AgreeingSendsTheStatisticsAsUserProperties()
+        {
+            var analytics = CreateLoadedAnalytics();
+            credits.Add(Currency.Credits, 250);
+            Assert.IsEmpty(userProperties, "Statistics went out before the player agreed.");
+
+            analytics.SetSharingAllowed(true);
+
+            CollectionAssert.Contains(userProperties, ("credits", "250"));
+            CollectionAssert.Contains(userProperties, ("times_opened", "0"));
+            CollectionAssert.Contains(userProperties, ("ads_removed", "false"));
+        }
+
+        [Test]
+        public void OnlyChangedStatisticsAreSentAgain()
+        {
+            var analytics = CreateLoadedAnalytics();
+            analytics.SetSharingAllowed(true);
+            userProperties.Clear();
+
+            credits.Add(Currency.Credits, 40);
+
+            CollectionAssert.AreEqual(new[] { ("credits", "40") }, userProperties);
+        }
+
+        [Test]
+        public void DecliningSendsNoStatistics()
+        {
+            var analytics = CreateLoadedAnalytics();
+            analytics.SetSharingAllowed(false);
+
+            credits.Add(Currency.Credits, 40);
+
+            Assert.IsEmpty(userProperties);
+        }
+
+        /// <summary>Creates an initialised service that records events and user properties instead of sending them to Firebase.</summary>
         private AnalyticsService CreateAnalytics(bool isEnabled)
         {
-            var analytics = new AnalyticsService(saveService, new FirebaseStartup(), isEnabled, (name, parameters) => sent.Add((name, parameters)));
+            var analytics = new AnalyticsService(saveService, new FirebaseStartup(), isEnabled, (name, parameters) => sent.Add((name, parameters)), (name, value) => userProperties.Add((name, value)));
             analytics.Initialise(credits, null, null);
+            return analytics;
+        }
+
+        /// <summary>Creates an enabled service registered with the save service, as the game does, and loads a new game so saves happen.</summary>
+        private AnalyticsService CreateLoadedAnalytics()
+        {
+            var analytics = CreateAnalytics(isEnabled: true);
+            saveService.Register(credits);
+            saveService.Register(analytics);
+            saveService.Load();
             return analytics;
         }
     }
