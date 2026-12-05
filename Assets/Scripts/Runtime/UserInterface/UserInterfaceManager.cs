@@ -115,14 +115,14 @@ namespace UnityTemplate.UserInterface
             }
         }
 
-        /// <summary>Asks once whether the player will share anonymous usage data, when analytics is on, Firebase can run and they haven't answered; NO and BACK both decline.</summary>
+        /// <summary>Asks once whether the player will share anonymous usage data and allow personalised ads, when analytics is on, Firebase can run and they haven't answered; NO and BACK both decline.</summary>
         private async Awaitable AskToShareUsageDataAsync()
         {
             if (analytics == null || !await analytics.ShouldAskForConsentAsync() || this == null)
             {
                 return;
             }
-            confirmationScreen.SetQuestion("SHARE USAGE DATA?", "Help improve the game by sharing anonymous data about how you play. You can change this in Settings.", "YES", "NO THANKS");
+            confirmationScreen.SetQuestion("SHARE USAGE DATA?", "Help improve the game by sharing anonymous data about how you play, and let our ad partners use your data to show you personalised ads. You can change this in Settings.", "YES", "NO THANKS");
             await OpenPopUpAsync(confirmationScreen);
             if (this == null)
             {
