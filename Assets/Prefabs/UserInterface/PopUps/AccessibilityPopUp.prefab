@@ -2330,6 +2330,18 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 6093040353457771414}
   m_SourcePrefab: {fileID: 100100000, guid: 4cbd37fd26440426c94a9ed11e3446a0, type: 3}
+--- !u!114 &1555160250240967068 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1190101703302342749, guid: 4cbd37fd26440426c94a9ed11e3446a0,
+    type: 3}
+  m_PrefabInstance: {fileID: 365105152283625921}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &7976407952136717540 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7755473393577757989, guid: 4cbd37fd26440426c94a9ed11e3446a0,
@@ -2368,6 +2380,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityTemplate::UnityTemplate.UserInterface.PopUpMenus.AccessibilityPopUp
   popUpMenu: {fileID: 7976407952136717540}
   closeButton: {fileID: 7976407953424662478}
+  dimmedBackground: {fileID: 1555160250240967068}
   textSize: {fileID: 6134383154587900512}
   boldText: {fileID: 2850405517161824929}
   highContrast: {fileID: 3645611792151340729}
