@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97024a761f31f47a48990c9c30f52170, type: 3}
+  m_Name: FallbackConfiguration
+  m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Core.FallbackConfiguration
+  configuration:
+    Holiday: None
+    AmountOfExperienceLevels: 60
+    DynamicAchievements:
+      highScore: -1
+      highScoreReward: 0
+      consecutivePlayTimeInSeconds: -1
+      consecutivePlayTimeInSecondsReward: 0
+      totalPlayTimeInSeconds: -1
+      totalPlayTimeInSecondsReward: 0
+      experienceGained: -1
+      experienceGainedReward: 0
+      stagesComplete: -1
+      stagesCompleteReward: 0
