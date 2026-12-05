@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.UI;
 using UnityTemplate.Accessibility;
+using UnityTemplate.Analytics;
 using UnityTemplate.Core;
 using UnityTemplate.Economy;
 using UnityTemplate.Engagement;
@@ -46,6 +47,7 @@ namespace UnityTemplate.UserInterface
         private GameObject[] menuBackdrop;
         private StageLoader stageLoader;
         private ScreenReaderService screenReader;
+        private AnalyticsService analytics;
         private RawImage transitionalFadeImage;
 
         public ConfirmationPopUp ConfirmationScreen => confirmationScreen;
@@ -71,6 +73,7 @@ namespace UnityTemplate.UserInterface
         {
             transitionalFadeImage = GetComponent<RawImage>();
             screenReader = ServiceLocator.Get<ScreenReaderService>();
+            ServiceLocator.TryGet(out analytics);
             transitionalFadeImage.enabled = false;
             allMenus = new MenuBase[] { mainMenu, stageSelectionMenu, statisticsMenu, settingsMenu, storeMenu };
             menuBackdrop = MenuBackdrop();
@@ -95,8 +98,10 @@ namespace UnityTemplate.UserInterface
                 if (engagement.IsWelcomeRewardPending)
                 {
                     await OpenAddressablePopUpAsync(firstOpenPopUp);
+                    await AskToShareUsageDataAsync();
                     return;
                 }
+                await AskToShareUsageDataAsync();
                 if (engagement.IsAnniversaryAvailable(today)) await OpenAddressablePopUpAsync(anniversaryPopUp);
                 if (dailyBonusEnabled && engagement.IsDailyBonusAvailable(today)) await OpenAddressablePopUpAsync(dailyLogInPopUp);
             }
@@ -104,6 +109,22 @@ namespace UnityTemplate.UserInterface
             {
                 IsShowingStartUpPopUps = false;
             }
+        }
+
+        /// <summary>Asks once whether the player will share anonymous usage data, when analytics is on and they haven't answered; NO and BACK both decline.</summary>
+        private async Awaitable AskToShareUsageDataAsync()
+        {
+            if (analytics == null || !analytics.ShouldAskForConsent)
+            {
+                return;
+            }
+            confirmationScreen.SetQuestion("SHARE USAGE DATA?", "Help improve the game by sharing anonymous data about how you play. You can change this in Settings.", "YES", "NO THANKS");
+            await OpenPopUpAsync(confirmationScreen);
+            if (this == null)
+            {
+                return;
+            }
+            analytics.SetSharingAllowed(confirmationScreen.Confirmed);
         }
 
         /// <summary>Shows a short message at the bottom of the screen for the given number of seconds; taps pass through it.</summary>
@@ -201,6 +222,7 @@ namespace UnityTemplate.UserInterface
             returnToMainMenuButton.interactable = menu != mainMenu;
             menu.Show();
             ReportScreenToScreenReader();
+            analytics?.LogScreen(menu.name);
         }
 
         /// <summary>Tells the screen reader what is on screen: the top popup on its own, so focus stays inside it, or else BACK (when it works), the visible menu and the rest of the backdrop, in reading order.</summary>

@@ -6569,6 +6569,7 @@ MonoBehaviour:
     type: 2}
   adsSettings: {fileID: 11400000, guid: 6327bdd5a6e094fd4b6fb74919a620b1, type: 2}
   remoteConfigSource: 0
+  analyticsEnabled: 1
   achievementsEnabled: 0
   dailyBonusEnabled: 1
   playGamesEnabled: 0

@@ -1,24 +1,29 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityTemplate.Accessibility;
+using UnityTemplate.Analytics;
 using UnityTemplate.Core;
 using UnityTemplate.Theming;
 using UnityTemplate.UserInterface.Kit;
 
 namespace UnityTemplate.UserInterface.MainMenus
 {
-    /// <summary>The settings menu: the dark mode and effects switches, the ACCESSIBILITY button, which opens the accessibility options, and the RESET ALL button, which deletes the save and restarts the game after a confirmation.</summary>
+    /// <summary>The settings menu: the dark mode, effects and share usage data switches (the last only when analytics is on), the ACCESSIBILITY button, which opens the accessibility options, and the RESET ALL button, which deletes the save and restarts the game after a confirmation.</summary>
     public class SettingsMenu : MenuBase
     {
         [SerializeField] private ToggleSwitch darkModeSwitch;
         [SerializeField] private ToggleSwitch effectsSwitch;
+        [SerializeField] private ToggleSwitch usageDataSwitch;
+        [Tooltip("The share usage data row, hidden when analytics is off.")]
+        [SerializeField] private GameObject usageDataRow;
         [SerializeField] private Button accessibilityButton;
         [SerializeField] private Button deleteAllDataButton;
         private UserInterfaceManager userInterface;
         private ThemeService theme;
         private AccessibilityService accessibility;
+        private AnalyticsService analytics;
 
-        /// <summary>Wires the dark mode switch to the theme, the effects switch to the accessibility service and the ACCESSIBILITY and RESET ALL buttons.</summary>
+        /// <summary>Wires the dark mode switch to the theme, the effects switch to the accessibility service, the share usage data switch to analytics and the ACCESSIBILITY and RESET ALL buttons.</summary>
         public void Initialise(UserInterfaceManager userInterfaceManager)
         {
             userInterface = userInterfaceManager;
@@ -30,6 +35,11 @@ namespace UnityTemplate.UserInterface.MainMenus
             ShowEffects();
             accessibility.Changed += ShowEffects;
             effectsSwitch.Toggle.onValueChanged.AddListener(accessibility.SetEffectsOn);
+            analytics = ServiceLocator.Get<AnalyticsService>();
+            usageDataRow.SetActive(analytics.IsAvailable);
+            ShowUsageData();
+            analytics.Changed += ShowUsageData;
+            usageDataSwitch.Toggle.onValueChanged.AddListener(analytics.SetSharingAllowed);
             accessibilityButton.onClick.AddListener(AccessibilityPressed);
             deleteAllDataButton.onClick.AddListener(DeleteAllDataPressed);
         }
@@ -42,6 +52,16 @@ namespace UnityTemplate.UserInterface.MainMenus
             {
                 accessibility.Changed -= ShowEffects;
             }
+            if (analytics != null)
+            {
+                analytics.Changed -= ShowUsageData;
+            }
+        }
+
+        /// <summary>Sets the share usage data switch to the player's answer.</summary>
+        private void ShowUsageData()
+        {
+            usageDataSwitch.SetIsOnWithoutNotify(analytics.IsSharingAllowed);
         }
 
         /// <summary>Sets the effects switch to the current setting, e.g. after RESET ALL turns effects back on.</summary>
