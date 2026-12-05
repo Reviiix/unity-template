@@ -32,6 +32,7 @@ namespace UnityTemplate.EditorTools
             "Assets/google-services.json",
             "Assets/GoogleService-Info.plist",
             "Assets/StreamingAssets/google-services-desktop.json",
+            "Assets/StreamingAssets/firebase-desktop-key.json",
             "Assets/Plugins/Android/FirebaseApp.androidlib",
         };
 
@@ -84,7 +85,7 @@ namespace UnityTemplate.EditorTools
             }
             if (isAnyRemoved)
             {
-                Debug.Log("New Game Setup: removed the template's Firebase config files. Add google-services.json and GoogleService-Info.plist from the game's own Firebase project to Assets.");
+                Debug.Log("New Game Setup: removed the template's Firebase config files. Add google-services.json and GoogleService-Info.plist from the game's own Firebase project to Assets, and its desktop API key to StreamingAssets/firebase-desktop-key.json.");
             }
         }
 

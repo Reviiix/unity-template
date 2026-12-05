@@ -38,11 +38,5 @@ namespace UnityTemplate.Achievements
         OneThousandPremiumCredits,
         TenThousandPremiumCredits,
         OneHundredThousandPremiumCredits,
-
-        HighScore,
-        ConsecutivePlayTimeInSeconds,
-        TotalPlayTimeInSeconds,
-        ExperienceGained,
-        LevelsComplete,
     }
 }

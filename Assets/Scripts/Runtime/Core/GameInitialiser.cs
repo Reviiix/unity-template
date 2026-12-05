@@ -41,8 +41,10 @@ namespace UnityTemplate.Core
         [SerializeField] private AdsSettings adsSettings;
 
         [Header("Features")]
-        [Tooltip("Where the game configuration (levels, holiday, dynamic achievements) comes from. Firebase needs Tools > Firebase > Install and the game's Firebase config files.")]
+        [Tooltip("Where the game configuration (levels, holiday, weekly achievement schedule) comes from. Firebase needs Tools > Firebase > Install and the game's Firebase config files.")]
         [SerializeField] private RemoteConfigSource remoteConfigSource = RemoteConfigSource.UnityRemoteConfig;
+        [Tooltip("The configuration used until Remote Config has been fetched once. The Editor keeps it in step with the live Remote Config.")]
+        [SerializeField] private FallbackConfiguration fallbackConfiguration;
         [Tooltip("Send gameplay events to Firebase Analytics once the player agrees to share usage data. Needs Tools > Firebase > Install and the game's Firebase config files.")]
         [SerializeField] private bool analyticsEnabled = true;
         [SerializeField] private bool achievementsEnabled;
@@ -76,7 +78,7 @@ namespace UnityTemplate.Core
             DOTween.Init(recycleAllByDefault: false, useSafeMode: true, logBehaviour: LogBehaviour.ErrorsOnly).SetCapacity(TweenCapacity, SequenceCapacity);
 
             saveService = new SaveService(Application.persistentDataPath);
-            var configuration = RemoteConfiguration.LoadCachedConfiguration(remoteConfigSource);
+            var configuration = RemoteConfiguration.LoadCachedConfiguration(remoteConfigSource, fallbackConfiguration != null ? fallbackConfiguration.Configuration : null);
             firebase = new FirebaseStartup();
             analytics = new AnalyticsService(saveService, firebase, analyticsEnabled);
             credits = new CreditsService(saveService);
@@ -89,10 +91,11 @@ namespace UnityTemplate.Core
             var accessibility = new AccessibilityService(saveService, SystemAccessibility.Read());
             screenReader = new ScreenReaderService();
             var theme = new ThemeService(lightTheme, darkTheme, highContrastLightTheme, highContrastDarkTheme, saveService, accessibility);
-            achievements = new AchievementService(saveService, credits, achievementCatalogue, configuration.DynamicAchievements, achievementsEnabled);
+            achievements = new AchievementService(saveService, credits, achievementCatalogue, achievementsEnabled);
+            var weeklyAchievements = new WeeklyAchievementService(achievements, engagementService, achievementCatalogue, new ScheduledWeeklyAchievements(configuration.WeeklyAchievements, new RotatingWeeklyAchievements()), AchievementWeeks.GetWeekNumber(DateTime.UtcNow));
             playGames = new PlayGamesAchievements(achievements, achievementCatalogue, playGamesEnabled);
 
-            foreach (var saveable in new ISaveable[] { credits, freeCredits, ads, experience, progress, engagementService, achievements, audioManager, accessibility, theme, analytics })
+            foreach (var saveable in new ISaveable[] { credits, freeCredits, ads, experience, progress, engagementService, achievements, weeklyAchievements, audioManager, accessibility, theme, analytics })
             {
                 saveService.Register(saveable);
             }
@@ -109,6 +112,7 @@ namespace UnityTemplate.Core
             ServiceLocator.Register(progress);
             ServiceLocator.Register(engagementService);
             ServiceLocator.Register(achievements);
+            ServiceLocator.Register(weeklyAchievements);
             ServiceLocator.Register(playGames);
             ServiceLocator.Register(analytics);
             ServiceLocator.Register(this);
@@ -125,15 +129,26 @@ namespace UnityTemplate.Core
             engagementService.ResumeSession();
         }
 
-        /// <summary>Starts the background Remote Config fetch, analytics, the ads, the ad pass store and Play Games (if enabled), and shows the start-up popups.</summary>
+        /// <summary>Starts the background Remote Config fetch and analytics, and shows the start-up popups; the ads, the ad pass store and Play Games (if enabled) start only once the player has answered SHARE USAGE DATA?.</summary>
         private async void Start()
         {
             RemoteConfiguration.FetchForNextLaunch(remoteConfigSource, firebase);
             analytics.Initialise(credits, experience, achievements);
+            await userInterfaceManager.ShowStartUpPopUpsAsync(dailyBonusEnabled, StartServicesAfterConsent);
+        }
+
+        /// <summary>Starts the ads (with Apple's tracking prompt on iOS, and the usage data answer as LevelPlay's consent), the ad pass store and Play Games sign-in, which come after the usage data question.</summary>
+        private void StartServicesAfterConsent()
+        {
+            if (this == null)
+            {
+                return;
+            }
+            ads.SetDataConsent(analytics.IsSharingAllowed);
+            analytics.Changed += OnUsageDataAnswerChanged;
             ads.Initialise();
             adPass.Initialise();
             playGames.Initialise();
-            await userInterfaceManager.ShowStartUpPopUpsAsync(dailyBonusEnabled);
         }
 
         /// <summary>Restarts the game as if it had just been launched: destroys the boot objects, and with them every service, then loads the boot scene again.</summary>
@@ -166,9 +181,19 @@ namespace UnityTemplate.Core
             saveService.Save();
         }
 
+        /// <summary>Passes a changed SHARE USAGE DATA answer (from Settings) on to the ads.</summary>
+        private void OnUsageDataAnswerChanged()
+        {
+            ads.SetDataConsent(analytics.IsSharingAllowed);
+        }
+
         /// <summary>Takes the nodes away from the screen reader and clears the service registry when the boot objects are destroyed.</summary>
         private void OnDestroy()
         {
+            if (analytics != null)
+            {
+                analytics.Changed -= OnUsageDataAnswerChanged;
+            }
             screenReader?.Dispose();
             ads?.Dispose();
             adPass?.Dispose();

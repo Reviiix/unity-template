@@ -6,7 +6,7 @@ using UnityTemplate.Economy;
 
 namespace UnityTemplate.Ads
 {
-    /// <summary>Rewarded ads through LevelPlay: initialises the SDK (after Apple's tracking prompt on iOS), keeps one rewarded ad loaded and pays credits when the player finishes one. Does nothing while AdsSettings has ads off or no keys for this platform, or once the player owns the remove-ads pass (saved).</summary>
+    /// <summary>Rewarded ads through LevelPlay: initialises the SDK (after Apple's tracking prompt on iOS) with the player's SHARE USAGE DATA answer as its consent, keeps one rewarded ad loaded and pays credits when the player finishes one. Does nothing while AdsSettings has ads off or no keys for this platform, or once the player owns the remove-ads pass (saved).</summary>
     public sealed class AdsService : IDisposable, ISaveable
     {
         private const float RetrySeconds = 30f;
@@ -19,6 +19,7 @@ namespace UnityTemplate.Ads
 
         public bool IsActive => settings != null && settings.IsReadyForThisPlatform && !IsAdFree;
         public bool IsAdFree { get; private set; }
+        public bool IsDataSharingAllowed { get; private set; }
         public bool IsRewardedAdReady => !IsAdFree && rewardedAd != null && rewardedAd.IsAdReady();
         public int RewardedAdCredits => settings != null ? settings.RewardedAdCredits : 0;
 
@@ -49,9 +50,20 @@ namespace UnityTemplate.Ads
             {
                 return;
             }
+            ApplyDataConsent();
             LevelPlay.OnInitSuccess += OnInitialised;
             LevelPlay.OnInitFailed += OnInitialiseFailed;
             LevelPlay.Init(settings.AppKey);
+        }
+
+        /// <summary>Takes the player's SHARE USAGE DATA answer as LevelPlay's consent: GDPR consent when they share, and the CCPA opt-out of data sale when they don't. Call it before Initialise and again whenever the answer changes; a change applies to later ad requests.</summary>
+        public void SetDataConsent(bool isAllowed)
+        {
+            IsDataSharingAllowed = isAllowed;
+            if (IsActive)
+            {
+                ApplyDataConsent();
+            }
         }
 
         /// <summary>Turns ads off for good once the remove-ads pass is owned (or back on if a restore finds it isn't), and saves it.</summary>
@@ -88,6 +100,13 @@ namespace UnityTemplate.Ads
             }
             rewardedAd.ShowAd();
             return true;
+        }
+
+        /// <summary>Hands the consent answer to LevelPlay, which must have it before it initialises.</summary>
+        private void ApplyDataConsent()
+        {
+            LevelPlayPrivacySettings.SetGDPRConsent(IsDataSharingAllowed);
+            LevelPlayPrivacySettings.SetCCPA(!IsDataSharingAllowed);
         }
 
         /// <summary>Stops listening to LevelPlay and releases the ad.</summary>

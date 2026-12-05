@@ -6,26 +6,32 @@ using UnityEngine;
 
 namespace UnityTemplate.EditorTools
 {
-    /// <summary>Android and iOS builds: warns when the platform's Firebase config file is missing, because Firebase then can't start on the device and Remote Config and Analytics stay off.</summary>
+    /// <summary>Android, iOS and desktop builds: warns when the platform's Firebase config file is missing, because Firebase then can't start in the build and Remote Config (and Analytics, on phones) stay off.</summary>
     public sealed class FirebaseConfigCheck : IPreprocessBuildWithReport
     {
         private const string AndroidConfigPath = "Assets/google-services.json";
         private const string IosConfigPath = "Assets/GoogleService-Info.plist";
+        private const string DesktopKeyPath = "Assets/StreamingAssets/firebase-desktop-key.json";
 
         public int callbackOrder => 0;
 
-        /// <summary>Logs a warning if the config file for the build's platform isn't in Assets.</summary>
+        /// <summary>Logs a warning if a config file the build's platform needs isn't in Assets.</summary>
         public void OnPreprocessBuild(BuildReport report)
         {
-            var path = report.summary.platform switch
+            var paths = report.summary.platformGroup switch
             {
-                BuildTarget.Android => AndroidConfigPath,
-                BuildTarget.iOS => IosConfigPath,
-                _ => null,
+                BuildTargetGroup.Android => new[] { AndroidConfigPath },
+                BuildTargetGroup.iOS => new[] { IosConfigPath },
+                // Desktop builds use the config Firebase generates from google-services.json, with the desktop key swapped in.
+                BuildTargetGroup.Standalone => new[] { AndroidConfigPath, DesktopKeyPath },
+                _ => new string[0],
             };
-            if (path != null && !File.Exists(path))
+            foreach (var path in paths)
             {
-                Debug.LogWarning($"{path} is missing, so Firebase (Remote Config and Analytics) won't start in this build. Download it from the game's Firebase project.");
+                if (!File.Exists(path))
+                {
+                    Debug.LogWarning($"{path} is missing, so Firebase won't start in this build. Get it from the game's Firebase project (README, Firebase).");
+                }
             }
         }
     }
