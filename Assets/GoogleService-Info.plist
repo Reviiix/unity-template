@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyC-oj8LjfpGasvb2eTq3PSQZ2gs9DGhY2Y</string>
+	<key>GCM_SENDER_ID</key>
+	<string>78685739736</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.Reviiix.GameTemplate</string>
+	<key>PROJECT_ID</key>
+	<string>game-template-e53d1</string>
+	<key>STORAGE_BUCKET</key>
+	<string>game-template-e53d1.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:78685739736:ios:6763144174a911ecbc15ad</string>
+</dict>
+</plist>
