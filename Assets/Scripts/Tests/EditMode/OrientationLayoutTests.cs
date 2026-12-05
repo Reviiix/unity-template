@@ -5,7 +5,7 @@ using UnityTemplate.UserInterface.MainMenus.StageSelection;
 
 namespace UnityTemplate.Tests
 {
-    /// <summary>Checks the layout maths that adapts the UI to portrait and landscape: the stage map turning a quarter, grid cells sharing the width, and popups scaling down to fit.</summary>
+    /// <summary>Checks the layout maths that adapts the UI to portrait and landscape: the stage map turning a quarter, grid cells sharing the width, and popups and menus scaling down to fit.</summary>
     public class OrientationLayoutTests
     {
         private const float NodeSize = 100f;
@@ -53,6 +53,14 @@ namespace UnityTemplate.Tests
             Assert.AreEqual(1f, FitInsideParent.FittingScale(new Vector2(600f, 400f), new Vector2(1600f, 900f), 32f));
             Assert.AreEqual(0.75f, FitInsideParent.FittingScale(new Vector2(1000f, 400f), new Vector2(814f, 1800f), 32f), 0.0001f);
             Assert.AreEqual(0.5f, FitInsideParent.FittingScale(new Vector2(400f, 1600f), new Vector2(1600f, 864f), 32f), 0.0001f);
+        }
+
+        [Test]
+        public void AMenuShrinksOnlyWhenItsContentIsTallerThanTheScreenAllows()
+        {
+            Assert.AreEqual(1f, ShrinkToFitHeight.FittingScale(600f, 700f));
+            Assert.AreEqual(0.875f, ShrinkToFitHeight.FittingScale(704f, 616f), 0.0001f);
+            Assert.AreEqual(1f, ShrinkToFitHeight.FittingScale(0f, 616f));
         }
     }
 }
