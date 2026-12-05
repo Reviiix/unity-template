@@ -16,10 +16,24 @@ namespace UnityTemplate.EditorTools
     public static class NewGameSetup
     {
         public const string CompanyName = "LeonHiggin";
+        /// <summary>The company part of application identifiers (com.Reviiix.&lt;GameName&gt;). CompanyName stays separate because desktop save folders are named after it.</summary>
+        public const string IdentifierCompany = "Reviiix";
         private const string InitialisationScenePath = "Assets/Scenes/Initialisation.unity";
         private const string GameNameArgument = "-gameName";
         private const string WebsiteUrlArgument = "-websiteUrl";
         private static readonly NamedBuildTarget[] IdentifiedTargets = { NamedBuildTarget.Android, NamedBuildTarget.iOS, NamedBuildTarget.Standalone };
+
+        /// <summary>The template identifier, which the template's Firebase config files are registered for.</summary>
+        public static string TemplateIdentifier => $"com.{IdentifierCompany}.GameTemplate";
+
+        /// <summary>The Firebase config files downloaded from the Firebase console, and the files Firebase generates from them.</summary>
+        public static IReadOnlyList<string> FirebaseConfigFiles { get; } = new[]
+        {
+            "Assets/google-services.json",
+            "Assets/GoogleService-Info.plist",
+            "Assets/StreamingAssets/google-services-desktop.json",
+            "Assets/Plugins/Android/FirebaseApp.androidlib",
+        };
 
         /// <summary>Applies the set-up for a game called gameName, optionally pointing the version text at websiteUrl (empty clears it).</summary>
         public static void Apply(string gameName, string websiteUrl = "")
@@ -29,6 +43,7 @@ namespace UnityTemplate.EditorTools
             PlayerSettings.companyName = CompanyName;
             foreach (var target in IdentifiedTargets) PlayerSettings.SetApplicationIdentifier(target, identifier);
             GiveNewProductGuid();
+            RemoveTemplateFirebaseConfig();
             SetVersionTextUrl(websiteUrl ?? string.Empty);
             AssetDatabase.SaveAssets();
             Debug.Log($"New Game Setup: '{PlayerSettings.productName}' is {identifier}.");
@@ -42,7 +57,7 @@ namespace UnityTemplate.EditorTools
             Apply(gameName, CommandLineValue(WebsiteUrlArgument));
         }
 
-        /// <summary>Builds com.LeonHiggin.&lt;GameName&gt; from a display name, keeping letters and digits in PascalCase.</summary>
+        /// <summary>Builds com.Reviiix.&lt;GameName&gt; from a display name, keeping letters and digits in PascalCase.</summary>
         public static string IdentifierFor(string gameName)
         {
             var words = Regex.Split(gameName ?? string.Empty, "[^A-Za-z0-9]+");
@@ -53,7 +68,24 @@ namespace UnityTemplate.EditorTools
             }
             if (builder.Length == 0) throw new ArgumentException($"'{gameName}' has no letters or digits to build an application identifier from.");
             if (char.IsDigit(builder[0])) builder.Insert(0, "Game");
-            return $"com.{CompanyName}.{builder}";
+            return $"com.{IdentifierCompany}.{builder}";
+        }
+
+        /// <summary>Deletes the template's Firebase config files, which belong to the template's Firebase project; the game adds its own from its Firebase project.</summary>
+        private static void RemoveTemplateFirebaseConfig()
+        {
+            var isAnyRemoved = false;
+            foreach (var path in FirebaseConfigFiles)
+            {
+                if (AssetDatabase.DeleteAsset(path))
+                {
+                    isAnyRemoved = true;
+                }
+            }
+            if (isAnyRemoved)
+            {
+                Debug.Log("New Game Setup: removed the template's Firebase config files. Add google-services.json and GoogleService-Info.plist from the game's own Firebase project to Assets.");
+            }
         }
 
         /// <summary>Replaces the product GUID copied from the template with a new random one.</summary>

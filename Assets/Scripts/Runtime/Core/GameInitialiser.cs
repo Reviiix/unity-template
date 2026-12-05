@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 using UnityTemplate.Accessibility;
 using UnityTemplate.Ads;
+using UnityTemplate.Analytics;
 using UnityTemplate.Achievements;
 using UnityTemplate.Audio;
 using UnityTemplate.Economy;
@@ -40,8 +41,10 @@ namespace UnityTemplate.Core
         [SerializeField] private AdsSettings adsSettings;
 
         [Header("Features")]
-        [Tooltip("Where the game configuration (levels, holiday, dynamic achievements) comes from. Firebase needs Tools > Firebase > Install Remote Config and the game's Firebase config files.")]
+        [Tooltip("Where the game configuration (levels, holiday, dynamic achievements) comes from. Firebase needs Tools > Firebase > Install and the game's Firebase config files.")]
         [SerializeField] private RemoteConfigSource remoteConfigSource = RemoteConfigSource.UnityRemoteConfig;
+        [Tooltip("Send gameplay events to Firebase Analytics once the player agrees to share usage data. Needs Tools > Firebase > Install and the game's Firebase config files.")]
+        [SerializeField] private bool analyticsEnabled = true;
         [SerializeField] private bool achievementsEnabled;
         [SerializeField] private bool dailyBonusEnabled = true;
         [Tooltip("Report achievements to Google Play Games on Android. Needs Window > Google Play Games > Setup and the ids in the AchievementCatalogue.")]
@@ -60,6 +63,11 @@ namespace UnityTemplate.Core
         private AdsService ads;
         private AdPassService adPass;
         private PlayGamesAchievements playGames;
+        private FirebaseStartup firebase;
+        private AnalyticsService analytics;
+        private CreditsService credits;
+        private ExperienceService experience;
+        private AchievementService achievements;
 
         /// <summary>Creates, registers and initialises every service in order, then counts the app open.</summary>
         private void Awake()
@@ -69,20 +77,22 @@ namespace UnityTemplate.Core
 
             saveService = new SaveService(Application.persistentDataPath);
             var configuration = RemoteConfiguration.LoadCachedConfiguration(remoteConfigSource);
-            var credits = new CreditsService(saveService);
+            firebase = new FirebaseStartup();
+            analytics = new AnalyticsService(saveService, firebase, analyticsEnabled);
+            credits = new CreditsService(saveService);
             ads = new AdsService(adsSettings, credits, saveService);
             adPass = new AdPassService(adsSettings, ads);
             var freeCredits = new FreeCreditsService(saveService, credits, dailyFreeCredits, hourlyFreeCredits, TimeSpan.FromHours(hourlyFreeCreditsInterval));
-            var experience = new ExperienceService(saveService, configuration.AmountOfExperienceLevels);
+            experience = new ExperienceService(saveService, configuration.AmountOfExperienceLevels);
             var progress = new ProgressService(saveService, stageCatalogue);
             engagementService = new EngagementService(saveService, () => Time.realtimeSinceStartupAsDouble);
             var accessibility = new AccessibilityService(saveService, SystemAccessibility.Read());
             screenReader = new ScreenReaderService();
             var theme = new ThemeService(lightTheme, darkTheme, highContrastLightTheme, highContrastDarkTheme, saveService, accessibility);
-            var achievements = new AchievementService(saveService, credits, achievementCatalogue, configuration.DynamicAchievements, achievementsEnabled);
+            achievements = new AchievementService(saveService, credits, achievementCatalogue, configuration.DynamicAchievements, achievementsEnabled);
             playGames = new PlayGamesAchievements(achievements, achievementCatalogue, playGamesEnabled);
 
-            foreach (var saveable in new ISaveable[] { credits, freeCredits, ads, experience, progress, engagementService, achievements, audioManager, accessibility, theme })
+            foreach (var saveable in new ISaveable[] { credits, freeCredits, ads, experience, progress, engagementService, achievements, audioManager, accessibility, theme, analytics })
             {
                 saveService.Register(saveable);
             }
@@ -100,11 +110,12 @@ namespace UnityTemplate.Core
             ServiceLocator.Register(engagementService);
             ServiceLocator.Register(achievements);
             ServiceLocator.Register(playGames);
+            ServiceLocator.Register(analytics);
             ServiceLocator.Register(this);
             ServiceLocator.Register(objectPooler);
             ServiceLocator.Register(audioManager);
             ServiceLocator.Register(userInterfaceManager);
-            ServiceLocator.Register(new StageLoader(stageCatalogue, userInterfaceManager, menuCamera));
+            ServiceLocator.Register(new StageLoader(stageCatalogue, userInterfaceManager, menuCamera, analytics));
 
             saveService.Load();
             objectPooler.Initialise();
@@ -114,10 +125,11 @@ namespace UnityTemplate.Core
             engagementService.ResumeSession();
         }
 
-        /// <summary>Starts the background Remote Config fetch, the ads, the ad pass store and Play Games (if enabled), and shows the start-up popups.</summary>
+        /// <summary>Starts the background Remote Config fetch, analytics, the ads, the ad pass store and Play Games (if enabled), and shows the start-up popups.</summary>
         private async void Start()
         {
-            RemoteConfiguration.FetchForNextLaunch(remoteConfigSource);
+            RemoteConfiguration.FetchForNextLaunch(remoteConfigSource, firebase);
+            analytics.Initialise(credits, experience, achievements);
             ads.Initialise();
             adPass.Initialise();
             playGames.Initialise();
@@ -161,6 +173,7 @@ namespace UnityTemplate.Core
             ads?.Dispose();
             adPass?.Dispose();
             playGames?.Dispose();
+            analytics?.Dispose();
             ServiceLocator.Reset();
         }
     }

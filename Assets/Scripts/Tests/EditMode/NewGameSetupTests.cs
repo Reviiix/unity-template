@@ -19,12 +19,12 @@ namespace UnityTemplate.Tests
         private const string RemoteConfigDataPath = "Assets/Editor/RemoteConfig/Data/RemoteConfigDataStoreAsset.asset";
         private const string ProjectSettingsPath = "ProjectSettings/ProjectSettings.asset";
         private const string TemplateProductGuid = "3fb6a1b4701e0400b9937be44863ddb0";
-        private static readonly string[] TemplateIdentifiers = { "com.LeonHiggin.GameTemplate", "com.Company.ProductName" };
+        private static readonly string[] TemplateIdentifiers = { NewGameSetup.TemplateIdentifier, "com.Company.ProductName" };
 
-        [TestCase("Space Race", "com.LeonHiggin.SpaceRace")]
-        [TestCase("space-race!", "com.LeonHiggin.SpaceRace")]
-        [TestCase("  Tiny   Tower 2 ", "com.LeonHiggin.TinyTower2")]
-        [TestCase("3 in a row", "com.LeonHiggin.Game3InARow")]
+        [TestCase("Space Race", "com.Reviiix.SpaceRace")]
+        [TestCase("space-race!", "com.Reviiix.SpaceRace")]
+        [TestCase("  Tiny   Tower 2 ", "com.Reviiix.TinyTower2")]
+        [TestCase("3 in a row", "com.Reviiix.Game3InARow")]
         public void IdentifierIsCompanyAndPascalCaseName(string gameName, string expected)
         {
             Assert.AreEqual(expected, NewGameSetup.IdentifierFor(gameName));
@@ -54,6 +54,13 @@ namespace UnityTemplate.Tests
             }
             var productGuid = Regex.Match(File.ReadAllText(ProjectSettingsPath), @"productGUID: (\w+)").Groups[1].Value;
             Assert.AreNotEqual(TemplateProductGuid, productGuid, "The product GUID is still the template's; run Tools > New Game Setup.");
+            foreach (var path in NewGameSetup.FirebaseConfigFiles)
+            {
+                if (File.Exists(path))
+                {
+                    StringAssert.DoesNotContain(NewGameSetup.TemplateIdentifier, File.ReadAllText(path), $"{path} is the template's Firebase config; add the game's own from its Firebase project.");
+                }
+            }
         }
 
         /// <summary>In the template itself: no cloud project, Remote Config environments or version-text link.</summary>

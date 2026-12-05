@@ -13,6 +13,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 using UnityTemplate.Accessibility;
+using UnityTemplate.Analytics;
 using UnityTemplate.Core;
 using UnityTemplate.Economy;
 using UnityTemplate.Engagement;
@@ -79,6 +80,32 @@ namespace UnityTemplate.Tests.PlayMode
             Assert.AreEqual(EngagementService.WelcomeCredits, credits.GetBalance(Currency.Credits));
             Assert.AreEqual(EngagementService.WelcomePremiumCredits, credits.GetBalance(Currency.PremiumCredits));
             Assert.IsFalse(engagement.IsWelcomeRewardPending);
+        }
+
+        /// <summary>On a first launch the share usage data question follows the welcome popup, and YES is saved; skipped when the project has no Firebase config files, as the game then doesn't ask.</summary>
+        [UnityTest]
+        public IEnumerator FirstLaunchAsksToShareUsageDataAfterTheWelcomePopUp()
+        {
+            yield return LoadInitialisation();
+            var analytics = ServiceLocator.Get<AnalyticsService>();
+            var shouldAsk = analytics.ShouldAskForConsentAsync();
+            yield return WaitUntil(() => shouldAsk.IsCompleted);
+            if (!shouldAsk.Result)
+            {
+                Assert.Ignore("Firebase isn't set up in this project, so the game doesn't ask to share usage data.");
+            }
+            var welcome = default(FirstOpenPopUpMenu);
+            yield return WaitUntil(() => (welcome = Object.FindFirstObjectByType<FirstOpenPopUpMenu>()) != null && welcome.State == PopUpState.Open);
+            FindButtonByName(welcome.gameObject, "BTN_Claim").onClick.Invoke();
+
+            var question = Object.FindFirstObjectByType<ConfirmationPopUp>(FindObjectsInactive.Include);
+            yield return WaitUntil(() => question.State == PopUpState.Open);
+            FindButtonByName(question.gameObject, "BTN_Yes").onClick.Invoke();
+            yield return WaitUntil(() => question.State == PopUpState.Hidden);
+
+            Assert.IsTrue(analytics.IsSharingAllowed);
+            Assert.IsFalse(analytics.ShouldAskForConsent);
+            Assert.IsFalse(ServiceLocator.Get<UserInterfaceManager>().IsShowingStartUpPopUps);
         }
 
         [UnityTest]
@@ -421,8 +448,10 @@ namespace UnityTemplate.Tests.PlayMode
             return null;
         }
 
-        private static void WriteSave(SaveData data)
+        /// <summary>Writes a save for the next boot; it has already answered the share usage data question, so that popup stays away unless a test clears usageDataAnswered.</summary>
+        private static void WriteSave(SaveData data, bool hasAnsweredUsageData = true)
         {
+            data.usageDataAnswered = hasAnsweredUsageData;
             File.WriteAllText(Path.Combine(Application.persistentDataPath, RealSaveBackup.SaveFileName), JsonUtility.ToJson(data));
         }
 

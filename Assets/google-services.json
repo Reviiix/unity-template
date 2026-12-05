@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "78685739736",
+    "project_id": "game-template-e53d1",
+    "storage_bucket": "game-template-e53d1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:78685739736:android:391cd13e9ac2c909bc15ad",
+        "android_client_info": {
+          "package_name": "com.Reviiix.GameTemplate"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCTTFM9YwauUGsFCScYqS77W7iyec9cyX4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
