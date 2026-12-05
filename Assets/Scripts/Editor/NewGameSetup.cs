@@ -16,6 +16,8 @@ namespace UnityTemplate.EditorTools
     public static class NewGameSetup
     {
         public const string CompanyName = "LeonHiggin";
+        /// <summary>The company part of application identifiers (com.Reviiix.&lt;GameName&gt;). CompanyName stays separate because desktop save folders are named after it.</summary>
+        public const string IdentifierCompany = "Reviiix";
         private const string InitialisationScenePath = "Assets/Scenes/Initialisation.unity";
         private const string GameNameArgument = "-gameName";
         private const string WebsiteUrlArgument = "-websiteUrl";
@@ -42,7 +44,7 @@ namespace UnityTemplate.EditorTools
             Apply(gameName, CommandLineValue(WebsiteUrlArgument));
         }
 
-        /// <summary>Builds com.LeonHiggin.&lt;GameName&gt; from a display name, keeping letters and digits in PascalCase.</summary>
+        /// <summary>Builds com.Reviiix.&lt;GameName&gt; from a display name, keeping letters and digits in PascalCase.</summary>
         public static string IdentifierFor(string gameName)
         {
             var words = Regex.Split(gameName ?? string.Empty, "[^A-Za-z0-9]+");
@@ -53,7 +55,7 @@ namespace UnityTemplate.EditorTools
             }
             if (builder.Length == 0) throw new ArgumentException($"'{gameName}' has no letters or digits to build an application identifier from.");
             if (char.IsDigit(builder[0])) builder.Insert(0, "Game");
-            return $"com.{CompanyName}.{builder}";
+            return $"com.{IdentifierCompany}.{builder}";
         }
 
         /// <summary>Replaces the product GUID copied from the template with a new random one.</summary>

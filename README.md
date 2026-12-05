@@ -22,7 +22,7 @@ Install [Git LFS](https://git-lfs.com) and run `git lfs install` once before clo
 Run **Tools > New Game Setup...**, type the game's name and press **Apply**. It does the following:
 
 - sets the product name,
-- sets the Android, iOS and Standalone identifiers to `com.LeonHiggin.<GameName>`,
+- sets the Android, iOS and Standalone identifiers to `com.Reviiix.<GameName>`,
 - gives the game a new product GUID,
 - optionally points the version text at the game's website.
 
