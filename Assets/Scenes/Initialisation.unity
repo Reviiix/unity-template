@@ -8343,7 +8343,7 @@ MonoBehaviour:
   fallbackConfiguration: {fileID: 11400000, guid: 3dea82ffe3a7b4109951f95f52cf181b,
     type: 2}
   analyticsEnabled: 1
-  achievementsEnabled: 0
+  achievementsEnabled: 1
   dailyBonusEnabled: 1
   playGamesEnabled: 0
   targetFrameRate: 60
