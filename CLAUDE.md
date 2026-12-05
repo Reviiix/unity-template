@@ -19,7 +19,7 @@ A one-page map for coding agents. It doesn't repeat the docs; read them for deta
 
 ## New game from the template
 
-Run New Game Setup once on the `feature/setup` branch. It sets the product name and the Android, iOS and Standalone identifiers (`com.LeonHiggin.<GameName>`), gives the game a new product GUID and optionally sets the version-text link.
+Run New Game Setup once on the `feature/setup` branch. It sets the product name and the Android, iOS and Standalone identifiers (`com.Reviiix.<GameName>`), gives the game a new product GUID and optionally sets the version-text link.
 
 ```bash
 unity run . --no-tail -- -executeMethod UnityTemplate.EditorTools.NewGameSetup.ApplyFromCommandLine -gameName "My Game"

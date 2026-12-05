@@ -19,12 +19,12 @@ namespace UnityTemplate.Tests
         private const string RemoteConfigDataPath = "Assets/Editor/RemoteConfig/Data/RemoteConfigDataStoreAsset.asset";
         private const string ProjectSettingsPath = "ProjectSettings/ProjectSettings.asset";
         private const string TemplateProductGuid = "3fb6a1b4701e0400b9937be44863ddb0";
-        private static readonly string[] TemplateIdentifiers = { "com.LeonHiggin.GameTemplate", "com.Company.ProductName" };
+        private static readonly string[] TemplateIdentifiers = { "com.Reviiix.GameTemplate", "com.Company.ProductName" };
 
-        [TestCase("Space Race", "com.LeonHiggin.SpaceRace")]
-        [TestCase("space-race!", "com.LeonHiggin.SpaceRace")]
-        [TestCase("  Tiny   Tower 2 ", "com.LeonHiggin.TinyTower2")]
-        [TestCase("3 in a row", "com.LeonHiggin.Game3InARow")]
+        [TestCase("Space Race", "com.Reviiix.SpaceRace")]
+        [TestCase("space-race!", "com.Reviiix.SpaceRace")]
+        [TestCase("  Tiny   Tower 2 ", "com.Reviiix.TinyTower2")]
+        [TestCase("3 in a row", "com.Reviiix.Game3InARow")]
         public void IdentifierIsCompanyAndPascalCaseName(string gameName, string expected)
         {
             Assert.AreEqual(expected, NewGameSetup.IdentifierFor(gameName));
