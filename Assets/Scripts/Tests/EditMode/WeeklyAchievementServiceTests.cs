@@ -158,6 +158,32 @@ namespace UnityTemplate.Tests
         }
 
         [Test]
+        public void UnlockingByKeyIgnoresProgressAndPaysOnce()
+        {
+            var services = CreateServices(true, Week);
+
+            services.Weekly.Unlock("weekly-score");
+            services.Weekly.Unlock("weekly-score");
+            services.Weekly.RecordScore(900);
+
+            Assert.IsTrue(Find(services.Weekly, "weekly-score").IsUnlocked);
+            Assert.AreEqual(20, services.Credits.GetBalance(Currency.PremiumCredits));
+        }
+
+        [Test]
+        public void UnlockingByKeyIgnoresKeysOutsideThisWeekAndDisabledAchievements()
+        {
+            var enabled = CreateServices(true, Week);
+            enabled.Weekly.Unlock("weekly-missing");
+            var disabled = CreateServices(false, Week);
+            disabled.Weekly.Unlock("weekly-score");
+
+            Assert.AreEqual(0, AchievementService.GetCount(enabled.Weekly.Achievements, true));
+            Assert.AreEqual(0, AchievementService.GetCount(disabled.Weekly.Achievements, true));
+            Assert.AreEqual(0, disabled.Credits.GetBalance(Currency.PremiumCredits));
+        }
+
+        [Test]
         public void AWeekHasTheCatalogueCount()
         {
             JsonUtility.FromJsonOverwrite("{\"weeklyCount\":3}", catalogue);
