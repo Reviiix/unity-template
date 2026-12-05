@@ -111,10 +111,10 @@ namespace UnityTemplate.UserInterface
             }
         }
 
-        /// <summary>Asks once whether the player will share anonymous usage data, when analytics is on and they haven't answered; NO and BACK both decline.</summary>
+        /// <summary>Asks once whether the player will share anonymous usage data, when analytics is on, Firebase can run and they haven't answered; NO and BACK both decline.</summary>
         private async Awaitable AskToShareUsageDataAsync()
         {
-            if (analytics == null || !analytics.ShouldAskForConsent)
+            if (analytics == null || !await analytics.ShouldAskForConsentAsync() || this == null)
             {
                 return;
             }
