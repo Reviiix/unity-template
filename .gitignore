@@ -94,3 +94,8 @@ mono_crash.*.json
 /[Aa]ssets/StreamingAssets/google-services-desktop.json.meta
 # The folder only holds that file; drop this line if the game adds its own StreamingAssets.
 /[Aa]ssets/StreamingAssets.meta
+
+# Blender's backups (Save Versions: .blend1, .blend2...) and the temporary file it writes while
+# saving, with the .meta files Unity makes for them inside Assets. The .blend files themselves stay.
+*.blend[0-9]*
+*.blend@*
