@@ -1,12 +1,25 @@
 #if FIREBASE_CRASHLYTICS && (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
 using Firebase.Crashlytics;
 #endif
+#if FIREBASE_CRASHLYTICS && UNITY_IOS && !UNITY_EDITOR
+using System.Runtime.InteropServices;
+#endif
+#if FIREBASE_CRASHLYTICS && UNITY_ANDROID && !UNITY_EDITOR
+using UnityEngine;
+#endif
 
 namespace UnityTemplate.Analytics
 {
     /// <summary>Firebase Crashlytics crash reports from Android and iOS devices. Builds start with collection off (FirebaseBuildSettings on iOS, Plugins/Android/FirebaseAnalyticsConsent.androidlib on Android); AnalyticsService turns it on only while the player shares usage data. Does nothing in the Editor, on desktop and WebGL, or when Crashlytics isn't installed.</summary>
     public static class CrashReporting
     {
+#if FIREBASE_CRASHLYTICS && UNITY_ANDROID && !UNITY_EDITOR
+        private const string CrashlyticsClass = "com.google.firebase.crashlytics.FirebaseCrashlytics";
+#endif
+#if FIREBASE_CRASHLYTICS && UNITY_IOS && !UNITY_EDITOR
+        [DllImport("__Internal")] private static extern void UnityTemplateDeleteUnsentCrashReports();
+#endif
+
         public static bool IsInstalled =>
 #if FIREBASE_CRASHLYTICS
             true;
@@ -19,6 +32,25 @@ namespace UnityTemplate.Analytics
         {
 #if FIREBASE_CRASHLYTICS && (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
             Crashlytics.IsCrashlyticsCollectionEnabled = isEnabled;
+#endif
+        }
+
+        /// <summary>Throws away the crash reports the device is holding back because collection is off, so a crash from while the player wasn't sharing is never sent later. Firebase's Unity API has no such call, so this goes to the Android and iOS SDKs directly; it does nothing while collection is on.</summary>
+        public static void DeleteUnsentReports()
+        {
+#if FIREBASE_CRASHLYTICS && UNITY_ANDROID && !UNITY_EDITOR
+            try
+            {
+                using var crashlytics = new AndroidJavaClass(CrashlyticsClass);
+                using var instance = crashlytics.CallStatic<AndroidJavaObject>("getInstance");
+                instance.Call("deleteUnsentReports");
+            }
+            catch (AndroidJavaException exception)
+            {
+                Debug.LogWarning($"Couldn't delete unsent crash reports: {exception.Message}");
+            }
+#elif FIREBASE_CRASHLYTICS && UNITY_IOS && !UNITY_EDITOR
+            UnityTemplateDeleteUnsentCrashReports();
 #endif
         }
 

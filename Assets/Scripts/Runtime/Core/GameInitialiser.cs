@@ -127,15 +127,24 @@ namespace UnityTemplate.Core
             engagementService.ResumeSession();
         }
 
-        /// <summary>Starts the background Remote Config fetch, analytics, the ads, the ad pass store and Play Games (if enabled), and shows the start-up popups.</summary>
+        /// <summary>Starts the background Remote Config fetch and analytics, and shows the start-up popups; the ads, the ad pass store and Play Games (if enabled) start only once the player has answered SHARE USAGE DATA?.</summary>
         private async void Start()
         {
             RemoteConfiguration.FetchForNextLaunch(remoteConfigSource, firebase);
             analytics.Initialise(credits, experience, achievements);
+            await userInterfaceManager.ShowStartUpPopUpsAsync(dailyBonusEnabled, StartServicesAfterConsent);
+        }
+
+        /// <summary>Starts the ads (with Apple's tracking prompt on iOS), the ad pass store and Play Games sign-in, which come after the usage data question.</summary>
+        private void StartServicesAfterConsent()
+        {
+            if (this == null)
+            {
+                return;
+            }
             ads.Initialise();
             adPass.Initialise();
             playGames.Initialise();
-            await userInterfaceManager.ShowStartUpPopUpsAsync(dailyBonusEnabled);
         }
 
         /// <summary>Restarts the game as if it had just been launched: destroys the boot objects, and with them every service, then loads the boot scene again.</summary>
