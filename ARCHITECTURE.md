@@ -15,7 +15,7 @@
 
 Because all of this happens in `Awake`, every other component can resolve services in its own `Awake`/`OnEnable`.
 
-`GameInitialiser.Start` (asynchronous) starts the background Remote Config fetch and analytics, and runs the start-up popups. The SHARE USAGE DATA? question comes first, before anything else, if analytics is on and the player hasn't answered. Only once it is answered (or not needed) do the ads (with Apple's tracking prompt on iOS), the ad pass store and Play Games sign-in start. Then come the welcome popup until its one-off reward (1000 credits and 100 premium credits) is claimed, or otherwise the anniversary popup and then the daily bonus popup, one after another.
+`GameInitialiser.Start` (asynchronous) starts the background Remote Config fetch and analytics, and runs the start-up popups. The SHARE USAGE DATA? question comes first, before anything else, if analytics is on and the player hasn't answered. Only once it is answered (or not needed) do the ads (with Apple's tracking prompt on iOS, and the answer as LevelPlay's GDPR consent and CCPA opt-out), the ad pass store and Play Games sign-in start. Then come the welcome popup until its one-off reward (1000 credits and 100 premium credits) is claimed, or otherwise the anniversary popup and then the daily bonus popup, one after another.
 
 `OnApplicationPause(true)` and `OnApplicationQuit` save, because mobile operating systems kill backgrounded apps without warning.
 
@@ -28,7 +28,7 @@ Because all of this happens in `Awake`, every other component can resolve servic
 | `SaveService` | C# | JSON save file, atomic writes, backup, reset | - | `DataLoaded` |
 | `CreditsService` | C# | Credits and premium credits | balances | `BalanceChanged` |
 | `FreeCreditsService` | C# | The Store's free credits: daily (once per calendar day) and hourly (once per interval); moving the clock back never pays early | last claim times | - |
-| `AdsService` | C# | Rewarded ads through LevelPlay (Unity's ad mediation); off until `Assets/Settings/AdsSettings.asset` is enabled with keys; asks for App Tracking Transparency first on iOS | - | `AvailabilityChanged`, `RewardPaid` |
+| `AdsService` | C# | Rewarded ads through LevelPlay (Unity's ad mediation); off until `Assets/Settings/AdsSettings.asset` is enabled with keys; asks for App Tracking Transparency first on iOS; passes the SHARE USAGE DATA answer to LevelPlay as its GDPR consent and CCPA opt-out (`SetDataConsent`) | consent answer | `AvailabilityChanged`, `RewardPaid` |
 | `AdPassService` | C# | The remove-ads pass (Unity IAP non-consumable): connects the store, fetches the product and past purchases, grants and confirms orders, restores on request; off until on sale in `AdsSettings` | via `AdsService` (`adsRemoved`) | `Changed` |
 | `PlayGamesAchievements` | C# | Android only: signs in to Google Play Games and reports unlocked achievements that have a Google Play id; off until enabled on `GameInitialiser` | - | - |
 | `ExperienceService` | C# | Experience and level (table precomputed once) | total experience | `ExperienceChanged`, `LevelChanged` |
