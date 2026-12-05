@@ -136,17 +136,17 @@ PrefabInstance:
     - target: {fileID: 7006745134102145827, guid: 19eb09855d29b4662a2e8c91268640c5,
         type: 3}
       propertyPath: m_Color.b
-      value: 0.8666667
+      value: 0.8509804
       objectReference: {fileID: 0}
     - target: {fileID: 7006745134102145827, guid: 19eb09855d29b4662a2e8c91268640c5,
         type: 3}
       propertyPath: m_Color.g
-      value: 0.3882353
+      value: 0.372549
       objectReference: {fileID: 0}
     - target: {fileID: 7006745134102145827, guid: 19eb09855d29b4662a2e8c91268640c5,
         type: 3}
       propertyPath: m_Color.r
-      value: 0.24313726
+      value: 0.2313725
       objectReference: {fileID: 0}
     - target: {fileID: 8607128365257346115, guid: 19eb09855d29b4662a2e8c91268640c5,
         type: 3}
