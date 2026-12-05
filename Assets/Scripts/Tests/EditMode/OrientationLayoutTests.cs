@@ -2,6 +2,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityTemplate.UserInterface.Kit;
 using UnityTemplate.UserInterface.MainMenus.StageSelection;
+using UnityTemplate.UserInterface.PopUpMenus;
 
 namespace UnityTemplate.Tests
 {
@@ -61,6 +62,13 @@ namespace UnityTemplate.Tests
             Assert.AreEqual(1f, ShrinkToFitHeight.FittingScale(600f, 700f));
             Assert.AreEqual(0.875f, ShrinkToFitHeight.FittingScale(704f, 616f), 0.0001f);
             Assert.AreEqual(1f, ShrinkToFitHeight.FittingScale(0f, 616f));
+        }
+
+        [Test]
+        public void AConfirmationGrowsOnlyForAMessageTallerThanItsBox()
+        {
+            Assert.AreEqual(0f, ConfirmationPopUp.ExtraHeight(72f, 80f));
+            Assert.AreEqual(100f, ConfirmationPopUp.ExtraHeight(179.4f, 80f));
         }
     }
 }
