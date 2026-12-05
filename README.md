@@ -37,7 +37,7 @@ Add `-websiteUrl <url>` to set the link. To use Remote Config, also link the gam
 ### Device builds
 
 - Player builds build the Addressables content first (**Build Addressables on Player Build** is on in the Addressables settings), so a plain build or `unity build` ships fresh bundles with no manual step.
-- A **Development Build** turns on the cheat menu (bottom-right **CHEATS** button) and verbose `GameLog` messages. Release builds remove both.
+- A **Development Build** turns on the cheat menu (bottom-right **CHEATS** button) and verbose `GameLog` messages. Release builds remove both. The cheat page adds experience, score and credits, resets the player, and unlocks any locked achievement (permanent, or one of this week's) picked from a dropdown, paying its reward; it lists none while **Achievements Enabled** is off.
 - iOS: set your signing team in **Player Settings > iOS**. Android: set a keystore in **Player Settings > Android > Publishing Settings**.
 
 ### Browser preview (WebGL)
