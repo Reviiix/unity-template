@@ -283,16 +283,20 @@ namespace UnityTemplate.Analytics
             CrashReporting.SetKey(key, value);
         }
 
-        /// <summary>Turns analytics collection and crash reports on or off to match the answer; ad-related consent is always denied.</summary>
+        /// <summary>Turns analytics collection and crash reports on or off to match the answer, and once the player has said no, throws away crash reports held from while they weren't sharing; ad-related consent is always denied.</summary>
         private void ApplyConsent()
         {
             if (!IsAvailable || !isFirebaseReady || !isUsingFirebase)
             {
                 return;
             }
-            CrashReporting.SetCollectionEnabled(HasAnswered && IsSharingAllowed);
-#if FIREBASE_ANALYTICS && (UNITY_ANDROID || UNITY_IOS || UNITY_EDITOR)
             var isGranted = HasAnswered && IsSharingAllowed;
+            CrashReporting.SetCollectionEnabled(isGranted);
+            if (HasAnswered && !IsSharingAllowed)
+            {
+                CrashReporting.DeleteUnsentReports();
+            }
+#if FIREBASE_ANALYTICS && (UNITY_ANDROID || UNITY_IOS || UNITY_EDITOR)
             FirebaseAnalytics.SetConsent(new Dictionary<ConsentType, ConsentStatus>
             {
                 { ConsentType.AnalyticsStorage, isGranted ? ConsentStatus.Granted : ConsentStatus.Denied },
