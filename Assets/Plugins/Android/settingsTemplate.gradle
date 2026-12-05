@@ -22,7 +22,7 @@ dependencyResolutionManagement {
             url "https://maven.google.com/" // Assets/LevelPlay/Editor/IronSourceSDKDependencies.xml:12, Packages/com.google.play.games/Editor/GooglePlayGamesPluginDependencies.xml:9, Packages/com.google.play.games/Editor/GooglePlayGamesPluginDependencies.xml:14
         }
         maven {
-            url (unityProjectPath + "/Assets/GeneratedLocalRepo/Firebase/m2repository") // Packages/com.google.firebase.app/Firebase/Editor/AppDependencies.xml:21, Packages/com.google.firebase.remote-config/Firebase/Editor/RemoteConfigDependencies.xml:19, Packages/com.google.firebase.analytics/Firebase/Editor/AnalyticsDependencies.xml:17
+            url (unityProjectPath + "/Assets/GeneratedLocalRepo/Firebase/m2repository") // Packages/com.google.firebase.app/Firebase/Editor/AppDependencies.xml:21, Packages/com.google.firebase.crashlytics/Firebase/Editor/CrashlyticsDependencies.xml:19, Packages/com.google.firebase.remote-config/Firebase/Editor/RemoteConfigDependencies.xml:19, Packages/com.google.firebase.analytics/Firebase/Editor/AnalyticsDependencies.xml:17
         }
         mavenLocal()
 // Android Resolver Repos End
