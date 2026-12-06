@@ -253,32 +253,31 @@ namespace UnityTemplate.Tests.PlayMode
             Assert.IsFalse(ServiceLocator.Get<UserInterfaceManager>().PlayRewardEffect(Currency.Credits, 50, claim.transform as RectTransform), "Coins flew with effects off.");
         }
 
-        /// <summary>Opens the stage map, taps a stage so the marker walks there (no scene, so PLAY stays off), then walks back to the tutorial and taps it again to start it.</summary>
+        /// <summary>Opens the stage map on a save from before stage exits with 0-0 and 0-1 completed: the marker starts on CONTINUE (0-2, no scene, so PLAY is off), stages past it and the secret one stay hidden, and tapping 0-0 walks back along the open paths so tapping it again starts it.</summary>
         [UnityTest]
         public IEnumerator StageMapWalksTheMarkerAndStartsTheStageItStandsOn()
         {
-            WriteSave(new SaveData { timesOpened = 3, firstOpenDateTicks = DateTime.Today.AddDays(-2).Ticks, lastDailyBonusDay = DayNumber(DateTime.Today), accessibilitySaved = true, reduceMotion = true });
+            WriteSave(new SaveData { timesOpened = 3, firstOpenDateTicks = DateTime.Today.AddDays(-2).Ticks, lastDailyBonusDay = DayNumber(DateTime.Today), accessibilitySaved = true, reduceMotion = true, stageRatings = new[] { 1, 1 } });
             yield return LoadInitialisation();
             FindLoadedButton("BTN_StageSelection").onClick.Invoke();
             yield return null;
             var play = FindLoadedButton("BTN_Play");
             var playLabel = play.GetComponentInChildren<TMP_Text>();
             yield return WaitUntil(() => playLabel.text != "PLAY");
-            Assert.AreEqual("PLAY 0-0", playLabel.text);
-            Assert.IsTrue(play.interactable);
-
-            var stageTwo = Object.FindObjectsByType<StageListItem>(FindObjectsSortMode.None).Single(item => item.StageNameDisplay.text == "0-2");
-            stageTwo.Button.onClick.Invoke();
-            yield return null;
-            yield return null;
-            Assert.AreEqual("PLAY 0-2", playLabel.text);
+            Assert.AreEqual("PLAY 0-2", playLabel.text, "The marker starts on the CONTINUE stage.");
             Assert.IsFalse(play.interactable, "Stage 0-2 has no scene, so PLAY should be off.");
 
-            var tutorial = Object.FindObjectsByType<StageListItem>(FindObjectsSortMode.None).Single(item => item.StageNameDisplay.text == "0-0");
+            var items = Object.FindObjectsByType<StageListItem>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            Assert.IsTrue(items.Where(item => item.StageNameDisplay.text == "0-2").Any(item => item.gameObject.activeInHierarchy), "0-2 is open, so it shows.");
+            Assert.IsFalse(items.Where(item => item.StageNameDisplay.text == "0-3").Any(item => item.gameObject.activeInHierarchy), "0-3 waits for 0-2, so it stays hidden.");
+            Assert.IsFalse(items.Where(item => item.StageNameDisplay.text == "0-6").Any(item => item.gameObject.activeInHierarchy), "0-6 needs 0-1's secret exit, so it stays hidden.");
+
+            var tutorial = items.Single(item => item.StageNameDisplay.text == "0-0" && item.gameObject.activeInHierarchy);
             tutorial.Button.onClick.Invoke();
             yield return null;
             yield return null;
             Assert.AreEqual("PLAY 0-0", playLabel.text);
+            Assert.IsTrue(play.interactable);
             tutorial.Button.onClick.Invoke();
             var stageLoader = ServiceLocator.Get<StageLoader>();
             yield return WaitUntil(() => stageLoader.IsInStage && !stageLoader.IsLoading, 15);
