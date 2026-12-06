@@ -15,25 +15,59 @@ MonoBehaviour:
   areaName: Green Hills
   width: 1500
   exitNode: 5
+  hideLockedStages: 1
   nodes:
   - stage: 0
     position: {x: 0.02, y: 0.55}
     next: 01000000
+    secretNext: 
   - stage: 1
     position: {x: 0.18, y: 0.55}
-    next: 0200000006000000
+    next: 02000000
+    secretNext: 06000000
   - stage: 2
     position: {x: 0.38, y: 0.55}
     next: 0300000004000000
+    secretNext: 
   - stage: 3
     position: {x: 0.58, y: 0.1}
     next: 05000000
+    secretNext: 
   - stage: 4
     position: {x: 0.58, y: 0.95}
     next: 05000000
+    secretNext: 
   - stage: 5
     position: {x: 0.8, y: 0.55}
     next: 
+    secretNext: 
   - stage: 6
     position: {x: 0.3, y: 0.05}
     next: 
+    secretNext: 
+  bends:
+  - from: 1
+    to: 6
+    points:
+    - {x: 0.24, y: 0.55}
+    - {x: 0.24, y: 0.05}
+  - from: 2
+    to: 3
+    points:
+    - {x: 0.48, y: 0.55}
+    - {x: 0.48, y: 0.1}
+  - from: 2
+    to: 4
+    points:
+    - {x: 0.48, y: 0.55}
+    - {x: 0.48, y: 0.95}
+  - from: 3
+    to: 5
+    points:
+    - {x: 0.7, y: 0.1}
+    - {x: 0.7, y: 0.55}
+  - from: 4
+    to: 5
+    points:
+    - {x: 0.7, y: 0.95}
+    - {x: 0.7, y: 0.55}
