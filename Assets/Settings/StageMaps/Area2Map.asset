@@ -15,25 +15,58 @@ MonoBehaviour:
   areaName: Crystal Caves
   width: 1500
   exitNode: 6
+  hideLockedStages: 1
   nodes:
   - stage: 0
     position: {x: 0.02, y: 0.5}
     next: 0100000002000000
+    secretNext: 
   - stage: 1
     position: {x: 0.2, y: 0.1}
     next: 03000000
+    secretNext: 
   - stage: 2
     position: {x: 0.2, y: 0.9}
     next: 0400000005000000
+    secretNext: 
   - stage: 3
     position: {x: 0.42, y: 0.1}
     next: 05000000
+    secretNext: 
   - stage: 4
-    position: {x: 0.42, y: 0.95}
+    position: {x: 0.42, y: 0.9}
     next: 
+    secretNext: 06000000
   - stage: 5
     position: {x: 0.64, y: 0.5}
     next: 06000000
+    secretNext: 
   - stage: 6
     position: {x: 0.9, y: 0.5}
     next: 
+    secretNext: 
+  bends:
+  - from: 0
+    to: 1
+    points:
+    - {x: 0.1, y: 0.5}
+    - {x: 0.1, y: 0.1}
+  - from: 0
+    to: 2
+    points:
+    - {x: 0.1, y: 0.5}
+    - {x: 0.1, y: 0.9}
+  - from: 2
+    to: 5
+    points:
+    - {x: 0.3, y: 0.9}
+    - {x: 0.3, y: 0.5}
+  - from: 3
+    to: 5
+    points:
+    - {x: 0.53, y: 0.1}
+    - {x: 0.53, y: 0.5}
+  - from: 4
+    to: 6
+    points:
+    - {x: 0.9, y: 0.9}
