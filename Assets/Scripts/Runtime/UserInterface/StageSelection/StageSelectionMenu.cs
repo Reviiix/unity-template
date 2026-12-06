@@ -313,6 +313,8 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
             }
             walk.OnComplete(() =>
             {
+                // A sequence still reports IsActive() inside its own OnComplete, so clear it first or PLAY stays disabled.
+                walk = null;
                 page.CurrentNode = node;
                 UpdatePlayButton();
             });
