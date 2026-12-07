@@ -15,7 +15,7 @@ MonoBehaviour:
   areaName: Crystal Caves
   width: 1500
   exitNode: 6
-  hideLockedStages: 1
+  hideLockedStages: 0
   nodes:
   - stage: 0
     position: {x: 0.02, y: 0.5}
