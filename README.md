@@ -1,13 +1,13 @@
 # Unity Template
 
-A mobile game template: boot scene, main menu, stage selection, statistics, settings, store, a daily bonus wheel, a welcome reward and anniversary popups, currencies, experience levels, achievements and a save system.
+A mobile game template: boot scene, main menu, overworld stage maps, statistics, settings, store, a daily bonus wheel, a welcome reward and anniversary popups, currencies, experience levels, achievements and a save system.
 
 | | |
 |---|---|
 | Unity | 6000.3.28f1 (the build agent's editor; upgrade the template when that changes) |
 | Platforms | iOS 15+ and Android 7.1+ (API 25), portrait and landscape (the game auto-rotates); WebGL for browser previews |
 | Scripting | IL2CPP, ARM64 (Android), .NET Standard 2.1 |
-| Packages | Addressables, Firebase App, Remote Config, Analytics and Crashlytics (in `Packages/Firebase`), Remote Config (Unity Gaming Services), TextMesh Pro (uGUI), Test Framework, DOTween (in `Assets/Plugins`), Unity Pipeline (Editor tooling for the `unity` command-line tool; not in players) |
+| Packages | Addressables, Firebase App, Remote Config, Analytics and Crashlytics (in `Packages/Firebase`), Remote Config and Authentication (Unity Gaming Services), Ads Mediation (LevelPlay; ships off), In-App Purchasing (the remove-ads pass; ships off), Google Play Games (achievements; ships off), External Dependency Manager, TextMesh Pro (uGUI), 2D Sprite, Test Framework, DOTween (in `Assets/Plugins`), Unity Pipeline (Editor tooling for the `unity` command-line tool; not in players) |
 
 ## Getting started
 
@@ -126,10 +126,14 @@ Assets/
   Settings/                 StageCatalogue, AchievementCatalogue and Themes/ (light and dark palettes): designer-editable data
   Scripts/
     Runtime/                UnityTemplate assembly, one folder per feature (namespace UnityTemplate.<Folder>)
-    Editor/                 UnityTemplate.Editor assembly: Tools menu, play-mode start scene, import settings
+    Editor/                 UnityTemplate.Editor assembly: Tools menu, play-mode start scene, import settings, build settings, Rainbow Folders fetch
     Tests/EditMode/         Service, save and scene-wiring tests
     Tests/PlayMode/         Smoke tests that boot the game and walk the menu loop
   Plugins/DOTween/          Tweening library (vendor code, do not edit)
+  Plugins/Android/, iOS/    Android manifest additions and Gradle templates; native iOS code (crash reports, accessibility, tracking prompt)
+  LevelPlay/, GooglePlayGames/
+                            Settings the ads and Play Games packages keep in Assets
+  Resources/                DOTween's settings and Unity IAP's billing mode
   AddressableAssetsData/    Addressables groups and settings
   Editor/RemoteConfig/      Remote Config editor data (this path is fixed by the package)
   Editor/FolderColours.asset
@@ -161,7 +165,7 @@ The rules are in `Assets/Editor/FolderColours.asset`. Rainbow Folders is a paid 
 
 | Task | How |
 |---|---|
-| Add a stage | Create the scene under `Assets/Scenes/...`, mark it Addressable (Scenes group), then drag it into a slot of `Assets/Settings/StageCatalogue.asset`. Empty slots show as locked stages. Append new stages: ratings are stored by position. The stage loads on top of the boot scene, so give its camera no **AudioListener** (the boot scene's stays; a test checks this) and keep its own canvases' sort order below the BACK button's background canvas if BACK must stay tappable. |
+| Add a stage | Create the scene under `Assets/Scenes/...`, mark it Addressable (Scenes group), then drag it into a slot of `Assets/Settings/StageCatalogue.asset` and add a node for it to its area's map (see Edit an area's map). Empty slots show as locked stages. Append new stages: ratings are stored by position. Every node on the template's two maps already has a blank stage (0-1 to 0-6, 1-0 to 1-6: a camera and a `GameManager`), so a game can build its stages straight into those scenes. The stage loads on top of the boot scene, so give its camera no **AudioListener** (the boot scene's stays; a test checks this) and keep its own canvases' sort order below the BACK button's background canvas if BACK must stay tappable. |
 | Name stages or unlock them all | In `StageCatalogue.asset`, fill a group's **Names** list (same order as its scenes; blank keeps the `group-stage` label), or tick **All Stages Unlocked** for a collection where nothing is rated. |
 | Return from a stage | BACK (the on-screen button, which stays visible in stages, or Android back) calls `StageLoader.ReturnToMainMenu`: it fades out, unloads the stage and shows the main menu. Call it from your own stage UI, such as a pause or game-over screen, the same way. |
 | Add a menu | Right-click `Prefabs/UserInterface/Menus/Menu.prefab` > **Create > Prefab Variant**, build the menu inside it and add a script that derives from `MenuBase` to its root. Put an instance under `UserInterface` in `Initialisation.unity`, then give `UserInterfaceManager` a field for it, add it to `allMenus` and initialise it in `Initialise`. |
@@ -187,7 +191,7 @@ The rules are in `Assets/Editor/FolderColours.asset`. Rainbow Folders is a paid 
 | Switch on Google Play Games achievements | Uses the Play Games plugin (`com.google.play.games`, from OpenUPM) and ships **off**. 1. In Google Play Console set up Play Games Services and create the achievements. 2. **Window > Google Play Games > Setup > Android setup** and paste the resources from the console. 3. Copy each achievement's id into **Google Play Id** in `Assets/Settings/AchievementCatalogue.asset`. 4. Tick **Play Games Enabled** on `GameInitialiser` (**Achievements Enabled** must stay ticked). On Android the game then signs in silently at start-up and mirrors every unlock (achievements without an id stay in the game only). |
 | Set up Firebase for a game | New Game Setup deletes the template's Firebase config files. In the [Firebase console](https://console.firebase.google.com/) create the game's project, add its Android and iOS apps with the game's identifier, and put the downloaded `google-services.json` and `GoogleService-Info.plist` in `Assets`. Create a desktop API key (see Firebase below) and put it in `Assets/StreamingAssets/firebase-desktop-key.json` with the game's identifier as `packageName`. Then add the Remote Config parameter (see Firebase below). To update the SDK, change `Version` in `FirebaseInstaller` and run **Tools > Firebase > Install**. |
 | Sign Android builds | Builds are signed with Leon's release keystore, `~/Developer/Leon/KeystoreSignatures/leon-higgin-release.keystore` (alias `leonhiggin`), kept outside the repo; Unity asks for its password, which the project doesn't store. A game for someone else picks its own in **Player Settings > Android > Publishing Settings**. Add each signing key's SHA-1 (and Google Play's app signing SHA-1) to the Firebase API key restriction. |
-| Tune features | Select `GlobalGameManagers` in `Initialisation.unity`: `GameInitialiser` exposes achievements, the daily bonus and the target frame rate. |
+| Tune features | Select `GlobalGameManagers` in `Initialisation.unity`. `GameInitialiser` has **Remote Config Source** (Firebase or Unity Remote Config) and **Fallback Configuration**, the switches **Analytics Enabled**, **Achievements Enabled**, **Daily Bonus Enabled** and **Play Games Enabled**, **Target Frame Rate**, the Store's free credits, and **Ads Settings** (ads are switched on in that asset). |
 | Import new sprites or sounds | Put them in `Assets/Graphics` or `Assets/Audio` and run **Tools > Apply Mobile Import Settings**. |
 
 ## Coding conventions
@@ -226,6 +230,7 @@ Manual checklist before a release: cold start, first open, daily wheel (spin and
 | `InvalidKeyException` from Addressables | The asset is not marked Addressable, or the content build is stale: rebuild Addressables. |
 | Remote Config warnings | Normal offline or when the project is not linked to Unity Cloud. |
 | Missing Script after renaming a file | Rename C# files together with their `.meta` (in the Editor, or with `git mv` on both). |
+| Plain folders in the Project window | Rainbow Folders isn't there: this machine has no access to the private repo, or the fetch failed (the Console has a `Rainbow Folders` line saying why). Run **Tools > Rainbow Folders > Fetch Or Update**, or see Folder colours. |
 | DOTween's **Create ASMDEF** button | Not used: DOTween stays in `Assets/Plugins` (Assembly-CSharp-firstpass) and only its core API is used. |
 
 ## Git workflow
