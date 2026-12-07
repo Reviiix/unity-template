@@ -142,17 +142,17 @@ How the code fits together (boot order, services, saves, popups) is described in
 
 ### Folder colours
 
-With [Rainbow Folders](https://assetstore.unity.com/packages/slug/143526) imported, the Project window colours each folder by what it holds. Colour families group the kinds of content; each top-level folder has its own shade and a row tinted to match, and every folder inside it takes the same colour.
+With [Rainbow Folders](https://assetstore.unity.com/packages/slug/143526) imported, the Project window colours each folder by the kind of thing it holds. Top-level folders have a row tinted in their colour, and every folder inside takes the same colour.
 
-| Family | Holds | Folders |
+| Colour | Holds | Folders |
 |---|---|---|
-| Blues | Code | `Scripts` (azure), `Scripts/Editor` and `Editor` (indigo: Editor-only), `Scripts/Tests` (cyan) |
-| Greens | What scenes are built from | `Scenes` (green), `Prefabs` (bright green) |
-| Warm | Art and sound | `Graphics` (orange), `Fonts` (yellow), `Audio` (red) |
-| Purples | Data and settings | `Settings` (violet), `AddressableAssetsData` (purple), `Resources` (magenta), `StreamingAssets` (pink) |
+| Blue | Code | `Scripts`, `Editor` |
+| Green | What scenes are built from | `Scenes`, `Prefabs` |
+| Orange | Art and sound | `Graphics`, `Fonts`, `Audio` |
+| Purple | Data and settings | `Settings`, `AddressableAssetsData`, `Resources`, `StreamingAssets` |
 | Dimmed grey, no tint | Other people's code and generated files: don't edit | `Plugins`, `TextMesh Pro`, `GooglePlayGames`, `LevelPlay`, `ProceduralUIImage`, `GeneratedLocalRepo` |
 
-The rules are in `Assets/Editor/FolderColours.asset`. Rainbow Folders is a paid Asset Store package, so it is git-ignored (`Assets/Plugins/Borodar/`) and each machine imports it from its own Asset Store library; without it the folders are plain and the asset is unused. After importing it, delete its sample ruleset (`Assets/Plugins/Borodar/RainbowFolders/Editor/Data/RainbowFoldersRuleset.asset`), or pick `FolderColours` in **Edit > Project Settings > Rainbow Folders > Current Ruleset**. To colour a new top-level folder, select `FolderColours.asset`, add a Path rule with a colour icon (Recursive on) and the same colour as its background, in a free shade of its family; a new kind of content gets a new family.
+The rules are in `Assets/Editor/FolderColours.asset`. Rainbow Folders is a paid Asset Store package, so it is git-ignored (`Assets/Plugins/Borodar/`) and each machine imports it from its own Asset Store library; without it the folders are plain and the asset is unused. After importing it, delete its sample ruleset (`Assets/Plugins/Borodar/RainbowFolders/Editor/Data/RainbowFoldersRuleset.asset`), or pick `FolderColours` in **Edit > Project Settings > Rainbow Folders > Current Ruleset**. To colour a new top-level folder, select `FolderColours.asset` and add a Path rule with its kind's colour as the icon (Recursive on) and as the background; a new kind of content gets a new colour.
 
 ## Common tasks
 

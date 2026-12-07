@@ -26,44 +26,20 @@ MonoBehaviour:
     IsBackgroundRecursive: 0
     IsHidden: 0
   - Type: 1
-    Key: Assets/Scripts/Editor
+    Key: Assets/Editor
     Ordinal: 1
     Priority: 0
-    IconType: 180
+    IconType: 150
     SmallIcon: {fileID: 0}
     LargeIcon: {fileID: 0}
     IsIconRecursive: 1
-    BackgroundType: 0
-    BackgroundTexture: {fileID: 0}
-    IsBackgroundRecursive: 0
-    IsHidden: 0
-  - Type: 1
-    Key: Assets/Scripts/Tests
-    Ordinal: 2
-    Priority: 0
-    IconType: 130
-    SmallIcon: {fileID: 0}
-    LargeIcon: {fileID: 0}
-    IsIconRecursive: 1
-    BackgroundType: 0
-    BackgroundTexture: {fileID: 0}
-    IsBackgroundRecursive: 0
-    IsHidden: 0
-  - Type: 1
-    Key: Assets/Editor
-    Ordinal: 3
-    Priority: 0
-    IconType: 180
-    SmallIcon: {fileID: 0}
-    LargeIcon: {fileID: 0}
-    IsIconRecursive: 1
-    BackgroundType: 180
+    BackgroundType: 150
     BackgroundTexture: {fileID: 0}
     IsBackgroundRecursive: 0
     IsHidden: 0
   - Type: 1
     Key: Assets/Scenes
-    Ordinal: 4
+    Ordinal: 2
     Priority: 0
     IconType: 90
     SmallIcon: {fileID: 0}
@@ -75,19 +51,19 @@ MonoBehaviour:
     IsHidden: 0
   - Type: 1
     Key: Assets/Prefabs
-    Ordinal: 5
+    Ordinal: 3
     Priority: 0
-    IconType: 70
+    IconType: 90
     SmallIcon: {fileID: 0}
     LargeIcon: {fileID: 0}
     IsIconRecursive: 1
-    BackgroundType: 70
+    BackgroundType: 90
     BackgroundTexture: {fileID: 0}
     IsBackgroundRecursive: 0
     IsHidden: 0
   - Type: 1
     Key: Assets/Graphics
-    Ordinal: 6
+    Ordinal: 4
     Priority: 0
     IconType: 30
     SmallIcon: {fileID: 0}
@@ -99,43 +75,43 @@ MonoBehaviour:
     IsHidden: 0
   - Type: 1
     Key: Assets/Fonts
-    Ordinal: 7
+    Ordinal: 5
     Priority: 0
-    IconType: 50
+    IconType: 30
     SmallIcon: {fileID: 0}
     LargeIcon: {fileID: 0}
     IsIconRecursive: 1
-    BackgroundType: 50
+    BackgroundType: 30
     BackgroundTexture: {fileID: 0}
     IsBackgroundRecursive: 0
     IsHidden: 0
   - Type: 1
     Key: Assets/Audio
-    Ordinal: 8
+    Ordinal: 6
     Priority: 0
-    IconType: 10
+    IconType: 30
     SmallIcon: {fileID: 0}
     LargeIcon: {fileID: 0}
     IsIconRecursive: 1
-    BackgroundType: 10
+    BackgroundType: 30
     BackgroundTexture: {fileID: 0}
     IsBackgroundRecursive: 0
     IsHidden: 0
   - Type: 1
     Key: Assets/Settings
-    Ordinal: 9
+    Ordinal: 7
     Priority: 0
-    IconType: 190
+    IconType: 200
     SmallIcon: {fileID: 0}
     LargeIcon: {fileID: 0}
     IsIconRecursive: 1
-    BackgroundType: 190
+    BackgroundType: 200
     BackgroundTexture: {fileID: 0}
     IsBackgroundRecursive: 0
     IsHidden: 0
   - Type: 1
     Key: Assets/AddressableAssetsData
-    Ordinal: 10
+    Ordinal: 8
     Priority: 0
     IconType: 200
     SmallIcon: {fileID: 0}
@@ -147,31 +123,31 @@ MonoBehaviour:
     IsHidden: 0
   - Type: 1
     Key: Assets/Resources
-    Ordinal: 11
+    Ordinal: 9
     Priority: 0
-    IconType: 210
+    IconType: 200
     SmallIcon: {fileID: 0}
     LargeIcon: {fileID: 0}
     IsIconRecursive: 1
-    BackgroundType: 210
+    BackgroundType: 200
     BackgroundTexture: {fileID: 0}
     IsBackgroundRecursive: 0
     IsHidden: 0
   - Type: 1
     Key: Assets/StreamingAssets
-    Ordinal: 12
+    Ordinal: 10
     Priority: 0
-    IconType: 220
+    IconType: 200
     SmallIcon: {fileID: 0}
     LargeIcon: {fileID: 0}
     IsIconRecursive: 1
-    BackgroundType: 220
+    BackgroundType: 200
     BackgroundTexture: {fileID: 0}
     IsBackgroundRecursive: 0
     IsHidden: 0
   - Type: 1
     Key: Assets/Plugins
-    Ordinal: 13
+    Ordinal: 11
     Priority: 0
     IconType: 530
     SmallIcon: {fileID: 0}
@@ -183,7 +159,7 @@ MonoBehaviour:
     IsHidden: 0
   - Type: 1
     Key: Assets/TextMesh Pro
-    Ordinal: 14
+    Ordinal: 12
     Priority: 0
     IconType: 530
     SmallIcon: {fileID: 0}
@@ -195,7 +171,7 @@ MonoBehaviour:
     IsHidden: 0
   - Type: 1
     Key: Assets/GooglePlayGames
-    Ordinal: 15
+    Ordinal: 13
     Priority: 0
     IconType: 530
     SmallIcon: {fileID: 0}
@@ -207,7 +183,7 @@ MonoBehaviour:
     IsHidden: 0
   - Type: 1
     Key: Assets/LevelPlay
-    Ordinal: 16
+    Ordinal: 14
     Priority: 0
     IconType: 530
     SmallIcon: {fileID: 0}
@@ -219,7 +195,7 @@ MonoBehaviour:
     IsHidden: 0
   - Type: 1
     Key: Assets/ProceduralUIImage
-    Ordinal: 17
+    Ordinal: 15
     Priority: 0
     IconType: 530
     SmallIcon: {fileID: 0}
@@ -231,7 +207,7 @@ MonoBehaviour:
     IsHidden: 0
   - Type: 1
     Key: Assets/GeneratedLocalRepo
-    Ordinal: 18
+    Ordinal: 16
     Priority: 0
     IconType: 530
     SmallIcon: {fileID: 0}
