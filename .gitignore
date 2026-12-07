@@ -95,8 +95,9 @@ mono_crash.*.json
 /[Aa]ssets/StreamingAssets/google-services-desktop.json
 /[Aa]ssets/StreamingAssets/google-services-desktop.json.meta
 
-# Rainbow Folders is a paid Asset Store package, so it can't go in this public repo: import it
-# from your Asset Store library. The folder colours it shows are in Assets/Editor/FolderColours.asset.
+# Rainbow Folders is a paid Asset Store package, so it can't go in this public repo:
+# scripts/fetch-rainbow-folders clones it here from the private Reviiix/rainbow-folders repo.
+# The folder colours it shows are in Assets/Editor/FolderColours.asset.
 /[Aa]ssets/Plugins/Borodar/
 /[Aa]ssets/Plugins/Borodar.meta
 

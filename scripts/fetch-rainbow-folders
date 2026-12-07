@@ -1,0 +1,42 @@
+#!/bin/bash
+# Puts Rainbow Folders (the Project window's folder colours) into Assets/Plugins/Borodar by cloning
+# Leon's private Reviiix/rainbow-folders repo, or updates it if it's already there.
+#
+# Rainbow Folders is a paid Asset Store package licensed per seat, so it can't go in this public repo:
+# only someone with access to the private repo can fetch it. Without it the folders are plain and
+# nothing else changes. Set RAINBOW_FOLDERS_REPO to use another remote.
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+target="$root/Assets/Plugins/Borodar"
+
+repo="${RAINBOW_FOLDERS_REPO:-}"
+if [ -z "$repo" ]; then
+    # Reviiix repos are reached through the github-reviiix SSH alias where it's set up.
+    if ssh -G github-reviiix 2>/dev/null | grep -qx 'hostname github.com'; then
+        repo="git@github-reviiix:Reviiix/rainbow-folders.git"
+    else
+        repo="git@github.com:Reviiix/rainbow-folders.git"
+    fi
+fi
+
+if [ -d "$target/.git" ]; then
+    echo "Updating Rainbow Folders in Assets/Plugins/Borodar"
+    git -C "$target" pull --ff-only
+    exit 0
+fi
+
+if [ -e "$target" ]; then
+    echo "Assets/Plugins/Borodar already holds a copy that didn't come from $repo." >&2
+    echo "Close Unity, delete Assets/Plugins/Borodar and Assets/Plugins/Borodar.meta, then run this again." >&2
+    exit 1
+fi
+
+echo "Cloning Rainbow Folders from $repo into Assets/Plugins/Borodar"
+if ! git clone --quiet "$repo" "$target"; then
+    rm -rf "$target"
+    echo "Couldn't clone $repo. It's private: Rainbow Folders is a paid Asset Store package licensed per seat." >&2
+    echo "Without it the Project window's folders are plain; with your own licence, import it from Package Manager > My Assets." >&2
+    exit 1
+fi
+echo "Done. Unity imports it when it next has focus."
