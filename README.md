@@ -11,7 +11,7 @@ A mobile game template: boot scene, main menu, stage selection, statistics, sett
 
 ## Getting started
 
-Install [Git LFS](https://git-lfs.com) and run `git lfs install` once before cloning: images, audio, video, models and fonts that a game adds are stored in LFS. The template's own binaries stay ordinary git files, so copies of the template (GitHub's **Use this template** doesn't copy LFS objects) work; `.gitattributes` lists them. Clone with `git clone --recurse-submodules`, or run `git submodule update --init` in an existing clone, to get the coding standards in `unity-coding-standards/`. With access to the private Rainbow Folders repo, run `scripts/fetch-rainbow-folders` for the Project window's folder colours (see Folder colours).
+Install [Git LFS](https://git-lfs.com) and run `git lfs install` once before cloning: images, audio, video, models and fonts that a game adds are stored in LFS. The template's own binaries stay ordinary git files, so copies of the template (GitHub's **Use this template** doesn't copy LFS objects) work; `.gitattributes` lists them. Clone with `git clone --recurse-submodules`, or run `git submodule update --init` in an existing clone, to get the coding standards in `unity-coding-standards/`. With access to the private Rainbow Folders repo, the Editor fetches the Project window's folder colours by itself the first time it opens the project (see Folder colours).
 
 1. Open the project with Unity 6000.3.28f1.
 2. Press **Play**. The game always starts from `Assets/Scenes/Initialisation.unity`, because that scene's `GameInitialiser` creates every service. You can switch this off under **Tools > Scenes > Always Play From Initialisation Scene**.
@@ -135,7 +135,7 @@ Assets/
   Editor/FolderColours.asset
                             The Project window's folder colours (Rainbow Folders ruleset; see Folder colours)
 scripts/fetch-rainbow-folders
-                            Fetches Rainbow Folders from the private repo (see Folder colours)
+                            Fetches Rainbow Folders from the private repo (see Folder colours); the Editor runs it when the package is missing
 unity-coding-standards/     Git submodule: the coding standards every change follows (outside Assets, so Unity ignores it)
 CLAUDE.md                   One-page map for coding agents (points into these docs)
 .github/                    Workflows (Unity and Blender version tags; template origin tags in games), their scripts, and the Bug and Feature issue forms
@@ -155,7 +155,7 @@ With [Rainbow Folders](https://assetstore.unity.com/packages/slug/143526) import
 | Purple | Data and settings | `Settings`, `AddressableAssetsData`, `Resources`, `StreamingAssets` |
 | Dimmed grey, no tint | Other people's code and generated files: don't edit | `Plugins`, `TextMesh Pro`, `GooglePlayGames`, `LevelPlay`, `GeneratedLocalRepo` |
 
-The rules are in `Assets/Editor/FolderColours.asset`. Rainbow Folders is a paid Asset Store package licensed per seat (one person, at most two computers), so it is git-ignored (`Assets/Plugins/Borodar/`) and kept in Leon's private `Reviiix/rainbow-folders` repo, without its sample ruleset, so the plugin finds `FolderColours` by itself. Run `scripts/fetch-rainbow-folders` once per clone to put it in place (it clones that repo into `Assets/Plugins/Borodar`, through the `github-reviiix` SSH alias where there is one), and again to update it; anyone without access to that repo gets plain folders and nothing else changes. If you import Rainbow Folders from the Asset Store instead, delete its sample ruleset (`Assets/Plugins/Borodar/RainbowFolders/Editor/Data/RainbowFoldersRuleset.asset`) and pick `FolderColours` in **Edit > Project Settings > Rainbow Folders > Current Ruleset**. To colour a new top-level folder, select `FolderColours.asset` and add a Path rule with its kind's colour as the icon (Recursive on) and as the background; a new kind of content gets a new colour.
+The rules are in `Assets/Editor/FolderColours.asset`. Rainbow Folders is a paid Asset Store package licensed per seat (one person, at most two computers), so it is git-ignored (`Assets/Plugins/Borodar/`) and kept in Leon's private `Reviiix/rainbow-folders` repo, without its sample ruleset, so the plugin finds `FolderColours` by itself. When the Editor opens the project without it, `RainbowFoldersFetcher` runs `scripts/fetch-rainbow-folders` in the background (once per Editor session, never in batch runs such as tests and builds), which clones that repo into `Assets/Plugins/Borodar` through the `github-reviiix` SSH alias where there is one; **Tools > Rainbow Folders > Fetch Or Update** (or the script from a terminal) fetches it or pulls the latest. Anyone without access gets one log line and plain folders, and nothing else changes. Rainbow Folders is Editor-only, so builds are the same either way. If you import Rainbow Folders from the Asset Store instead, delete its sample ruleset (`Assets/Plugins/Borodar/RainbowFolders/Editor/Data/RainbowFoldersRuleset.asset`) and pick `FolderColours` in **Edit > Project Settings > Rainbow Folders > Current Ruleset**. To colour a new top-level folder, select `FolderColours.asset` and add a Path rule with its kind's colour as the icon (Recursive on) and as the background; a new kind of content gets a new colour.
 
 ## Common tasks
 
