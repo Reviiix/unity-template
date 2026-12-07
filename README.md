@@ -121,7 +121,8 @@ Assets/
     UserInterface/PopUps/   PopUp.prefab (the frame every popup shares) and the confirmation popup, a variant of it
     UserInterface/ConditionalMenus/
                             First-open, daily and anniversary popups (PopUp variants, Addressable)
-  Scenes/                   Initialisation.unity (boot scene) and Scenes/StageGroupOne/... (stages)
+  Scenes/                   Initialisation.unity (boot scene) and the stages: StageGroupOne/ (0-0(Tutorial) and blank 0-1 to 0-6),
+                            StageGroupTwo/ (blank 1-0 to 1-6); the blank ones hold only a camera and a GameManager
   Settings/                 StageCatalogue, AchievementCatalogue and Themes/ (light and dark palettes): designer-editable data
   Scripts/
     Runtime/                UnityTemplate assembly, one folder per feature (namespace UnityTemplate.<Folder>)
