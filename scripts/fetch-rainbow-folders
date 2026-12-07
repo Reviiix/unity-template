@@ -33,8 +33,14 @@ if [ -e "$target" ]; then
 fi
 
 echo "Cloning Rainbow Folders from $repo into Assets/Plugins/Borodar"
-if ! git clone --quiet "$repo" "$target"; then
-    rm -rf "$target"
+# Clone into Temp (which Unity doesn't import) and move it in whole, so a running Editor never imports half a clone.
+staging="$root/Temp/rainbow-folders-clone"
+rm -rf "$staging"
+mkdir -p "$root/Temp"
+if git clone --quiet "$repo" "$staging"; then
+    mv "$staging" "$target"
+else
+    rm -rf "$staging"
     echo "Couldn't clone $repo. It's private: Rainbow Folders is a paid Asset Store package licensed per seat." >&2
     echo "Without it the Project window's folders are plain; with your own licence, import it from Package Manager > My Assets." >&2
     exit 1
