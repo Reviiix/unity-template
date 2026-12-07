@@ -2,11 +2,11 @@ using System;
 
 namespace UnityTemplate.Core
 {
-    /// <summary>Everything that is persisted between sessions, as plain JsonUtility-friendly fields; bump version when the layout changes.</summary>
+    /// <summary>Everything that is persisted between sessions, as plain JsonUtility-friendly fields; bump version when the layout changes. Version 2 added stageExits.</summary>
     [Serializable]
     public class SaveData
     {
-        public const int CurrentVersion = 1;
+        public const int CurrentVersion = 2;
 
         public int version = CurrentVersion;
 
@@ -19,6 +19,8 @@ namespace UnityTemplate.Core
         public long totalExperience;
 
         public int[] stageRatings = Array.Empty<int>();
+        /// <summary>Per stage, one bit per StageExit it has been finished through (bit 0 normal, bit 1 secret), same order as stageRatings. Older saves lack it.</summary>
+        public int[] stageExits = Array.Empty<int>();
         public int highScore;
 
         public int timesOpened;

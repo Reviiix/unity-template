@@ -15,13 +15,21 @@ using UnityTemplate.Utilities;
 
 namespace UnityTemplate.UserInterface.MainMenus.StageSelection
 {
-    /// <summary>The stage selection screen: one map per area (stage group) with paths between its stages, running across the screen in landscape and down it in portrait. A marker walks along the paths to the tapped stage; tapping the stage it stands on, or PLAY, starts it. PREV and NEXT change area.</summary>
+    /// <summary>The stage selection screen: one map per area (stage group) with paths between its stages, running across the screen in landscape and down it in portrait. A marker walks along the open paths (round their bends) to the tapped stage; tapping the stage it stands on, or PLAY, starts it. On maps that hide locked stages, each path opened since an area last showed draws itself out to its stage the next time that area shows (in the same session; after a restart the map simply shows its current state). PREV and NEXT change area.</summary>
     public class StageSelectionMenu : MenuBase
     {
         private const float HopSeconds = 0.22f;
+        private const float RevealDelaySeconds = 0.3f;
+        private const float RevealSeconds = 0.45f;
+        private const float PopSeconds = 0.25f;
         private const float MarkerGap = 12f;
         private const string DefaultTitle = "STAGE SELECTION";
         private const string PlayText = "PLAY ";
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private static readonly bool CanJumpToUnreachableStages = true;
+#else
+        private static readonly bool CanJumpToUnreachableStages = false;
+#endif
         [SerializeField] private Button nextLevelGroupButton;
         [SerializeField] private Button previousLevelGroupButton;
         [Tooltip("The scroll content, used as the template for each area's map page.")]
@@ -43,6 +51,7 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
         private int currentGroup;
         private bool isPortraitLayout;
         private Sequence walk;
+        private Sequence reveal;
         private ProgressService progress;
         private SaveService saveService;
         private ThemeService theme;
@@ -115,8 +124,8 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
             {
                 return;
             }
-            RefreshStageButtons();
             LayoutPage(pages[currentGroup]);
+            RefreshMap(true);
         }
 
         /// <summary>Creates a map page per area: a path image per link and a stage button per node; areas without a StageMap get a straight line.</summary>
@@ -139,7 +148,7 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
                 var page = new AreaPage(group, map, isMapGenerated, root);
                 BuildPaths(page);
                 BuildNodes(page, itemPrefab);
-                page.CurrentNode = group == continueGroup && map.TryGetNodeForStage(continueStage, out var node) ? node : 0;
+                page.CurrentNode = group == continueGroup && map.TryGetNodeForStage(continueStage, out var node) ? node : map.FindStartNode();
                 pages[group] = page;
             }
 
@@ -148,10 +157,10 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
                 marker.SetParent(pages[0].Root, false);
             }
             Destroy(levelItemParent.gameObject);
-            RefreshStageButtons();
+            RefreshMap(false);
         }
 
-        /// <summary>Adds a rounded line under the nodes for every path on the area's map.</summary>
+        /// <summary>Adds a rounded line under the nodes for every path on the area's map, through either exit: one line piece per straight stretch between its bends.</summary>
         private void BuildPaths(AreaPage page)
         {
             var layer = new GameObject("GRP_Paths", typeof(RectTransform)).GetComponent<RectTransform>();
@@ -159,16 +168,23 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
             layer.anchorMin = Vector2.zero;
             layer.anchorMax = Vector2.one;
             layer.offsetMin = layer.offsetMax = Vector2.zero;
-            var linkCount = 0;
+            var links = new System.Collections.Generic.List<MapLink>();
             for (var node = 0; node < page.Map.NodeCount; node++)
             {
-                linkCount += page.Map.GetNext(node).Count;
+                AddLinks(page, layer, links, node, StageExit.Normal);
+                AddLinks(page, layer, links, node, StageExit.Secret);
             }
-            page.Links = new (int From, int To, Image Line)[linkCount];
-            var index = 0;
-            for (var node = 0; node < page.Map.NodeCount; node++)
+            page.Links = links.ToArray();
+        }
+
+        /// <summary>Adds the line pieces for each path leaving a node through one exit.</summary>
+        private void AddLinks(AreaPage page, Transform layer, System.Collections.Generic.List<MapLink> links, int node, StageExit exit)
+        {
+            foreach (var next in page.Map.GetNext(node, exit))
             {
-                foreach (var next in page.Map.GetNext(node))
+                var bends = page.Map.GetBends(node, next);
+                var pieces = new Image[bends.Count + 1];
+                for (var i = 0; i < pieces.Length; i++)
                 {
                     var line = new GameObject("IMG_Path", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
                     line.transform.SetParent(layer, false);
@@ -178,8 +194,9 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
                     line.raycastTarget = false;
                     line.rectTransform.anchorMin = line.rectTransform.anchorMax = new Vector2(0, 1);
                     line.rectTransform.pivot = new Vector2(0, 0.5f);
-                    page.Links[index++] = (node, next, line);
+                    pieces[i] = line;
                 }
+                links.Add(new MapLink(node, next, pieces, new Vector2[pieces.Length + 1]));
             }
         }
 
@@ -203,6 +220,8 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
                 item.Button.onClick.AddListener(() => OnNodeTapped(page, tappedNode));
                 page.Items[node] = item;
             }
+            page.IsNodeShown = new bool[page.Map.NodeCount];
+            Array.Fill(page.IsNodeShown, true);
         }
 
         /// <summary>Sizes the page to the map (scrolling sideways in landscape, or down in portrait, when longer than the screen) and places nodes, paths and the marker on it; after a rotation it scrolls back to the marker.</summary>
@@ -234,13 +253,16 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
                 page.NodePositions[node] = point;
                 ((RectTransform)page.Items[node].transform).anchoredPosition = point;
             }
-            foreach (var (from, to, line) in page.Links)
+            foreach (var link in page.Links)
             {
-                var start = page.NodePositions[from];
-                var delta = page.NodePositions[to] - start;
-                line.rectTransform.anchoredPosition = start;
-                line.rectTransform.sizeDelta = new Vector2(delta.magnitude, pathThickness);
-                line.rectTransform.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
+                var bends = page.Map.GetBends(link.From, link.To);
+                link.Points[0] = page.NodePositions[link.From];
+                for (var i = 0; i < bends.Count; i++)
+                {
+                    link.Points[i + 1] = StageMapLayout.NodePoint(bends[i], size, nodeSize, MarkerSpace, isPortrait);
+                }
+                link.Points[link.Points.Length - 1] = page.NodePositions[link.To];
+                DrawLink(link);
             }
             if (marker.parent == page.Root && (walk == null || !walk.IsActive()))
             {
@@ -252,42 +274,204 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
             }
         }
 
-        /// <summary>Shows each stage button's locked state and rating and colours the paths that lead on from completed stages: at start-up, after RESET ALL, on a theme change and whenever the menu opens.</summary>
+        /// <summary>Recolours paths and stage buttons after a theme change, leaving what is shown (and any reveal still to play) alone.</summary>
         private void RefreshStageButtons()
         {
             foreach (var page in pages)
             {
-                for (var node = 0; node < page.Map.NodeCount; node++)
+                ShowStageStates(page);
+            }
+        }
+
+        /// <summary>Brings every area's map up to date with progress. With animate (when the menu shows), stages and paths that opened since an area last showed are revealed in turn: now on the area on screen, and on any other area when it is next shown. Without it everything snaps to its state, as at start-up and after RESET ALL.</summary>
+        private void RefreshMap(bool animate)
+        {
+            reveal?.Kill(true);
+            reveal = null;
+            foreach (var page in pages)
+            {
+                if (animate && page.Group != currentGroup)
                 {
-                    var stage = page.Map.GetStage(node);
-                    page.Items[node].SetSelectable(CanSelect(page.Group, stage));
-                    page.Items[node].ShowRating(progress.GetRating(page.Group, stage));
+                    ShowStageStates(page);
+                    page.HasPendingReveal = true;
+                    continue;
                 }
-                foreach (var (from, _, line) in page.Links)
+                RefreshPage(page, animate);
+            }
+            UpdateMarker();
+            UpdatePlayButton();
+        }
+
+        /// <summary>Shows each stage button's locked state and rating and colours the paths: open ones lead on from a stage finished through their exit. Open paths are drawn over locked ones where they share a stretch.</summary>
+        private void ShowStageStates(AreaPage page)
+        {
+            for (var node = 0; node < page.Map.NodeCount; node++)
+            {
+                var stage = page.Map.GetStage(node);
+                page.Items[node].SetSelectable(CanSelect(page.Group, stage));
+                page.Items[node].ShowRating(progress.GetRating(page.Group, stage));
+            }
+            foreach (var link in page.Links)
+            {
+                var isOpen = IsLinkOpen(page, link.From, link.To);
+                var colour = theme.Get(isOpen ? openPath : lockedPath);
+                foreach (var piece in link.Pieces)
                 {
-                    line.color = theme.Get(progress.GetRating(page.Group, page.Map.GetStage(from)) > 0 ? openPath : lockedPath);
+                    piece.color = colour;
+                    if (isOpen)
+                    {
+                        piece.transform.SetAsLastSibling();
+                    }
                 }
             }
-            UpdatePlayButton();
+        }
+
+        /// <summary>Shows or hides one area's stages and paths for maps that hide locked ones, revealing newly opened ones in turn when animate is set.</summary>
+        private void RefreshPage(AreaPage page, bool animate)
+        {
+            page.HasPendingReveal = false;
+            ShowStageStates(page);
+            foreach (var link in page.Links)
+            {
+                var isShown = !page.Map.HideLockedStages || IsLinkOpen(page, link.From, link.To);
+                if (isShown && !link.IsShown && animate)
+                {
+                    QueueReveal(page, link);
+                    continue;
+                }
+                link.IsShown = isShown;
+                link.Reveal = isShown ? 1f : 0f;
+                DrawLink(link);
+            }
+            for (var node = 0; node < page.Map.NodeCount; node++)
+            {
+                var isShown = IsNodeShown(page, node);
+                if (isShown == page.IsNodeShown[node])
+                {
+                    continue;
+                }
+                if (isShown && animate)
+                {
+                    QueuePop(page, node);
+                    continue;
+                }
+                ShowNode(page, node, isShown);
+            }
+        }
+
+        /// <summary>Adds a path drawing itself out from its first stage to the reveal sequence, then pops in its second stage if that is newly shown too.</summary>
+        private void QueueReveal(AreaPage page, MapLink link)
+        {
+            StartReveal();
+            link.IsShown = true;
+            link.Reveal = 0f;
+            DrawLink(link);
+            reveal.Append(DOTween.To(() => link.Reveal, value =>
+            {
+                link.Reveal = value;
+                DrawLink(link);
+            }, 1f, accessibility.MotionSeconds(RevealSeconds)).SetEase(Ease.Linear));
+            if (!page.IsNodeShown[link.To] && IsNodeShown(page, link.To))
+            {
+                QueuePop(page, link.To);
+            }
+        }
+
+        /// <summary>Adds a stage growing into view to the reveal sequence.</summary>
+        private void QueuePop(AreaPage page, int node)
+        {
+            if (page.IsNodeShown[node])
+            {
+                return;
+            }
+            StartReveal();
+            ShowNode(page, node, true);
+            var item = page.Items[node].transform;
+            item.localScale = Vector3.zero;
+            reveal.Append(item.DOScale(1f, accessibility.MotionSeconds(PopSeconds)).SetEase(Ease.OutBack));
+        }
+
+        /// <summary>Starts the reveal sequence on first use, after a short pause so the menu has appeared.</summary>
+        private void StartReveal()
+        {
+            if (reveal != null)
+            {
+                return;
+            }
+            reveal = DOTween.Sequence().SetLink(gameObject).AppendInterval(accessibility.MotionSeconds(RevealDelaySeconds));
+        }
+
+        /// <summary>Shows or hides a stage button, keeping its full size when shown.</summary>
+        private static void ShowNode(AreaPage page, int node, bool isShown)
+        {
+            page.IsNodeShown[node] = isShown;
+            var item = page.Items[node];
+            item.gameObject.SetActive(isShown);
+            item.transform.localScale = Vector3.one;
+        }
+
+        /// <summary>Lays a path's pieces along its points, drawing only the first part of it while it is being revealed.</summary>
+        private void DrawLink(MapLink link)
+        {
+            var total = 0f;
+            for (var i = 0; i < link.Pieces.Length; i++)
+            {
+                total += Vector2.Distance(link.Points[i], link.Points[i + 1]);
+            }
+            var remaining = total * link.Reveal;
+            for (var i = 0; i < link.Pieces.Length; i++)
+            {
+                var start = link.Points[i];
+                var delta = link.Points[i + 1] - start;
+                var length = Mathf.Min(delta.magnitude, remaining);
+                remaining -= length;
+                var piece = link.Pieces[i];
+                piece.enabled = length > 0f;
+                piece.rectTransform.anchoredPosition = start;
+                piece.rectTransform.sizeDelta = new Vector2(length, pathThickness);
+                piece.rectTransform.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
+            }
+        }
+
+        /// <summary>True when the path between two nodes is open: its first stage was finished through the path's exit, or completed at all on an area without a map (which unlocks in order), or the catalogue unlocks everything.</summary>
+        private bool IsLinkOpen(AreaPage page, int from, int to)
+        {
+            if (progress.Catalogue.AllStagesUnlocked)
+            {
+                return true;
+            }
+            if (page.IsMapGenerated)
+            {
+                return progress.GetRating(page.Group, page.Map.GetStage(from)) > 0;
+            }
+            return page.Map.IsPathOpen(from, to, (node, exit) => progress.HasTakenExit(page.Group, page.Map.GetStage(node), exit));
+        }
+
+        /// <summary>True when a stage shows on its map: always on maps that show locked stages, otherwise once it is unlocked or completed. An area's start stage always shows, faded while the area is locked, so a locked area isn't empty.</summary>
+        private bool IsNodeShown(AreaPage page, int node)
+        {
+            var stage = page.Map.GetStage(node);
+            return !page.Map.HideLockedStages || page.Map.IsStartNode(node) || progress.IsUnlocked(page.Group, stage) || progress.GetRating(page.Group, stage) > 0;
         }
 
         /// <summary>After RESET ALL, moves every marker back to its area's start or CONTINUE stage and refreshes the buttons.</summary>
         private void OnDataLoaded()
         {
             walk?.Kill();
+            reveal?.Kill(true);
             var (continueGroup, continueStage) = progress.GetContinueStage();
             foreach (var page in pages)
             {
-                page.CurrentNode = page.Group == continueGroup && page.Map.TryGetNodeForStage(continueStage, out var node) ? node : 0;
+                page.CurrentNode = page.Group == continueGroup && page.Map.TryGetNodeForStage(continueStage, out var node) ? node : page.Map.FindStartNode();
             }
-            RefreshStageButtons();
+            RefreshMap(false);
             if (pages.Length > 0)
             {
                 LayoutPage(pages[currentGroup]);
             }
         }
 
-        /// <summary>Starts the stage under the marker if it is tapped again, otherwise walks the marker there along the paths.</summary>
+        /// <summary>Starts the stage under the marker if it is tapped again, otherwise walks the marker there along open paths, round their bends. A stage it can't walk to is ignored, except in the Editor and development builds, where the marker jumps there for testing.</summary>
         private void OnNodeTapped(AreaPage page, int node)
         {
             if (walk != null && walk.IsActive())
@@ -299,25 +483,72 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
                 PlayCurrentStage();
                 return;
             }
-            var path = page.Map.FindPath(page.CurrentNode, node, step => CanSelect(page.Group, page.Map.GetStage(step)));
-            if (path.Count == 0)
+            var start = page.CurrentNode;
+            var path = page.Map.FindPath(start, node, (from, to) => IsLinkOpen(page, from, to));
+            if (path.Count == 0 && !CanJumpToUnreachableStages)
             {
-                path.Add(node);
+                return;
             }
             var hopSeconds = accessibility.MotionSeconds(HopSeconds);
             walk = DOTween.Sequence().SetLink(gameObject);
+            if (path.Count == 0)
+            {
+                AppendStep(MarkerPosition(page, node), hopSeconds);
+            }
+            var previous = start;
             foreach (var step in path)
             {
-                var target = MarkerPosition(page, step);
-                walk.Append(DOTween.To(() => marker.anchoredPosition, position => marker.anchoredPosition = position, target, hopSeconds).SetEase(Ease.InOutSine));
+                AppendHop(page, previous, step, hopSeconds);
+                previous = step;
             }
             walk.OnComplete(() =>
             {
+                // DOTween still counts the walk as active inside its own OnComplete, which would leave PLAY off.
+                walk = null;
                 page.CurrentNode = node;
+                marker.anchoredPosition = MarkerPosition(page, node);
                 UpdatePlayButton();
             });
             UpdatePlayButton();
             ScrollTo(page, node);
+        }
+
+        /// <summary>Adds one hop between neighbouring stages to the walk, following the path's bends (backwards when walking against the path); the hop takes the same time however many bends it has.</summary>
+        private void AppendHop(AreaPage page, int from, int to, float hopSeconds)
+        {
+            var link = FindLink(page, from, to);
+            var isForward = link.From == from;
+            var length = 0f;
+            for (var i = 0; i < link.Pieces.Length; i++)
+            {
+                length += Vector2.Distance(link.Points[i], link.Points[i + 1]);
+            }
+            for (var i = 1; i < link.Points.Length; i++)
+            {
+                var pointIndex = isForward ? i : link.Points.Length - 1 - i;
+                var pieceLength = Vector2.Distance(link.Points[isForward ? i - 1 : pointIndex + 1], link.Points[pointIndex]);
+                var seconds = length > 0f ? hopSeconds * pieceLength / length : hopSeconds;
+                AppendStep(link.Points[pointIndex] + MarkerOffset, seconds);
+            }
+        }
+
+        /// <summary>Adds one straight move of the marker to the walk.</summary>
+        private void AppendStep(Vector2 target, float seconds)
+        {
+            walk.Append(DOTween.To(() => marker.anchoredPosition, position => marker.anchoredPosition = position, target, seconds).SetEase(Ease.Linear));
+        }
+
+        /// <summary>Returns the path between two neighbouring nodes, whichever way it runs.</summary>
+        private static MapLink FindLink(AreaPage page, int first, int second)
+        {
+            foreach (var link in page.Links)
+            {
+                if ((link.From == first && link.To == second) || (link.From == second && link.To == first))
+                {
+                    return link;
+                }
+            }
+            throw new ArgumentException("No path joins nodes " + first + " and " + second + ".");
         }
 
         /// <summary>Loads the stage under the marker, if it can be played.</summary>
@@ -371,7 +602,17 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
             page.Root.anchoredPosition = new Vector2(-Mathf.Clamp(centred, 0, overflow), 0);
         }
 
-        /// <summary>Shows one area's map (wrapping around), with the marker on its current stage.</summary>
+        /// <summary>Hides the marker while the stage it stands on is hidden (until its reveal), so it never floats over an empty spot.</summary>
+        private void UpdateMarker()
+        {
+            if (pages.Length > 0)
+            {
+                var page = pages[currentGroup];
+                marker.gameObject.SetActive(page.IsNodeShown[page.CurrentNode]);
+            }
+        }
+
+        /// <summary>Shows one area's map (wrapping around), with the marker on its current stage, and plays any reveal waiting for it.</summary>
         private void ShowGroup(int group)
         {
             if (pages.Length == 0)
@@ -390,6 +631,13 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
             marker.SetParent(page.Root, false);
             marker.SetAsLastSibling();
             LayoutPage(page);
+            if (page.HasPendingReveal)
+            {
+                reveal?.Kill(true);
+                reveal = null;
+                RefreshPage(page, true);
+            }
+            UpdateMarker();
             ScrollTo(page, page.CurrentNode);
             title.SetText(string.IsNullOrWhiteSpace(page.Map.AreaName) ? DefaultTitle : page.Map.AreaName.ToUpperInvariant());
             UpdatePlayButton();
@@ -404,8 +652,10 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
         /// <summary>Returns where the marker stands for a node: just above its stage button.</summary>
         private Vector2 MarkerPosition(AreaPage page, int node)
         {
-            return page.NodePositions[node] + Vector2.up * (nodeSize * 0.5f + MarkerGap + marker.rect.height * marker.pivot.y);
+            return page.NodePositions[node] + MarkerOffset;
         }
+
+        private Vector2 MarkerOffset => Vector2.up * (nodeSize * 0.5f + MarkerGap + marker.rect.height * marker.pivot.y);
 
         private float MarkerSpace => MarkerGap + marker.rect.height;
 
@@ -415,7 +665,7 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
             return progress.Catalogue.GetStageName(group, stage) ?? labelBuilder.Clear().Append(group).Append('-').Append(stage).ToString();
         }
 
-        /// <summary>Returns whether a stage button is tappable: it needs a scene and, outside development builds, must be unlocked.</summary>
+        /// <summary>Returns whether a stage button is tappable: it needs a scene and, outside development builds, must be unlocked. Maps that hide locked stages still hide them in development builds; tick All Stages Unlocked on the catalogue to try every stage.</summary>
         private bool CanSelect(int group, int stage)
         {
             var catalogue = progress.Catalogue;
@@ -446,9 +696,30 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
             public bool IsMapGenerated { get; }
             public RectTransform Root { get; }
             public StageListItem[] Items { get; set; }
-            public (int From, int To, Image Line)[] Links { get; set; }
+            public MapLink[] Links { get; set; }
+            public bool[] IsNodeShown { get; set; }
             public Vector2[] NodePositions { get; set; }
             public int CurrentNode { get; set; }
+            public bool HasPendingReveal { get; set; }
+        }
+
+        /// <summary>One path on a map page: the nodes it joins in the map's direction, its line pieces and the points they run between (the two stages and its bends), and how much of it is drawn.</summary>
+        private sealed class MapLink
+        {
+            public MapLink(int from, int to, Image[] pieces, Vector2[] points)
+            {
+                From = from;
+                To = to;
+                Pieces = pieces;
+                Points = points;
+            }
+
+            public int From { get; }
+            public int To { get; }
+            public Image[] Pieces { get; }
+            public Vector2[] Points { get; }
+            public bool IsShown { get; set; }
+            public float Reveal { get; set; }
         }
     }
 }

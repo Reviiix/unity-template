@@ -15,8 +15,73 @@ MonoBehaviour:
   m_GroupName: Scenes
   m_GUID: fadef53ec68ec4042b9ac3aca2239c18
   m_SerializeEntries:
+  - m_GUID: 0d3d18ef5e8d941c4b027d59e11b22ca
+    m_Address: Assets/Scenes/StageGroupOne/0-3.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 67d6456829d0d4c0e85286d64b40a535
+    m_Address: Assets/Scenes/StageGroupOne/0-2.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6afb4035bbaf04e26bea287df26279f6
+    m_Address: Assets/Scenes/StageGroupTwo/1-3.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7b59ce4bbcc7848cfbed70c794595780
+    m_Address: Assets/Scenes/StageGroupOne/0-5.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 851fae1ba0c0445d9a6aebbeba4b3476
+    m_Address: Assets/Scenes/StageGroupOne/0-1.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 86b40f13090284db88bc87c9ee5e6bc1
+    m_Address: Assets/Scenes/StageGroupTwo/1-2.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9e5f5a2137d1f49c2a0ffe2aba7ee2a1
+    m_Address: Assets/Scenes/StageGroupTwo/1-0.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a593e2aa9e5fe4d1d9d5cd9fba5b3b8b
+    m_Address: Assets/Scenes/StageGroupTwo/1-1.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aa055f0f0c0c24bc68691c5ca4d386f2
+    m_Address: Assets/Scenes/StageGroupTwo/1-4.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aa374479d1863490cbdb32395fcc6e08
+    m_Address: Assets/Scenes/StageGroupTwo/1-6.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b379f1cba8a01480abec8897a8064477
     m_Address: Assets/Scenes/StageGroupOne/0-0(Tutorial).unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d2a87a4bf8e344ba3bba26510427e60f
+    m_Address: Assets/Scenes/StageGroupOne/0-4.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d68b070db14554ce793c569adf48a904
+    m_Address: Assets/Scenes/StageGroupTwo/1-5.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ff0d04c56411b49d0bfb02137cce47a2
+    m_Address: Assets/Scenes/StageGroupOne/0-6.unity
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

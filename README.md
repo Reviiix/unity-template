@@ -1,17 +1,17 @@
 # Unity Template
 
-A mobile game template: boot scene, main menu, stage selection, statistics, settings, store, a daily bonus wheel, a welcome reward and anniversary popups, currencies, experience levels, achievements and a save system.
+A mobile game template: boot scene, main menu, overworld stage maps, statistics, settings, store, a daily bonus wheel, a welcome reward and anniversary popups, currencies, experience levels, achievements and a save system.
 
 | | |
 |---|---|
 | Unity | 6000.3.28f1 (the build agent's editor; upgrade the template when that changes) |
 | Platforms | iOS 15+ and Android 7.1+ (API 25), portrait and landscape (the game auto-rotates); WebGL for browser previews |
 | Scripting | IL2CPP, ARM64 (Android), .NET Standard 2.1 |
-| Packages | Addressables, Firebase App, Remote Config, Analytics and Crashlytics (in `Packages/Firebase`), Remote Config (Unity Gaming Services), TextMesh Pro (uGUI), Test Framework, DOTween (in `Assets/Plugins`), Unity Pipeline (Editor tooling for the `unity` command-line tool; not in players) |
+| Packages | Addressables, Firebase App, Remote Config, Analytics and Crashlytics (in `Packages/Firebase`), Remote Config and Authentication (Unity Gaming Services), Ads Mediation (LevelPlay; ships off), In-App Purchasing (the remove-ads pass; ships off), Google Play Games (achievements; ships off), External Dependency Manager, TextMesh Pro (uGUI), 2D Sprite, Test Framework, DOTween (in `Assets/Plugins`), Unity Pipeline (Editor tooling for the `unity` command-line tool; not in players) |
 
 ## Getting started
 
-Install [Git LFS](https://git-lfs.com) and run `git lfs install` once before cloning: images, audio, video, models and fonts that a game adds are stored in LFS. The template's own binaries stay ordinary git files, so copies of the template (GitHub's **Use this template** doesn't copy LFS objects) work; `.gitattributes` lists them. Clone with `git clone --recurse-submodules`, or run `git submodule update --init` in an existing clone, to get the coding standards in `unity-coding-standards/`.
+Install [Git LFS](https://git-lfs.com) and run `git lfs install` once before cloning: images, audio, video, models and fonts that a game adds are stored in LFS. The template's own binaries stay ordinary git files, so copies of the template (GitHub's **Use this template** doesn't copy LFS objects) work; `.gitattributes` lists them. Clone with `git clone --recurse-submodules`, or run `git submodule update --init` in an existing clone, to get the coding standards in `unity-coding-standards/`. With access to the private Rainbow Folders repo, the Editor fetches the Project window's folder colours by itself the first time it opens the project (see Folder colours).
 
 1. Open the project with Unity 6000.3.28f1.
 2. Press **Play**. The game always starts from `Assets/Scenes/Initialisation.unity`, because that scene's `GameInitialiser` creates every service. You can switch this off under **Tools > Scenes > Always Play From Initialisation Scene**.
@@ -121,16 +121,25 @@ Assets/
     UserInterface/PopUps/   PopUp.prefab (the frame every popup shares) and the confirmation popup, a variant of it
     UserInterface/ConditionalMenus/
                             First-open, daily and anniversary popups (PopUp variants, Addressable)
-  Scenes/                   Initialisation.unity (boot scene) and Scenes/StageGroupOne/... (stages)
+  Scenes/                   Initialisation.unity (boot scene) and the stages: StageGroupOne/ (0-0(Tutorial) and blank 0-1 to 0-6),
+                            StageGroupTwo/ (blank 1-0 to 1-6); the blank ones hold only a camera and a GameManager
   Settings/                 StageCatalogue, AchievementCatalogue and Themes/ (light and dark palettes): designer-editable data
   Scripts/
     Runtime/                UnityTemplate assembly, one folder per feature (namespace UnityTemplate.<Folder>)
-    Editor/                 UnityTemplate.Editor assembly: Tools menu, play-mode start scene, import settings
+    Editor/                 UnityTemplate.Editor assembly: Tools menu, play-mode start scene, import settings, build settings, Rainbow Folders fetch
     Tests/EditMode/         Service, save and scene-wiring tests
     Tests/PlayMode/         Smoke tests that boot the game and walk the menu loop
   Plugins/DOTween/          Tweening library (vendor code, do not edit)
+  Plugins/Android/, iOS/    Android manifest additions and Gradle templates; native iOS code (crash reports, accessibility, tracking prompt)
+  LevelPlay/, GooglePlayGames/
+                            Settings the ads and Play Games packages keep in Assets
+  Resources/                DOTween's settings and Unity IAP's billing mode
   AddressableAssetsData/    Addressables groups and settings
   Editor/RemoteConfig/      Remote Config editor data (this path is fixed by the package)
+  Editor/FolderColours.asset
+                            The Project window's folder colours (Rainbow Folders ruleset; see Folder colours)
+scripts/fetch-rainbow-folders
+                            Fetches Rainbow Folders from the private repo (see Folder colours); the Editor runs it when the package is missing
 unity-coding-standards/     Git submodule: the coding standards every change follows (outside Assets, so Unity ignores it)
 CLAUDE.md                   One-page map for coding agents (points into these docs)
 .github/                    Workflows (Unity and Blender version tags; template origin tags in games), their scripts, and the Bug and Feature issue forms
@@ -138,11 +147,25 @@ CLAUDE.md                   One-page map for coding agents (points into these do
 
 How the code fits together (boot order, services, saves, popups) is described in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+### Folder colours
+
+With [Rainbow Folders](https://assetstore.unity.com/packages/slug/143526) imported, the Project window colours each folder by the kind of thing it holds. A tinted row marks a top-level folder, and every folder inside it takes the same colour. Grey folders get no tint, so the project's own folders stand out.
+
+| Colour | Holds | Folders |
+|---|---|---|
+| Blue | Code | `Scripts` (with its `Editor` and `Tests` folders), `Editor` |
+| Green | What scenes are built from | `Scenes`, `Prefabs` |
+| Orange | Art and sound | `Graphics`, `Fonts`, `Audio` |
+| Purple | Data and settings | `Settings`, `AddressableAssetsData`, `Resources`, `StreamingAssets` |
+| Dimmed grey, no tint | Other people's code and generated files: don't edit | `Plugins`, `TextMesh Pro`, `GooglePlayGames`, `LevelPlay`, `GeneratedLocalRepo` |
+
+The rules are in `Assets/Editor/FolderColours.asset`. Rainbow Folders is a paid Asset Store package licensed per seat (one person, at most two computers), so it is git-ignored (`Assets/Plugins/Borodar/`) and kept in Leon's private `Reviiix/rainbow-folders` repo, without its sample ruleset, so the plugin finds `FolderColours` by itself. When the Editor opens the project without it, `RainbowFoldersFetcher` runs `scripts/fetch-rainbow-folders` in the background (once per Editor session, never in batch runs such as tests and builds), which clones that repo into `Assets/Plugins/Borodar` through the `github-reviiix` SSH alias where there is one; **Tools > Rainbow Folders > Fetch Or Update** (or the script from a terminal) fetches it or pulls the latest. Anyone without access gets one log line and plain folders, and nothing else changes. Rainbow Folders is Editor-only, so builds are the same either way. If you import Rainbow Folders from the Asset Store instead, delete its sample ruleset (`Assets/Plugins/Borodar/RainbowFolders/Editor/Data/RainbowFoldersRuleset.asset`) and pick `FolderColours` in **Edit > Project Settings > Rainbow Folders > Current Ruleset**. To colour a new top-level folder, select `FolderColours.asset` and add a Path rule with its kind's colour as the icon (Recursive on) and as the background; a new kind of content gets a new colour.
+
 ## Common tasks
 
 | Task | How |
 |---|---|
-| Add a stage | Create the scene under `Assets/Scenes/...`, mark it Addressable (Scenes group), then drag it into a slot of `Assets/Settings/StageCatalogue.asset`. Empty slots show as locked stages. Append new stages: ratings are stored by position. The stage loads on top of the boot scene, so give its camera no **AudioListener** (the boot scene's stays; a test checks this) and keep its own canvases' sort order below the BACK button's background canvas if BACK must stay tappable. |
+| Add a stage | Create the scene under `Assets/Scenes/...`, mark it Addressable (Scenes group), then drag it into a slot of `Assets/Settings/StageCatalogue.asset` and add a node for it to its area's map (see Edit an area's map). Empty slots show as locked stages. Append new stages: ratings are stored by position. Every node on the template's two maps already has a blank stage (0-1 to 0-6, 1-0 to 1-6: a camera and a `GameManager`), so a game can build its stages straight into those scenes. The stage loads on top of the boot scene, so give its camera no **AudioListener** (the boot scene's stays; a test checks this) and keep its own canvases' sort order below the BACK button's background canvas if BACK must stay tappable. |
 | Name stages or unlock them all | In `StageCatalogue.asset`, fill a group's **Names** list (same order as its scenes; blank keeps the `group-stage` label), or tick **All Stages Unlocked** for a collection where nothing is rated. |
 | Return from a stage | BACK (the on-screen button, which stays visible in stages, or Android back) calls `StageLoader.ReturnToMainMenu`: it fades out, unloads the stage and shows the main menu. Call it from your own stage UI, such as a pause or game-over screen, the same way. |
 | Add a menu | Right-click `Prefabs/UserInterface/Menus/Menu.prefab` > **Create > Prefab Variant**, build the menu inside it and add a script that derives from `MenuBase` to its root. Put an instance under `UserInterface` in `Initialisation.unity`, then give `UserInterfaceManager` a field for it, add it to `allMenus` and initialise it in `Initialise`. |
@@ -161,13 +184,14 @@ How the code fits together (boot order, services, saves, popups) is described in
 | Make new UI readable by VoiceOver and TalkBack | Nothing to do for controls with a text label or a text just before them in their row. Give icon-only controls a `ScreenReaderLabel` (a test checks every control has a label). Use an empty `ScreenReaderLabel` to read a group of texts as one item, or implement `IScreenReaderLabelSource` for a label built at runtime. To check in the Editor, set `AssistiveSupport.screenReaderStatusOverride` to `ForceEnabled` in Play Mode and inspect `ScreenReaderService.Hierarchy`. |
 | Change the free credits | Select `GlobalGameManagers` in `Initialisation.unity`: **Free credits (Store)** on `GameInitialiser` sets the daily and hourly amounts and the hours between hourly claims. The Store's rows are instances of `Prefabs/UserInterface/OfferRow.prefab` with a `FreeCreditsOffer`; add an offer by adding another row. |
 | Fly coins for a new reward | After paying with `CreditsService.Add`, call `UserInterfaceManager.PlayRewardEffect(currency, amount, sourceRect)` with the button or text the reward came from. |
-| Edit an area's map | Open its `StageMap` in `Assets/Settings/StageMaps/` (create one with **Create > Unity Template > Stage Map** and set it on the group in `StageCatalogue.asset`). Each node has a stage (its place in the group), a position from (0, 0) top left to (1, 1) bottom right, and the nodes it leads to; **Exit Node** is the stage that opens the next area. Maps are drawn left to right; in portrait the screen turns them a quarter clockwise, so they run top to bottom. |
+| Edit an area's map | Open its `StageMap` in `Assets/Settings/StageMaps/` (create one with **Create > Unity Template > Stage Map** and set it on the group in `StageCatalogue.asset`). Each node has a stage (its place in the group), a position from (0, 0) top left to (1, 1) bottom right, **Next** (the nodes it leads to when finished normally) and **Secret Next** (the nodes its secret exit leads to). Paths can branch, join up again and dead-end (a node with nothing next). **Exit Node** is the stage that opens the next area. To make a path turn, add a **Bends** entry with its two nodes and the corners in order, in the same 0 to 1 space; corners on a shared line make a junction. **Hide Locked Stages** (on for a new map; off on the template's two maps, so every stage shows from the start with locked ones faded) keeps stages and paths hidden until they open, and draws each newly opened path out to its stage the next time its area shows; the area's start stage always shows. To try locked stages while developing, tick **All Stages Unlocked** in `StageCatalogue.asset` (and untick it before a release). Maps are drawn left to right; in portrait the screen turns them a quarter clockwise, so they run top to bottom. |
+| Give a stage a secret exit | List the nodes it opens under its node's **Secret Next** in the map, and when the player finds the secret, record the finish with `ProgressService.RecordRating(group, stage, rating, StageExit.Secret)`. The plain `RecordRating(group, stage, rating)` is a normal finish. Each exit is saved once taken, so the secret path stays open even if later finishes are normal. |
 | Build with the ads, IAP and Play Games SDKs | Their Android libraries and iOS pods are resolved by Unity's External Dependency Manager (`com.unity.external-dependency-manager`) into `Assets/Plugins/Android/mainTemplate.gradle` (and a Podfile on iOS). Google's EDM4U, which the Play Games package depends on, stays installed but switched off by the stub in `Packages/com.google.external-dependency-manager`; never run both. LevelPlay's lists are in `Assets/LevelPlay/Editor/` (the SDK and the Unity Ads network); LevelPlay updates the SDK list to its newest version whenever the Editor opens, and **Ads Mediation > Network Manager** adds or removes networks. After adding a network or updating a package, run **Assets > External Dependency Manager > Android Resolver > Force Resolve**. Even while switched off, the SDKs add the AD_ID and BILLING permissions to the Android build, so answer Google Play's advertising ID and data safety forms accordingly, or remove the packages from a game that will never use them. |
 | Switch on ads | Ads use LevelPlay (package `com.unity.services.levelplay`) and ship **off**. 1. In the [LevelPlay dashboard](https://platform.ironsrc.com/) add the app and a rewarded ad unit for each platform. 2. Fill in `Assets/Settings/AdsSettings.asset` (app keys, rewarded ad unit ids, reward credits, the iOS tracking prompt text) and tick **Ads Enabled**; the Store's WATCH AN AD row then appears. 3. Add ad networks with **Ads Mediation > Network Manager**; native dependencies are resolved by Unity's External Dependency Manager package, so decline any offer to import Mobile Dependency Resolver or to switch dependency manager. 4. In **Ads Mediation > Developer Settings > LevelPlay Mediation Settings** tick **Declare AD_ID Permission** (Android 13+). 5. GDPR consent and the CCPA opt-out already follow the SHARE USAGE DATA answer (`AdsService.SetDataConsent`); a child-directed game also needs `LevelPlayPrivacySettings.SetCOPPA(true)` before `AdsService.Initialise`. 6. Check on devices with the LevelPlay Test Suite before release. **Remove-ads pass** (Unity IAP, `com.unity.purchasing`): create a non-consumable product with the id in `AdsSettings` (`remove_ads` by default) in App Store Connect and Google Play Console, then tick **Remove Ads For Sale**; the Store then shows REMOVE ADS with the store's price, and RESTORE PURCHASES on iOS. Buying it hides the WATCH AN AD row and stops ads for good (saved, and restored from the store on a new device). Before release, add Google Play receipt validation (**Services > In-App Purchasing > Receipt Validation Obfuscator**). In the Editor, Unity IAP's fake store sells the pass for $0.01 through a Buy dialog. In the Editor, LevelPlay shows mock ads when the build target is Android or iOS. |
 | Switch on Google Play Games achievements | Uses the Play Games plugin (`com.google.play.games`, from OpenUPM) and ships **off**. 1. In Google Play Console set up Play Games Services and create the achievements. 2. **Window > Google Play Games > Setup > Android setup** and paste the resources from the console. 3. Copy each achievement's id into **Google Play Id** in `Assets/Settings/AchievementCatalogue.asset`. 4. Tick **Play Games Enabled** on `GameInitialiser` (**Achievements Enabled** must stay ticked). On Android the game then signs in silently at start-up and mirrors every unlock (achievements without an id stay in the game only). |
 | Set up Firebase for a game | New Game Setup deletes the template's Firebase config files. In the [Firebase console](https://console.firebase.google.com/) create the game's project, add its Android and iOS apps with the game's identifier, and put the downloaded `google-services.json` and `GoogleService-Info.plist` in `Assets`. Create a desktop API key (see Firebase below) and put it in `Assets/StreamingAssets/firebase-desktop-key.json` with the game's identifier as `packageName`. Then add the Remote Config parameter (see Firebase below). To update the SDK, change `Version` in `FirebaseInstaller` and run **Tools > Firebase > Install**. |
 | Sign Android builds | Builds are signed with Leon's release keystore, `~/Developer/Leon/KeystoreSignatures/leon-higgin-release.keystore` (alias `leonhiggin`), kept outside the repo; Unity asks for its password, which the project doesn't store. A game for someone else picks its own in **Player Settings > Android > Publishing Settings**. Add each signing key's SHA-1 (and Google Play's app signing SHA-1) to the Firebase API key restriction. |
-| Tune features | Select `GlobalGameManagers` in `Initialisation.unity`: `GameInitialiser` exposes achievements, the daily bonus and the target frame rate. |
+| Tune features | Select `GlobalGameManagers` in `Initialisation.unity`. `GameInitialiser` has **Remote Config Source** (Firebase or Unity Remote Config) and **Fallback Configuration**, the switches **Analytics Enabled**, **Achievements Enabled**, **Daily Bonus Enabled** and **Play Games Enabled**, **Target Frame Rate**, the Store's free credits, and **Ads Settings** (ads are switched on in that asset). |
 | Import new sprites or sounds | Put them in `Assets/Graphics` or `Assets/Audio` and run **Tools > Apply Mobile Import Settings**. |
 
 ## Coding conventions
@@ -206,6 +230,7 @@ Manual checklist before a release: cold start, first open, daily wheel (spin and
 | `InvalidKeyException` from Addressables | The asset is not marked Addressable, or the content build is stale: rebuild Addressables. |
 | Remote Config warnings | Normal offline or when the project is not linked to Unity Cloud. |
 | Missing Script after renaming a file | Rename C# files together with their `.meta` (in the Editor, or with `git mv` on both). |
+| Plain folders in the Project window | Rainbow Folders isn't there: this machine has no access to the private repo, or the fetch failed (the Console has a `Rainbow Folders` line saying why). Run **Tools > Rainbow Folders > Fetch Or Update**, or see Folder colours. |
 | DOTween's **Create ASMDEF** button | Not used: DOTween stays in `Assets/Plugins` (Assembly-CSharp-firstpass) and only its core API is used. |
 
 ## Git workflow
