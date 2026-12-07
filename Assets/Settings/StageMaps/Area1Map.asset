@@ -15,7 +15,7 @@ MonoBehaviour:
   areaName: Green Hills
   width: 1500
   exitNode: 5
-  hideLockedStages: 1
+  hideLockedStages: 0
   nodes:
   - stage: 0
     position: {x: 0.02, y: 0.55}
