@@ -131,12 +131,28 @@ Assets/
   Plugins/DOTween/          Tweening library (vendor code, do not edit)
   AddressableAssetsData/    Addressables groups and settings
   Editor/RemoteConfig/      Remote Config editor data (this path is fixed by the package)
+  Editor/FolderColours.asset
+                            The Project window's folder colours (Rainbow Folders ruleset; see Folder colours)
 unity-coding-standards/     Git submodule: the coding standards every change follows (outside Assets, so Unity ignores it)
 CLAUDE.md                   One-page map for coding agents (points into these docs)
 .github/                    Workflows (Unity and Blender version tags; template origin tags in games), their scripts, and the Bug and Feature issue forms
 ```
 
 How the code fits together (boot order, services, saves, popups) is described in [ARCHITECTURE.md](ARCHITECTURE.md).
+
+### Folder colours
+
+With [Rainbow Folders](https://assetstore.unity.com/packages/slug/143526) imported, the Project window colours each folder by the kind of thing it holds. Top-level folders have a row tinted in their colour, and every folder inside takes the same colour.
+
+| Colour | Holds | Folders |
+|---|---|---|
+| Blue | Code | `Scripts`, `Editor` |
+| Green | What scenes are built from | `Scenes`, `Prefabs` |
+| Orange | Art and sound | `Graphics`, `Fonts`, `Audio` |
+| Purple | Data and settings | `Settings`, `AddressableAssetsData`, `Resources`, `StreamingAssets` |
+| Dimmed grey, no tint | Other people's code and generated files: don't edit | `Plugins`, `TextMesh Pro`, `GooglePlayGames`, `LevelPlay`, `ProceduralUIImage`, `GeneratedLocalRepo` |
+
+The rules are in `Assets/Editor/FolderColours.asset`. Rainbow Folders is a paid Asset Store package, so it is git-ignored (`Assets/Plugins/Borodar/`) and each machine imports it from its own Asset Store library; without it the folders are plain and the asset is unused. After importing it, delete its sample ruleset (`Assets/Plugins/Borodar/RainbowFolders/Editor/Data/RainbowFoldersRuleset.asset`), or pick `FolderColours` in **Edit > Project Settings > Rainbow Folders > Current Ruleset**. To colour a new top-level folder, select `FolderColours.asset` and add a Path rule with its kind's colour as the icon (Recursive on) and as the background; a new kind of content gets a new colour.
 
 ## Common tasks
 
