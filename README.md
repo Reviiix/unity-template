@@ -48,7 +48,7 @@ iOS and Android are the release targets; WebGL is for quick previews in a browse
 unity build . --profile WebGL -o Builds/WebGL
 ```
 
-- The profile is `Assets/Settings/Build Profiles/WebGL.asset`: a release build of the boot scene.
+- The profile is `Assets/Settings/Build Profiles/WebGL.asset`: a release build of the boot scene, with **Code Optimization: Shorter Build Time** (`-O2` rather than Runtime Speed's `-O3`): about 3 minutes less per build for a `.wasm` about 1% bigger and possibly a little slower.
 - The build is gzip-compressed (**Compression Format: Gzip**, **Decompression Fallback** off): about a third of the download of an uncompressed build. The server must send the `.wasm.gz`, `.js.gz` and `.data.gz` files with `Content-Encoding: gzip` and the type of what's inside (`application/wasm`, `application/javascript`, `application/octet-stream`), as Unity's own server for **Build And Run** and falcon's preview server do; on a plain static server the page fails with "Unable to parse ... .gz". Not Brotli: browsers only accept it over HTTPS.
 - IL2CPP's **Code Generation** is **Optimize for code size and build time** for WebGL only (iOS and Android keep runtime speed): the `.wasm` is about a quarter smaller (galagaxia: 45.5 to 33.8 MB), a phone needs about 100 MB less memory to compile it, and the C++ compile uses 40–50% less CPU. Compare frame times against a speed build before blaming it for a slow preview.
 - WebGL uses full exception support (**Enable Exceptions: Full Without Stacktrace**). With "explicitly thrown only", any null reference, even one that code catches, kills the page instead of being handled.
