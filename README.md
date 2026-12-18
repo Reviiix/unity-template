@@ -48,10 +48,13 @@ iOS and Android are the release targets; WebGL is for quick previews in a browse
 unity build . --profile WebGL -o Builds/WebGL
 ```
 
-- The profile is `Assets/Settings/Build Profiles/WebGL.asset`: a release build of the boot scene.
-- The build is uncompressed (**Compression Format: Disabled**), so any static web server can host it over plain HTTP without `Content-Encoding` headers.
+- The profile is `Assets/Settings/Build Profiles/WebGL.asset`: a release build of the boot scene, with **Code Optimization: Shorter Build Time** (`-O2` rather than Runtime Speed's `-O3`): about 3 minutes less per build for a `.wasm` about 1% bigger and possibly a little slower.
+- The build is gzip-compressed (**Compression Format: Gzip**, **Decompression Fallback** off): about a third of the download of an uncompressed build. The server must send the `.wasm.gz`, `.js.gz` and `.data.gz` files with `Content-Encoding: gzip` and the type of what's inside (`application/wasm`, `application/javascript`, `application/octet-stream`), as Unity's own server for **Build And Run** and falcon's preview server do; on a plain static server the page fails with "Unable to parse ... .gz". Not Brotli: browsers only accept it over HTTPS.
+- IL2CPP's **Code Generation** is **Optimize for code size and build time** for WebGL only (iOS and Android keep runtime speed): the `.wasm` is about a quarter smaller (galagaxia: 45.5 to 33.8 MB), a phone needs about 100 MB less memory to compile it, and the C++ compile uses 40–50% less CPU. Compare frame times against a speed build before blaming it for a slow preview.
 - WebGL uses full exception support (**Enable Exceptions: Full Without Stacktrace**). With "explicitly thrown only", any null reference, even one that code catches, kills the page instead of being handled.
+- **WebAssembly 2023** is on: native WebAssembly exceptions instead of JavaScript ones (a call inside a `try` costs about 4 ns instead of 44–81 ns) and a slightly smaller `.wasm`. It needs Safari or iOS 16.4 or newer, or a current Chrome, Edge or Firefox; older browsers can't open the preview.
 - Addressables load from the page's own server. Unity refuses plain-HTTP downloads unless **Allow downloads over HTTP** permits them (only `localhost` is exempt), so a preview on a LAN address would load without popups or stages. `WebGLHttpDownloads` (Editor) allows HTTP for the length of each WebGL build only; Player Settings keep *Not allowed*, so iOS and Android builds don't gain cleartext or arbitrary-load permissions.
+- **Managed Stripping Level** is **Medium** for WebGL (Low on iOS and Android), for a smaller build. It removes code only reached by reflection: if a preview misbehaves where the Editor doesn't (a missing type or method in the browser console, a setting that never loads), add the type to a `link.xml` in `Assets`, or mark it `[Preserve]`. The template's own saves and configuration use `JsonUtility`, which works with stripping.
 - Remote Config and sign-in fail quietly in the browser when the project is unlinked or offline.
 
 ### Other desktop builds
