@@ -54,6 +54,7 @@ unity build . --profile WebGL -o Builds/WebGL
 - WebGL uses full exception support (**Enable Exceptions: Full Without Stacktrace**). With "explicitly thrown only", any null reference, even one that code catches, kills the page instead of being handled.
 - **WebAssembly 2023** is on: native WebAssembly exceptions instead of JavaScript ones (a call inside a `try` costs about 4 ns instead of 44–81 ns) and a slightly smaller `.wasm`. It needs Safari or iOS 16.4 or newer, or a current Chrome, Edge or Firefox; older browsers can't open the preview.
 - Addressables load from the page's own server. Unity refuses plain-HTTP downloads unless **Allow downloads over HTTP** permits them (only `localhost` is exempt), so a preview on a LAN address would load without popups or stages. `WebGLHttpDownloads` (Editor) allows HTTP for the length of each WebGL build only; Player Settings keep *Not allowed*, so iOS and Android builds don't gain cleartext or arbitrary-load permissions.
+- **Managed Stripping Level** is **Medium** for WebGL (Low on iOS and Android), for a smaller build. It removes code only reached by reflection: if a preview misbehaves where the Editor doesn't (a missing type or method in the browser console, a setting that never loads), add the type to a `link.xml` in `Assets`, or mark it `[Preserve]`. The template's own saves and configuration use `JsonUtility`, which works with stripping.
 - Remote Config and sign-in fail quietly in the browser when the project is unlinked or offline.
 
 ### Other desktop builds
