@@ -60,6 +60,6 @@ To do the steps by hand instead: close each open `PopUpWindow` with `PressBack()
 |---|---|---|
 | EditMode tests | `unity test . --mode EditMode` | After every change. Takes seconds and loads no game. |
 | PlayMode smoke tests | `unity test . --mode PlayMode` | Before a pull request. Boots the real game; slow on software rendering. All are in the `Smoke` category. |
-| Browser preview | `unity build . --profile WebGL -o Builds/WebGL` | Uses `Assets/Settings/Build Profiles/WebGL.asset`: release build, uncompressed, so any static HTTP server can host it. |
+| Browser preview | `unity build . --profile WebGL -o Builds/WebGL` | Uses `Assets/Settings/Build Profiles/WebGL.asset`: release build, Gzip-compressed with no decompression fallback, so the server must send the `.gz` files with `Content-Encoding: gzip` (falcon's preview server does); a plain static server can't host it. |
 
 iOS and Android are the release targets; WebGL is only the preview. `Builds/` is git-ignored.
