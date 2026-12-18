@@ -49,7 +49,7 @@ unity build . --profile WebGL -o Builds/WebGL
 ```
 
 - The profile is `Assets/Settings/Build Profiles/WebGL.asset`: a release build of the boot scene.
-- The build is uncompressed (**Compression Format: Disabled**), so any static web server can host it over plain HTTP without `Content-Encoding` headers.
+- The build is gzip-compressed (**Compression Format: Gzip**, **Decompression Fallback** off): about a third of the download of an uncompressed build. The server must send the `.wasm.gz`, `.js.gz` and `.data.gz` files with `Content-Encoding: gzip` and the type of what's inside (`application/wasm`, `application/javascript`, `application/octet-stream`), as Unity's own server for **Build And Run** and falcon's preview server do; on a plain static server the page fails with "Unable to parse ... .gz". Not Brotli: browsers only accept it over HTTPS.
 - WebGL uses full exception support (**Enable Exceptions: Full Without Stacktrace**). With "explicitly thrown only", any null reference, even one that code catches, kills the page instead of being handled.
 - Addressables load from the page's own server. Unity refuses plain-HTTP downloads unless **Allow downloads over HTTP** permits them (only `localhost` is exempt), so a preview on a LAN address would load without popups or stages. `WebGLHttpDownloads` (Editor) allows HTTP for the length of each WebGL build only; Player Settings keep *Not allowed*, so iOS and Android builds don't gain cleartext or arbitrary-load permissions.
 - Remote Config and sign-in fail quietly in the browser when the project is unlinked or offline.
