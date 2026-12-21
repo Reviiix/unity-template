@@ -1,10 +1,12 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityTemplate.Core;
+using UnityTemplate.Localisation;
 
 namespace UnityTemplate.UserInterface.PopUpMenus
 {
-    /// <summary>A reusable YES/NO popup in the scene; open it with UserInterfaceManager.OpenPopUpAsync and read Confirmed afterwards. SetQuestion changes its texts for one opening, and the panel grows taller when the message needs more lines than the design allows.</summary>
+    /// <summary>A reusable YES/NO popup in the scene; open it with UserInterfaceManager.OpenPopUpAsync and read Confirmed afterwards. SetQuestion changes its texts (Game table keys) for one opening; by default it asks whether to RESET ALL, and the panel grows taller when the message needs more lines than the design allows.</summary>
     public class ConfirmationPopUp : PopUpWindow
     {
         [SerializeField] private Button confirm;
@@ -13,45 +15,53 @@ namespace UnityTemplate.UserInterface.PopUpMenus
         [SerializeField] private TMP_Text message;
         [SerializeField] private TMP_Text confirmLabel;
         [SerializeField] private TMP_Text denyLabel;
-        private string defaultTitle;
-        private string defaultMessage;
-        private string defaultConfirmLabel;
-        private string defaultDenyLabel;
+        private string titleKey;
+        private string messageKey;
+        private string confirmKey;
+        private string denyKey;
         private RectTransform panel;
         private float designPanelHeight;
         private float designMessageHeight;
 
         public bool Confirmed { get; private set; }
 
-        /// <summary>Wires YES and NO and remembers the default texts.</summary>
+        /// <summary>Wires YES and NO and selects the default question.</summary>
         protected override void Awake()
         {
             base.Awake();
             confirm.onClick.AddListener(() => Choose(true));
             deny.onClick.AddListener(() => Choose(false));
-            defaultTitle = title.text;
-            defaultMessage = message.text;
-            defaultConfirmLabel = confirmLabel.text;
-            defaultDenyLabel = denyLabel.text;
+            SetDefaultQuestion();
             panel = (RectTransform)message.rectTransform.parent;
             designPanelHeight = panel.sizeDelta.y;
             designMessageHeight = message.rectTransform.sizeDelta.y;
         }
 
-        /// <summary>Shows a different question the next time the popup opens; the default texts come back when it closes.</summary>
-        public void SetQuestion(string titleText, string messageText, string confirmText, string denyText)
+        /// <summary>Shows a different question, given as Game table keys, the next time the popup opens; the default question comes back when it closes.</summary>
+        public void SetQuestion(string titleTextKey, string messageTextKey, string confirmTextKey, string denyTextKey)
         {
-            title.text = titleText;
-            message.text = messageText;
-            confirmLabel.text = confirmText;
-            denyLabel.text = denyText;
+            titleKey = titleTextKey;
+            messageKey = messageTextKey;
+            confirmKey = confirmTextKey;
+            denyKey = denyTextKey;
         }
 
-        /// <summary>Resets the answer each time the popup opens.</summary>
+        /// <summary>Resets the answer and writes the question in the selected language each time the popup opens.</summary>
         protected override void OnOpening()
         {
             Confirmed = false;
+            var localisation = ServiceLocator.Get<LocalisationService>();
+            title.text = localisation.Get(titleKey);
+            message.text = localisation.Get(messageKey);
+            confirmLabel.text = localisation.Get(confirmKey);
+            denyLabel.text = localisation.Get(denyKey);
             FitPanelToMessage();
+        }
+
+        /// <summary>Selects the RESET ALL question.</summary>
+        private void SetDefaultQuestion()
+        {
+            SetQuestion(TextKeys.ConfirmationTitle, TextKeys.ResetAllMessage, TextKeys.Yes, TextKeys.No);
         }
 
         /// <summary>The back button answers NO.</summary>
@@ -60,11 +70,10 @@ namespace UnityTemplate.UserInterface.PopUpMenus
             Choose(false);
         }
 
-        /// <summary>Keeps the popup in the scene for reuse instead of releasing it, and puts the default texts back.</summary>
+        /// <summary>Keeps the popup in the scene for reuse instead of releasing it, and puts the default question back.</summary>
         protected override void OnClosed()
         {
-            SetQuestion(defaultTitle, defaultMessage, defaultConfirmLabel, defaultDenyLabel);
-            FitPanelToMessage();
+            SetDefaultQuestion();
         }
 
         /// <summary>Returns how much taller than its design height a text box must grow to hold text of the needed height; never negative.</summary>

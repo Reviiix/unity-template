@@ -5,7 +5,7 @@ using UnityEngine.Serialization;
 
 namespace UnityTemplate.Achievements
 {
-    /// <summary>Designer-editable definitions of the permanent achievements (description, reward, icon), plus the weekly pool, how many each week takes and the weekly icon.</summary>
+    /// <summary>Designer-editable definitions of the permanent achievements (reward, icon; their texts are the Game table's Achievement.&lt;name&gt;.Title and .Description), plus the weekly pool, how many each week takes and the weekly icon.</summary>
     [CreateAssetMenu(fileName = "AchievementCatalogue", menuName = "Unity Template/Achievement Catalogue")]
     public class AchievementCatalogue : ScriptableObject
     {
@@ -28,7 +28,6 @@ namespace UnityTemplate.Achievements
     public struct AchievementDefinition
     {
         public Achievement achievement;
-        public string description;
         public int reward;
         public AssetReferenceSprite icon;
         [Tooltip("The achievement's id in Google Play Console (Play Games Services > Achievements); leave empty to keep it in the game only.")]

@@ -7,6 +7,7 @@ using UnityEngine.UI;
 using UnityTemplate.Achievements;
 using UnityTemplate.Core;
 using UnityTemplate.Economy;
+using UnityTemplate.Localisation;
 using UnityTemplate.Gameplay;
 using UnityTemplate.Progression;
 
@@ -84,7 +85,7 @@ namespace UnityTemplate.Debugging
         /// <summary>Fills the dropdown with the locked achievements; with none to unlock it says why and the dropdown and button are greyed out.</summary>
         private void ShowLockedAchievements()
         {
-            unlockableAchievements ??= new UnlockableAchievements(ServiceLocator.Get<AchievementService>(), ServiceLocator.Get<WeeklyAchievementService>());
+            unlockableAchievements ??= new UnlockableAchievements(ServiceLocator.Get<AchievementService>(), ServiceLocator.Get<WeeklyAchievementService>(), ServiceLocator.Get<LocalisationService>());
             unlockableAchievements.Refresh();
             achievementOptions.Clear();
             achievementOptions.AddRange(unlockableAchievements.Labels);

@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using UnityTemplate.Core;
 using UnityTemplate.Economy;
 using UnityTemplate.Engagement;
+using UnityTemplate.Localisation;
 
 namespace UnityTemplate.UserInterface.ConditionalMenus
 {
@@ -20,7 +21,7 @@ namespace UnityTemplate.UserInterface.ConditionalMenus
         {
             base.Awake();
             claimButton.onClick.AddListener(ClaimAndClose);
-            title.text = "WELCOME TO " + Application.productName.ToUpperInvariant();
+            title.text = ServiceLocator.Get<LocalisationService>().Get(TextKeys.WelcomeTitle, Application.productName.ToUpperInvariant());
             creditsAmount.SetText("{0}", EngagementService.WelcomeCredits);
             premiumCreditsAmount.SetText("{0}", EngagementService.WelcomePremiumCredits);
         }

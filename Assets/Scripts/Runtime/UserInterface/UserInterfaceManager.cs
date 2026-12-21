@@ -8,6 +8,7 @@ using UnityTemplate.Analytics;
 using UnityTemplate.Core;
 using UnityTemplate.Economy;
 using UnityTemplate.Engagement;
+using UnityTemplate.Localisation;
 using UnityTemplate.Progression;
 using UnityTemplate.UserInterface.ConditionalMenus;
 using UnityTemplate.UserInterface.MainMenus;
@@ -34,6 +35,7 @@ namespace UnityTemplate.UserInterface
         [Header("Pop Up Menus")]
         [SerializeField] private ConfirmationPopUp confirmationScreen;
         [SerializeField] private AccessibilityPopUp accessibilityPopUp;
+        [SerializeField] private LanguagePopUp languagePopUp;
         [SerializeField] private NoticeToast noticeToast;
         [SerializeField] private CoinEffects coinEffects;
         [SerializeField] private AssetReferenceGameObject firstOpenPopUp;
@@ -52,6 +54,7 @@ namespace UnityTemplate.UserInterface
 
         public ConfirmationPopUp ConfirmationScreen => confirmationScreen;
         public AccessibilityPopUp AccessibilityPopUp => accessibilityPopUp;
+        public LanguagePopUp LanguagePopUp => languagePopUp;
         public bool IsShowingStartUpPopUps { get; private set; }
         public bool IsInStage { get; private set; }
 
@@ -122,7 +125,7 @@ namespace UnityTemplate.UserInterface
             {
                 return;
             }
-            confirmationScreen.SetQuestion("SHARE USAGE DATA?", "Help improve the game by sharing anonymous data about how you play, and let our ad partners use your data to show you personalised ads. You can change this in Settings.", "YES", "NO THANKS");
+            confirmationScreen.SetQuestion(TextKeys.UsageDataTitle, TextKeys.UsageDataMessage, TextKeys.Yes, TextKeys.UsageDataNoThanks);
             await OpenPopUpAsync(confirmationScreen);
             if (this == null)
             {

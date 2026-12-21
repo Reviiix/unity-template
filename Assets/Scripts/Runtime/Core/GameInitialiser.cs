@@ -10,6 +10,7 @@ using UnityTemplate.Achievements;
 using UnityTemplate.Audio;
 using UnityTemplate.Economy;
 using UnityTemplate.Engagement;
+using UnityTemplate.Localisation;
 using UnityTemplate.Progression;
 using UnityTemplate.Theming;
 using UnityTemplate.UserInterface;
@@ -70,6 +71,7 @@ namespace UnityTemplate.Core
         private CreditsService credits;
         private ExperienceService experience;
         private AchievementService achievements;
+        private LocalisationService localisation;
 
         /// <summary>Creates, registers and initialises every service in order, then counts the app open.</summary>
         private void Awake()
@@ -78,6 +80,7 @@ namespace UnityTemplate.Core
             DOTween.Init(recycleAllByDefault: false, useSafeMode: true, logBehaviour: LogBehaviour.ErrorsOnly).SetCapacity(TweenCapacity, SequenceCapacity);
 
             saveService = new SaveService(Application.persistentDataPath);
+            localisation = new LocalisationService(saveService);
             var configuration = RemoteConfiguration.LoadCachedConfiguration(remoteConfigSource, fallbackConfiguration != null ? fallbackConfiguration.Configuration : null);
             firebase = new FirebaseStartup();
             analytics = new AnalyticsService(saveService, firebase, analyticsEnabled);
@@ -95,12 +98,13 @@ namespace UnityTemplate.Core
             var weeklyAchievements = new WeeklyAchievementService(achievements, engagementService, achievementCatalogue, new ScheduledWeeklyAchievements(configuration.WeeklyAchievements, new RotatingWeeklyAchievements()), AchievementWeeks.GetWeekNumber(DateTime.UtcNow));
             playGames = new PlayGamesAchievements(achievements, achievementCatalogue, playGamesEnabled);
 
-            foreach (var saveable in new ISaveable[] { credits, freeCredits, ads, experience, progress, engagementService, achievements, weeklyAchievements, audioManager, accessibility, theme, analytics })
+            foreach (var saveable in new ISaveable[] { localisation, credits, freeCredits, ads, experience, progress, engagementService, achievements, weeklyAchievements, audioManager, accessibility, theme, analytics })
             {
                 saveService.Register(saveable);
             }
 
             ServiceLocator.Register(saveService);
+            ServiceLocator.Register(localisation);
             ServiceLocator.Register(accessibility);
             ServiceLocator.Register(screenReader);
             ServiceLocator.Register(theme);
@@ -129,11 +133,16 @@ namespace UnityTemplate.Core
             engagementService.ResumeSession();
         }
 
-        /// <summary>Starts the background Remote Config fetch and analytics, and shows the start-up popups; the ads, the ad pass store and Play Games (if enabled) start only once the player has answered SHARE USAGE DATA?.</summary>
+        /// <summary>Starts the background Remote Config fetch and analytics, and shows the start-up popups once the language is loaded; the ads, the ad pass store and Play Games (if enabled) start only once the player has answered SHARE USAGE DATA?.</summary>
         private async void Start()
         {
             RemoteConfiguration.FetchForNextLaunch(remoteConfigSource, firebase);
             analytics.Initialise(credits, experience, achievements);
+            await localisation.WaitUntilReadyAsync();
+            if (this == null)
+            {
+                return;
+            }
             await userInterfaceManager.ShowStartUpPopUpsAsync(dailyBonusEnabled, StartServicesAfterConsent);
         }
 
@@ -195,6 +204,7 @@ namespace UnityTemplate.Core
                 analytics.Changed -= OnUsageDataAnswerChanged;
             }
             screenReader?.Dispose();
+            localisation?.Dispose();
             ads?.Dispose();
             adPass?.Dispose();
             playGames?.Dispose();

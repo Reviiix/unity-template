@@ -6,13 +6,13 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityTemplate.Core;
 using UnityTemplate.Economy;
+using UnityTemplate.Localisation;
 
 namespace UnityTemplate.UserInterface.MainMenus
 {
     /// <summary>One free-credits row in the Store: says how much it pays and how often, and its button reads CLAIM or counts down to the next claim.</summary>
     public class FreeCreditsOffer : MonoBehaviour
     {
-        private const string ClaimText = "CLAIM";
         [SerializeField] private FreeCreditsKind kind;
         [SerializeField] private TMP_Text description;
         [SerializeField] private Button claimButton;
@@ -20,6 +20,7 @@ namespace UnityTemplate.UserInterface.MainMenus
         private readonly StringBuilder textBuilder = new();
         private readonly WaitForSecondsRealtime oneSecond = new(1);
         private FreeCreditsService freeCredits;
+        private LocalisationService localisation;
 
         /// <summary>Wires the claim button.</summary>
         private void Awake()
@@ -31,8 +32,19 @@ namespace UnityTemplate.UserInterface.MainMenus
         private void OnEnable()
         {
             freeCredits = ServiceLocator.Get<FreeCreditsService>();
+            localisation = ServiceLocator.Get<LocalisationService>();
+            localisation.Changed += ShowDescription;
             ShowDescription();
             StartCoroutine(RefreshEverySecond());
+        }
+
+        /// <summary>Stops following language changes while the row is hidden.</summary>
+        private void OnDisable()
+        {
+            if (localisation != null)
+            {
+                localisation.Changed -= ShowDescription;
+            }
         }
 
         /// <summary>Refreshes the button now and then once a second.</summary>
@@ -45,28 +57,17 @@ namespace UnityTemplate.UserInterface.MainMenus
             }
         }
 
-        /// <summary>Writes "+250 credits once a day" or "+50 credits every 4 hours".</summary>
+        /// <summary>Writes "+250 credits once a day" or "+50 credits every 4 hours" in the selected language.</summary>
         private void ShowDescription()
         {
-            textBuilder.Clear().Append('+');
             if (kind == FreeCreditsKind.Daily)
             {
-                textBuilder.Append(freeCredits.DailyCredits).Append(" credits once a day");
+                description.SetText(localisation.Get(TextKeys.DailyCreditsDescription, freeCredits.DailyCredits));
+                return;
             }
-            else
-            {
-                var hours = freeCredits.HourlyInterval.TotalHours;
-                textBuilder.Append(freeCredits.HourlyCredits).Append(" credits every ");
-                if (Math.Abs(hours - 1) < 0.01)
-                {
-                    textBuilder.Append("hour");
-                }
-                else
-                {
-                    textBuilder.Append(Math.Round(hours, 1)).Append(" hours");
-                }
-            }
-            description.SetText(textBuilder);
+            var hours = freeCredits.HourlyInterval.TotalHours;
+            var isOneHour = Math.Abs(hours - 1) < 0.01;
+            description.SetText(isOneHour ? localisation.Get(TextKeys.HourlyCreditsEveryHour, freeCredits.HourlyCredits) : localisation.Get(TextKeys.HourlyCreditsEveryHours, freeCredits.HourlyCredits, Math.Round(hours, 1)));
         }
 
         /// <summary>Enables the button with CLAIM when the credits are claimable, otherwise disables it and shows the time left as h:mm:ss.</summary>
@@ -77,7 +78,7 @@ namespace UnityTemplate.UserInterface.MainMenus
             claimButton.interactable = isClaimable;
             if (isClaimable)
             {
-                claimLabel.SetText(ClaimText);
+                claimLabel.SetText(localisation.Get(TextKeys.Claim));
                 return;
             }
             textBuilder.Clear().Append((int)wait.TotalHours).Append(':');

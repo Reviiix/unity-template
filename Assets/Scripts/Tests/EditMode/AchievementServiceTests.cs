@@ -17,7 +17,7 @@ namespace UnityTemplate.Tests
         {
             folder = new TestSaveFolder();
             catalogue = ScriptableObject.CreateInstance<AchievementCatalogue>();
-            JsonUtility.FromJsonOverwrite("{\"permanentAchievements\":[{\"achievement\":1,\"description\":\"Play for one hour total.\",\"reward\":10},{\"achievement\":7,\"description\":\"Play your first game.\",\"reward\":25}]}", catalogue);
+            JsonUtility.FromJsonOverwrite("{\"permanentAchievements\":[{\"achievement\":1,\"reward\":10},{\"achievement\":7,\"reward\":25}]}", catalogue);
         }
 
         [TearDown]

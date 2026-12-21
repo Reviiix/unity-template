@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace UnityTemplate.Progression
 {
@@ -9,8 +10,8 @@ namespace UnityTemplate.Progression
     public class StageMap : ScriptableObject
     {
         private const float DefaultWidth = 1400f;
-        [Tooltip("Shown as the stage selection title while this area is showing.")]
-        [SerializeField] private string areaName;
+        [Tooltip("The Game string table key of the area's name (e.g. Area.GreenHills), shown as the stage selection title while this area is showing; empty shows STAGE SELECTION.")]
+        [FormerlySerializedAs("areaName")] [SerializeField] private string areaNameKey;
         [Tooltip("Length of the map in canvas units from its first stage to its last: across the screen in landscape and down it in portrait. A map longer than the screen scrolls.")]
         [SerializeField] private float width = DefaultWidth;
         [Tooltip("The node whose stage opens the next area once completed; -1 means the last node in the list.")]
@@ -21,18 +22,18 @@ namespace UnityTemplate.Progression
         [Tooltip("Optional corners for paths, so a path can turn instead of running straight between its two stages.")]
         [SerializeField] private PathBend[] bends = Array.Empty<PathBend>();
 
-        public string AreaName => areaName;
+        public string AreaNameKey => areaNameKey;
         public float Width => width;
         public int NodeCount => nodes.Length;
         public int ExitNode => exitNode >= 0 && exitNode < nodes.Length ? exitNode : nodes.Length - 1;
         public bool HideLockedStages => hideLockedStages;
         public int BendCount => bends.Length;
 
-        /// <summary>Creates a map with the stages in one left-to-right line, for areas without their own map.</summary>
-        public static StageMap CreateStraightLine(string name, int stageCount)
+        /// <summary>Creates a map with the stages in one left-to-right line, for areas without their own map; nameKey is the Game table key of its title, or empty.</summary>
+        public static StageMap CreateStraightLine(string nameKey, int stageCount)
         {
             var map = CreateInstance<StageMap>();
-            map.areaName = name;
+            map.areaNameKey = nameKey;
             map.nodes = new MapNode[stageCount];
             for (var i = 0; i < stageCount; i++)
             {

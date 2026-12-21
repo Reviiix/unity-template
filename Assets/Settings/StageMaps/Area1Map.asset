@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09089a8d8813e404fa8e382ac53bb888, type: 3}
   m_Name: Area1Map
   m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Progression.StageMap
-  areaName: Green Hills
+  areaNameKey: Area.GreenHills
   width: 1500
   exitNode: 5
   hideLockedStages: 0
