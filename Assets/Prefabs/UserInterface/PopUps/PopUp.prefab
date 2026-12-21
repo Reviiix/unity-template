@@ -479,7 +479,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0b6d41871a97417ba47587cb238b8cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Accessibility.ScreenReaderLabel
-  label: Close
+  labelKey: Common.Close
+  label: 
 --- !u!1 &7755473394874024166
 GameObject:
   m_ObjectHideFlags: 0
@@ -493,6 +494,7 @@ GameObject:
   - component: {fileID: 7755473394874024168}
   - component: {fileID: 64874786277504661}
   - component: {fileID: 6116836285768101864}
+  - component: {fileID: 3965372874915580882}
   m_Layer: 0
   m_Name: TXT_Title
   m_TagString: Untagged
@@ -645,6 +647,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 904b909f591354dd9aa31c3c00e7ec54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Accessibility.AccessibleText
+--- !u!114 &3965372874915580882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7755473394874024166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bae86eff8674ae9a1115d5708e1a55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Localisation.LanguageFont
 --- !u!1 &9183764255252280045
 GameObject:
   m_ObjectHideFlags: 0
@@ -658,6 +672,7 @@ GameObject:
   - component: {fileID: 8791120662498894521}
   - component: {fileID: 1449432685951688913}
   - component: {fileID: 5328406989746872022}
+  - component: {fileID: 4496888895434332724}
   m_Layer: 0
   m_Name: TXT_Icon
   m_TagString: Untagged
@@ -810,3 +825,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 904b909f591354dd9aa31c3c00e7ec54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Accessibility.AccessibleText
+--- !u!114 &4496888895434332724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9183764255252280045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bae86eff8674ae9a1115d5708e1a55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Localisation.LanguageFont
