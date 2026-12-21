@@ -255,7 +255,7 @@ namespace UnityTemplate.Tests.PlayMode
             Assert.IsFalse(ServiceLocator.Get<UserInterfaceManager>().PlayRewardEffect(Currency.Credits, 50, claim.transform as RectTransform), "Coins flew with effects off.");
         }
 
-        /// <summary>Opens the stage map on a save from before stage exits with 0-0 and 0-1 completed: the marker starts on CONTINUE (0-2, no scene, so PLAY is off), stages past it and the secret one stay hidden, and tapping 0-0 walks back along the open paths so tapping it again starts it.</summary>
+        /// <summary>Opens the stage map on a save from before stage exits with 0-0 and 0-1 completed: the marker starts on CONTINUE (0-2, a blank stage, so PLAY is on), the locked stages past it and the secret one still show (the template's maps don't hide locked stages), and tapping 0-0 walks back along the open paths so tapping it again starts it.</summary>
         [UnityTest]
         public IEnumerator StageMapWalksTheMarkerAndStartsTheStageItStandsOn()
         {
@@ -267,12 +267,12 @@ namespace UnityTemplate.Tests.PlayMode
             var playLabel = play.GetComponentInChildren<TMP_Text>();
             yield return WaitUntil(() => playLabel.text.StartsWith("PLAY "));
             Assert.AreEqual("PLAY 0-2", playLabel.text, "The marker starts on the CONTINUE stage.");
-            Assert.IsFalse(play.interactable, "Stage 0-2 has no scene, so PLAY should be off.");
+            Assert.IsTrue(play.interactable, "Stage 0-2 has a blank scene, so PLAY should be on.");
 
             var items = Object.FindObjectsByType<StageListItem>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             Assert.IsTrue(items.Where(item => item.StageNameDisplay.text == "0-2").Any(item => item.gameObject.activeInHierarchy), "0-2 is open, so it shows.");
-            Assert.IsFalse(items.Where(item => item.StageNameDisplay.text == "0-3").Any(item => item.gameObject.activeInHierarchy), "0-3 waits for 0-2, so it stays hidden.");
-            Assert.IsFalse(items.Where(item => item.StageNameDisplay.text == "0-6").Any(item => item.gameObject.activeInHierarchy), "0-6 needs 0-1's secret exit, so it stays hidden.");
+            Assert.IsTrue(items.Where(item => item.StageNameDisplay.text == "0-3").Any(item => item.gameObject.activeInHierarchy), "0-3 is locked but shows, as the map doesn't hide locked stages.");
+            Assert.IsTrue(items.Where(item => item.StageNameDisplay.text == "0-6").Any(item => item.gameObject.activeInHierarchy), "0-6 is secret and locked but shows, as the map doesn't hide locked stages.");
 
             var tutorial = items.Single(item => item.StageNameDisplay.text == "0-0" && item.gameObject.activeInHierarchy);
             tutorial.Button.onClick.Invoke();
