@@ -117,11 +117,13 @@ Add `-source UnityRemoteConfig` for Unity Remote Config. Batch-mode test runs ne
 Assets/
   Audio/                    UI sound effects
   Fonts/Inter/              Inter Regular and Semi Bold with their TMP font assets (SIL OFL licence included)
+  Fonts/Noto/               Noto Sans SC, JP and KR (Chinese, Japanese and Korean) with Regular and Semi Bold TMP font assets (SIL OFL licence included)
+  Localisation/             Localization settings, the ten languages (Locales/) and the Game and Fonts tables (Tables/); see Languages
   Graphics/                 Sprites and textures; Shapes/ holds the white shapes the UI is built from (mobile import settings: Tools > Apply Mobile Import Settings)
   Prefabs/                  Pooled objects, menu items, menus and popups
     UserInterface/Kit/      Button.prefab and its PrimaryButton, SecondaryButton, DangerButton and DangerOutlineButton variants; Switch.prefab
     UserInterface/Menus/    Menu.prefab (the canvas set-up every menu shares) and the five menus, all variants of it
-    UserInterface/PopUps/   PopUp.prefab (the frame every popup shares) and the confirmation popup, a variant of it
+    UserInterface/PopUps/   PopUp.prefab (the frame every popup shares) and the confirmation, accessibility and language popups, variants of it
     UserInterface/ConditionalMenus/
                             First-open, daily and anniversary popups (PopUp variants, Addressable)
   Scenes/                   Initialisation.unity (boot scene) and the stages: StageGroupOne/ (0-0(Tutorial) and blank 0-1 to 0-6),
@@ -129,8 +131,8 @@ Assets/
   Settings/                 StageCatalogue, AchievementCatalogue and Themes/ (light and dark palettes): designer-editable data
   Scripts/
     Runtime/                UnityTemplate assembly, one folder per feature (namespace UnityTemplate.<Folder>)
-    Editor/                 UnityTemplate.Editor assembly: Tools menu, play-mode start scene, import settings, build settings, Rainbow Folders fetch
-    Tests/EditMode/         Service, save and scene-wiring tests
+    Editor/                 UnityTemplate.Editor assembly: Tools menu, play-mode start scene, import settings, build settings, Rainbow Folders fetch, language font atlases
+    Tests/EditMode/         Service, save, scene-wiring and language tests
     Tests/PlayMode/         Smoke tests that boot the game and walk the menu loop
   Plugins/DOTween/          Tweening library (vendor code, do not edit)
   Plugins/Android/, iOS/    Android manifest additions and Gradle templates; native iOS code (crash reports, accessibility, tracking prompt)
@@ -196,6 +198,41 @@ The rules are in `Assets/Editor/FolderColours.asset`. Rainbow Folders is a paid 
 | Sign Android builds | Builds are signed with Leon's release keystore, `~/Developer/Leon/KeystoreSignatures/leon-higgin-release.keystore` (alias `leonhiggin`), kept outside the repo; Unity asks for its password, which the project doesn't store. A game for someone else picks its own in **Player Settings > Android > Publishing Settings**. Add each signing key's SHA-1 (and Google Play's app signing SHA-1) to the Firebase API key restriction. |
 | Tune features | Select `GlobalGameManagers` in `Initialisation.unity`. `GameInitialiser` has **Remote Config Source** (Firebase or Unity Remote Config) and **Fallback Configuration**, the switches **Analytics Enabled**, **Achievements Enabled**, **Daily Bonus Enabled** and **Play Games Enabled**, **Target Frame Rate**, the Store's free credits, and **Ads Settings** (ads are switched on in that asset). |
 | Import new sprites or sounds | Put them in `Assets/Graphics` or `Assets/Audio` and run **Tools > Apply Mobile Import Settings**. |
+| Add or change text | Every word the player sees comes from the Game table in all ten languages; see Languages. |
+
+## Languages
+
+The game is in ten languages: English, Chinese (Simplified), Spanish, Portuguese (Brazil), French, German, Japanese, Russian, Korean and Italian. It uses Unity's Localization package (`com.unity.localization`). On a first launch it picks the device's language, or English when the device's isn't one of the ten; **Settings > LANGUAGE** changes it at any time, and the choice is saved (`SaveData.languageCode`). The start-up popups wait until the language has loaded.
+
+Keep this up to date: **every new piece of text the player can see or hear needs a key in the Game table, with its text in all ten languages, in the same change.** The tests below fail otherwise.
+
+**Where things are**
+
+- `Assets/Localisation/Tables/` holds two tables. **Game** (a string table) has every text, keyed by screen, such as `Settings.Language` or `Store.WatchAdDescription`, with a comment on each key saying where it shows and what fills its `{0}` placeholders. **Fonts** (an asset table) names the fonts for Chinese, Japanese and Korean. Edit them in **Window > Asset Management > Localization Tables**.
+- `LocalisationService` (registered by `GameInitialiser`) loads the selected language, saves the choice and raises `Changed` when the language changes. `TextKeys` holds the keys code uses.
+- The language list is `LanguagePopUp.prefab` (a PopUp variant): it makes one button per language from two hidden templates, and shows each language's name in its own script and font.
+
+**Adding text**
+
+1. Add a key to the Game table in **Localization Tables**, fill in all ten languages, and write a comment for translators (where it shows, how long it may be, what `{0}` is). A text with a placeholder must be ticked **Smart** (`{0}`, or plurals such as `{0:plural:credit|credits}`; Russian takes three forms, `{0:plural:кредит|кредита|кредитов}`).
+2. Then wire it up in one of two ways:
+   - **Text that never changes** (titles, labels, button names): put a `LocalizeStringEvent` on the text's object, pick the Game table and the key, and add an **On Update String** entry that sets the text's `TextMeshProUGUI.text` (dynamic string), set to **Editor And Runtime**. Changing the language in **Window > Asset Management > Localization Scene Controls** then shows it in the Editor.
+   - **Text code writes**: add the key to `TextKeys`, write it with `localisation.Get(TextKeys.MyKey, arguments)` and write it again on `LocalisationService.Changed`, as `MainMenu` does. Give the text a placeholder containing `ERROR` in the prefab (e.g. `LABEL ERROR`), so a missed write shows. Never write English straight into a text from code; a test looks for it.
+   - **Spoken labels** (VoiceOver and TalkBack): set **Label Key** on the `ScreenReaderLabel` instead of **Label**.
+   - **Data**: achievements read `Achievement.<Id>.Title` and `.Description`, a weekly achievement's **Title Key** and `WeeklyGoal.<Goal>`, and a stage map's **Area Name Key**; add those keys when you add an achievement, a goal or a map.
+3. Run **Tools > Localisation > Rebuild Font Atlases**. The fonts are static (only the characters the texts use are baked in, which keeps Chinese, Japanese and Korean small), so a new character shows as a box until this runs. A test fails until it has.
+
+Brand names, numbers and the stage names (`0-1`) stay as they are and need no key. Every text has a `LanguageFont` (added with `AccessibleText`), which swaps in the Noto font for Chinese, Japanese and Korean and keeps Inter for the rest.
+
+**Adding a language**
+
+1. In **Edit > Project Settings > Localization**, open **Locale Generator**, add the language, then add it to the Game table in **Localization Tables** and fill in every key.
+2. If Inter doesn't cover its script (it covers Latin, Greek and Cyrillic), add a Noto Sans font for it under `Assets/Fonts/Noto/`, make Regular and Semi Bold TMP font assets from it, and add them to the Fonts table for that language under the keys `Regular` and `SemiBold`.
+3. Run **Tools > Localisation > Rebuild Font Atlases**, then check every screen in the new language (look for overflow and boxes).
+
+**Translations** were machine-written for the template; have a native speaker review each language before a game ships. What isn't translated: the app's name (set per platform in Player Settings), the iOS tracking prompt in `AdsSettings.asset`, and store product names (the stores supply those).
+
+`LocalisationTests` check that every key has a text in every language, that texts with placeholders format, that every key the code, data, prefabs and boot scene use exists, and that the fonts hold every character. `SceneWiringTests` check that every UI text has a `LanguageFont` and is translated (a `LocalizeStringEvent` or an `ERROR` placeholder).
 
 ## Coding conventions
 
@@ -211,6 +248,7 @@ The full standards are in [unity-coding-standards/README.md](unity-coding-standa
 - Private by default; `[SerializeField]` only for values designers tweak.
 - Namespaces `UnityTemplate.<Folder>`; never name a type after its own namespace.
 - `StringBuilder` or TMP `SetText` for text that changes at runtime.
+- No player-facing words in code or prefabs except through the Game table (see Languages).
 - Prefer `async`/`await` (Unity `Awaitable`) or DOTween to `Update` and coroutines. The one `Update` (in `UserInterfaceManager`: the Android back button and the menu render throttle) exists because the old Input Manager can only be polled.
 - Every `async void` entry point catches and logs its exceptions; tweens use `SetLink(gameObject)`.
 - Vocabulary: a **stage** is a playable scene; a **level** is an experience level.
@@ -218,12 +256,12 @@ The full standards are in [unity-coding-standards/README.md](unity-coding-standa
 
 ## Tests
 
-- **Window > General > Test Runner**: EditMode (services, saves, scene wiring, the template's set-up) and PlayMode (boots the game and walks first launch, the daily wheel, the RESET ALL confirmation, the dark mode switch and starting a stage). The PlayMode tests are in the `Smoke` category.
+- **Window > General > Test Runner**: EditMode (services, saves, scene wiring, languages, the template's set-up) and PlayMode (boots the game and walks first launch, the daily wheel, the RESET ALL confirmation, the dark mode switch, changing the language and starting a stage). The PlayMode tests are in the `Smoke` category.
 - Command line:
   - `unity test <project> --mode EditMode` takes seconds and loads no game; run it after every change.
   - `unity test <project> --mode PlayMode` boots the full game (about a minute, longer on software rendering); run it before a pull request. It backs up and restores your local save.
 
-Manual checklist before a release: cold start, first open, daily wheel (spin and X), anniversary (Tools > Save Data tools), stage fade, RESET ALL, Android back button, airplane mode, the accessibility options with the device's own large text, bold text, Reduce Motion and Increase Contrast turned on before a first launch, and every screen with VoiceOver (iOS) and TalkBack (Android).
+Manual checklist before a release: cold start, first open, daily wheel (spin and X), anniversary (Tools > Save Data tools), stage fade, RESET ALL, Android back button, airplane mode, the accessibility options with the device's own large text, bold text, Reduce Motion and Increase Contrast turned on before a first launch, every screen with VoiceOver (iOS) and TalkBack (Android), and every screen in German (the longest texts) and in Japanese, Chinese and Korean (fonts).
 
 ## Troubleshooting
 

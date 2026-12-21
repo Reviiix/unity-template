@@ -8,14 +8,14 @@
 
 1. Sets the target frame rate and initialises DOTween.
 2. Creates `SaveService` and reads the cached Remote Config values (`RemoteConfiguration.LoadCachedConfiguration`).
-3. Creates the plain C# services, registers the saveable ones with `SaveService` and registers everything with `ServiceLocator`.
+3. Creates `LocalisationService` (which starts loading the saved or device language) and the other plain C# services, registers the saveable ones with `SaveService` and registers everything with `ServiceLocator`.
 4. `SaveService.Load()` hands the save file (or a new game) to every service.
 5. Initialises the scene services in order: `ObjectPooler` (prewarms pools), `AudioManager` (takes pooled audio sources, wires click sounds), `UserInterfaceManager` (wires menus).
 6. Counts the app open and starts the play-time clock.
 
 Because all of this happens in `Awake`, every other component can resolve services in its own `Awake`/`OnEnable`.
 
-`GameInitialiser.Start` (asynchronous) starts the background Remote Config fetch and analytics, and runs the start-up popups. The SHARE USAGE DATA? question comes first, before anything else, if analytics is on and the player hasn't answered. Only once it is answered (or not needed) do the ads (with Apple's tracking prompt on iOS, and the answer as LevelPlay's GDPR consent and CCPA opt-out), the ad pass store and Play Games sign-in start. Then come the welcome popup until its one-off reward (1000 credits and 100 premium credits) is claimed, or otherwise the anniversary popup and then the daily bonus popup, one after another.
+`GameInitialiser.Start` (asynchronous) starts the background Remote Config fetch and analytics, and, once the language has loaded, runs the start-up popups. The SHARE USAGE DATA? question comes first, before anything else, if analytics is on and the player hasn't answered. Only once it is answered (or not needed) do the ads (with Apple's tracking prompt on iOS, and the answer as LevelPlay's GDPR consent and CCPA opt-out), the ad pass store and Play Games sign-in start. Then come the welcome popup until its one-off reward (1000 credits and 100 premium credits) is claimed, or otherwise the anniversary popup and then the daily bonus popup, one after another.
 
 `OnApplicationPause(true)` and `OnApplicationQuit` save, because mobile operating systems kill backgrounded apps without warning.
 
@@ -36,6 +36,7 @@ Because all of this happens in `Awake`, every other component can resolve servic
 | `EngagementService` | C# | App opens, play time, the welcome reward, daily bonus and streak, anniversaries | yes | - |
 | `AchievementService` | C# | Permanent achievements; pays and announces every unlock, weekly ones included | unlocked ids | `AchievementUnlocked` |
 | `WeeklyAchievementService` | C# | This week's achievements: chosen from the catalogue's weekly pool (by `ScheduledWeeklyAchievements` from the Remote Config schedule, topped up by `RotatingWeeklyAchievements`), the week's progress, and a fresh, all-locked set each Monday at midnight UTC (`AchievementWeeks`) | the week, its unlocks and progress | `WeekChanged` |
+| `LocalisationService` | C# | The selected language (Unity Localization): picks the saved or device language, loads its Game table and fonts, gives code its texts (`Get`) and each text its language's font (`LanguageFont`) | language code | `Changed` |
 | `AccessibilityService` | C# | Text size, bold text, high contrast, reduced motion; a new save starts from the device's settings | yes | `Changed` |
 | `ScreenReaderService` | C# | VoiceOver and TalkBack: turns what is on screen into accessibility nodes while a screen reader is on | - | - |
 | `AnalyticsService` | C# | Firebase Analytics events (screens, stages, scores, levels, achievements, currency), sent only after the player agrees to share usage data; ad-related consent always denied; switches Crashlytics crash reports on and off with the same answer (`CrashReporting`) | consent answer | `Changed` |
@@ -117,6 +118,7 @@ Every colour is a `ThemeColour`. `Assets/Settings/Themes/LightTheme.asset` and `
 | Prefabs | Stage list item | `StageSelectionMenu` (loaded once at start-up and released in its `OnDestroy`; the stage buttons use the prefab's sprites and font until then) |
 | Scenes | Stage scenes | Addressables (Single-mode scene load) |
 | Achievements | Achievement icons | `AchievementItemBase` (released when the row or toast is destroyed) |
+| Localization-* | The Game and Fonts tables per language, and the Noto fonts (created and named by the Localization package) | The Localization package (tables are preloaded with the language) |
 
 Pooled prefabs (`AudioSourceForPool`, `AchievementPopUp`, `RewardCoin`) and the achievement list item are always in memory, so they are referenced directly instead of through Addressables.
 
@@ -124,10 +126,10 @@ Pooled prefabs (`AudioSourceForPool`, `AchievementPopUp`, `RewardCoin`) and the 
 
 | Assembly | Folder | References |
 |---|---|---|
-| `UnityTemplate` | `Scripts/Runtime` | Addressables, ResourceManager, TextMeshPro, UnityEngine.UI, Services Core/Authentication/Remote Config (DOTween is auto-referenced) |
-| `UnityTemplate.Editor` | `Scripts/Editor` | UnityTemplate (Editor only) |
-| `UnityTemplate.Tests.EditMode` | `Scripts/Tests/EditMode` | UnityTemplate, UnityTemplate.Editor, Test Runner, Addressables Editor, TextMeshPro |
-| `UnityTemplate.Tests.PlayMode` | `Scripts/Tests/PlayMode` | UnityTemplate, Test Runner, UnityEngine.UI |
+| `UnityTemplate` | `Scripts/Runtime` | Addressables, ResourceManager, TextMeshPro, UnityEngine.UI, Localization, Services Core/Authentication/Remote Config (DOTween is auto-referenced) |
+| `UnityTemplate.Editor` | `Scripts/Editor` | UnityTemplate, TextMeshPro, Localization and its Editor assembly (Editor only) |
+| `UnityTemplate.Tests.EditMode` | `Scripts/Tests/EditMode` | UnityTemplate, UnityTemplate.Editor, Test Runner, Addressables Editor, TextMeshPro, Localization and its Editor assembly |
+| `UnityTemplate.Tests.PlayMode` | `Scripts/Tests/PlayMode` | UnityTemplate, Test Runner, UnityEngine.UI, TextMeshPro, Localization |
 
 When code needs a new package, add its assembly to the `references` list of the asmdef.
 
@@ -136,6 +138,7 @@ When code needs a new package, add its assembly to the `references` list of the 
 - Kept the menu loop exactly as it was: no in-stage HUD, pause or game-over screens (the canvases remain in the scene, unused, for future gameplay), but a stage can now be left with BACK.
 - Menus and popups are prefab variants of two bases, `Menu.prefab` and `PopUp.prefab`, so set-up they share is edited once and the scene holds only their instances.
 - The UI uses one light palette with a single accent, Inter, and shapes drawn from a few tinted sprites, so a game can rebrand by changing a handful of prefabs (see Look).
+- Languages swap whole fonts through the Fonts asset table (Noto Sans SC, JP or KR for Chinese, Japanese and Korean; Inter for the rest) rather than TMP fallback fonts, and every font atlas is static and holds only the characters the Game table uses (**Tools > Localisation > Rebuild Font Atlases**), so builds don't carry dynamic CJK fonts and a missing glyph is caught by a test instead of at runtime. Each CJK font is a variable font; its Regular and Semi Bold assets pick the weight through the font asset's face index.
 - Remote Config changes apply from the next launch, so nothing changes mid-session and boot never waits for the network. The source is Firebase Remote Config in the template, or Unity Remote Config (`GameInitialiser.remoteConfigSource`); both deliver the same `Configuration` JSON, which `RemoteConfiguration.Parse` lays over the fallback configuration (`FallbackConfiguration` asset, kept in step with the live Remote Config by the Editor).
 - Firebase is shipped in the template (`Packages/Firebase`, about 65 MB, as plain git objects because template copies can't use LFS), so every game starts with Remote Config, Analytics and Crashlytics working once it adds its own config files. **Tools > Firebase > Install** downloads the packages again, e.g. after changing the version. The `FIREBASE_APP`, `FIREBASE_REMOTE_CONFIG`, `FIREBASE_ANALYTICS` and `FIREBASE_CRASHLYTICS` version defines (on the `UnityTemplate` assembly) switch the Firebase code on only when each package is present, so a game can remove Firebase from the manifest and still compile. `FirebaseStartup` runs Firebase's dependency check once per launch for both.
 - Analytics asks for consent rather than collecting by default (UK and EU rules); the question reuses `ConfirmationPopUp`, whose texts `SetQuestion` changes for one opening.
