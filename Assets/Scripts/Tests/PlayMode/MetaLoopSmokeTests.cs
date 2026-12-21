@@ -9,6 +9,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Accessibility;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
@@ -19,6 +20,7 @@ using UnityTemplate.Core;
 using UnityTemplate.Economy;
 using UnityTemplate.Engagement;
 using UnityTemplate.Gameplay;
+using UnityTemplate.Localisation;
 using UnityTemplate.Progression;
 using UnityTemplate.Theming;
 using UnityTemplate.UserInterface;
@@ -263,7 +265,7 @@ namespace UnityTemplate.Tests.PlayMode
             yield return null;
             var play = FindLoadedButton("BTN_Play");
             var playLabel = play.GetComponentInChildren<TMP_Text>();
-            yield return WaitUntil(() => playLabel.text != "PLAY");
+            yield return WaitUntil(() => playLabel.text.StartsWith("PLAY "));
             Assert.AreEqual("PLAY 0-2", playLabel.text, "The marker starts on the CONTINUE stage.");
             Assert.IsFalse(play.interactable, "Stage 0-2 has no scene, so PLAY should be off.");
 
@@ -373,6 +375,33 @@ namespace UnityTemplate.Tests.PlayMode
             StringAssert.Contains("\"textSize\":2", save);
             StringAssert.Contains("\"highContrast\":true", save);
             StringAssert.Contains("\"reduceMotion\":true", save);
+        }
+
+        /// <summary>Picks French from Settings > LANGUAGE, checks the texts (the stage map's area title too) and the save follow, then switches to Japanese and checks the texts take the Japanese font.</summary>
+        [UnityTest]
+        public IEnumerator LanguageListSwitchesTheTextsAndFontsAndIsSaved()
+        {
+            WriteSave(new SaveData { timesOpened = 3, firstOpenDateTicks = DateTime.Today.AddDays(-2).Ticks, lastDailyBonusDay = DayNumber(DateTime.Today), languageCode = "en" });
+            yield return LoadInitialisation();
+            var localisation = ServiceLocator.Get<LocalisationService>();
+            var title = Object.FindObjectsByType<TMP_Text>(FindObjectsInactive.Include, FindObjectsSortMode.None).Single(text => text.name == "TXT_SettingsTitle");
+            var designedFont = title.font;
+            yield return WaitUntil(() => localisation.IsReady && title.text == "SETTINGS");
+
+            FindLoadedButton("BTN_Settings").onClick.Invoke();
+            FindLoadedButton("BTN_Language").onClick.Invoke();
+            var popUp = default(LanguagePopUp);
+            yield return WaitUntil(() => (popUp = Object.FindFirstObjectByType<LanguagePopUp>()) != null && popUp.State == PopUpState.Open);
+            FindButtonByName(popUp.gameObject, "BTN_LanguageTemplate_fr").onClick.Invoke();
+            yield return WaitUntil(() => localisation.IsReady && title.text == "PARAMÈTRES");
+            Assert.AreEqual(designedFont, title.font, "French should keep the Inter font.");
+            var areaTitle = Object.FindFirstObjectByType<StageSelectionMenu>(FindObjectsInactive.Include).GetComponentsInChildren<TMP_Text>(true).First(text => text.name == "TXT_Title");
+            Assert.AreEqual("COLLINES VERTES", areaTitle.text, "The stage map's area title should follow the language.");
+            StringAssert.Contains("\"languageCode\":\"fr\"", File.ReadAllText(Path.Combine(Application.persistentDataPath, RealSaveBackup.SaveFileName)));
+
+            localisation.SetLanguage(LocalizationSettings.AvailableLocales.GetLocale("ja"));
+            yield return WaitUntil(() => localisation.IsReady && title.text == "設定");
+            StringAssert.StartsWith("NotoSansJP", title.font.name, "Japanese texts should use the Japanese font.");
         }
 
         /// <summary>Turns a screen reader on, checks the main menu's nodes, double-taps through to the accessibility popup and checks that only the popup is then readable.</summary>
