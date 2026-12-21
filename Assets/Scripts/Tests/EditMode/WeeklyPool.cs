@@ -8,7 +8,7 @@ namespace UnityTemplate.Tests
         /// <summary>Returns a definition with the given id, goal, target and reward.</summary>
         public static WeeklyAchievementDefinition Create(string id, WeeklyGoal goal = WeeklyGoal.StagesCompleted, int target = 1, int reward = 0)
         {
-            return new WeeklyAchievementDefinition { id = id, title = id, goal = goal, target = target, reward = reward };
+            return new WeeklyAchievementDefinition { id = id, titleKey = id, goal = goal, target = target, reward = reward };
         }
 
         /// <summary>Returns definitions named weekly-a, weekly-b and so on.</summary>

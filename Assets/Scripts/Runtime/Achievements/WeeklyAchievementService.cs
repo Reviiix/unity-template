@@ -132,7 +132,7 @@ namespace UnityTemplate.Achievements
             weeklyAchievements.Clear();
             foreach (var definition in chosen)
             {
-                weeklyAchievements.Add(new AchievementInfo(definition.id, definition.title, definition.GetDescription(), definition.reward, catalogue.WeeklyAchievementIcon));
+                weeklyAchievements.Add(new AchievementInfo(definition.id, definition.titleKey, definition.DescriptionKey, definition.target, definition.reward, catalogue.WeeklyAchievementIcon));
             }
         }
 

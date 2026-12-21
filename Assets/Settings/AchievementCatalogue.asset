@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Achievements.AchievementCatalogue
   permanentAchievements:
   - achievement: 0
-    description: Play For One Hour Consecutively.
     reward: 10
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -24,7 +23,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 1
-    description: Play for one hour total.
     reward: 10
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -34,7 +32,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 2
-    description: Play for five hours total.
     reward: 10
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -44,7 +41,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 3
-    description: Play for ten hours total.
     reward: 10
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -54,7 +50,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 4
-    description: Play for twenty five hours total.
     reward: 10
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -64,7 +59,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 5
-    description: Play for fifty hours total.
     reward: 10
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -74,7 +68,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 6
-    description: Play for one hundred hours total.
     reward: 10
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -84,7 +77,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 7
-    description: Play your first game.
     reward: 10
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -94,7 +86,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 8
-    description: Open the game five times.
     reward: 50
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -104,7 +95,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 9
-    description: Open the game ten times.
     reward: 100
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -114,7 +104,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 10
-    description: Open the game twenty five times.
     reward: 250
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -124,7 +113,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 11
-    description: Open the game fifty times.
     reward: 500
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -134,7 +122,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 12
-    description: Open the game one hundred times.
     reward: 1000
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -144,7 +131,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 13
-    description: Reach level two.
     reward: 100
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -154,7 +140,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 14
-    description: Reach level five.
     reward: 5000
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -164,7 +149,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 15
-    description: Reach level ten.
     reward: 10000
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -174,7 +158,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 16
-    description: Reach level twenty five.
     reward: 250000
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -184,7 +167,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 17
-    description: Reach level fifty.
     reward: 900000
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -194,7 +176,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 18
-    description: Reach level one hundred.
     reward: 900000
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -204,7 +185,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 19
-    description: Acquire one hundred credits.
     reward: 10
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -214,7 +194,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 20
-    description: Acquire two hundred and fifty credits.
     reward: 10
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -224,7 +203,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 21
-    description: Acquire five hundred credits.
     reward: 10
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -234,7 +212,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 22
-    description: Acquire one thousand credits.
     reward: 10
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -244,7 +221,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 23
-    description: Acquire ten thousand credits.
     reward: 10
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -254,7 +230,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 24
-    description: Acquire one hundred thousand credits.
     reward: 10
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -264,7 +239,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 25
-    description: Acquire one hundred premium credits.
     reward: 5
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -274,7 +248,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 26
-    description: Acquire two hundred and fifty premium credits.
     reward: 5
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -284,7 +257,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 27
-    description: Acquire five hundred premium credits.
     reward: 10
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -294,7 +266,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 28
-    description: Acquire one thousand premium credits.
     reward: 100
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -304,7 +275,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 29
-    description: Acquire ten thousand premium credits.
     reward: 1000
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -314,7 +284,6 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     googlePlayId: 
   - achievement: 30
-    description: Acquire one hundred thousand premium credits.
     reward: 10000
     icon:
       m_AssetGUID: b37e1cb7e83084d15ba2cb290ccb86d8
@@ -325,47 +294,47 @@ MonoBehaviour:
     googlePlayId: 
   weeklyPool:
   - id: weekly-score-250
-    title: High Scorer
+    titleKey: Weekly.HighScorer
     goal: 0
     target: 250
     reward: 10
   - id: weekly-score-1000
-    title: Top Scorer
+    titleKey: Weekly.TopScorer
     goal: 0
     target: 1000
     reward: 25
   - id: weekly-play-30
-    title: Regular
+    titleKey: Weekly.Regular
     goal: 1
     target: 30
     reward: 10
   - id: weekly-play-120
-    title: Dedicated
+    titleKey: Weekly.Dedicated
     goal: 1
     target: 120
     reward: 25
   - id: weekly-sitting-15
-    title: In The Zone
+    titleKey: Weekly.InTheZone
     goal: 2
     target: 15
     reward: 10
   - id: weekly-experience-500
-    title: Quick Learner
+    titleKey: Weekly.QuickLearner
     goal: 3
     target: 500
     reward: 10
   - id: weekly-experience-2000
-    title: Scholar
+    titleKey: Weekly.Scholar
     goal: 3
     target: 2000
     reward: 25
   - id: weekly-stages-3
-    title: Explorer
+    titleKey: Weekly.Explorer
     goal: 4
     target: 3
     reward: 10
   - id: weekly-stages-10
-    title: Adventurer
+    titleKey: Weekly.Adventurer
     goal: 4
     target: 10
     reward: 25

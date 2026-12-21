@@ -27,7 +27,7 @@ namespace UnityTemplate.Achievements
 
             foreach (var definition in catalogue.PermanentAchievements)
             {
-                permanentAchievements.Add(new PermanentAchievementInfo(definition.achievement, definition.description, definition.reward, definition.icon));
+                permanentAchievements.Add(new PermanentAchievementInfo(definition.achievement, definition.reward, definition.icon));
             }
         }
 

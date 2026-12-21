@@ -8,6 +8,7 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UI;
 using UnityTemplate.Accessibility;
 using UnityTemplate.Core;
+using UnityTemplate.Localisation;
 using UnityTemplate.Progression;
 using UnityTemplate.Theming;
 using UnityTemplate.UserInterface.Kit;
@@ -23,8 +24,6 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
         private const float RevealSeconds = 0.45f;
         private const float PopSeconds = 0.25f;
         private const float MarkerGap = 12f;
-        private const string DefaultTitle = "STAGE SELECTION";
-        private const string PlayText = "PLAY ";
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         private static readonly bool CanJumpToUnreachableStages = true;
 #else
@@ -57,12 +56,14 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
         private ThemeService theme;
         private AccessibilityService accessibility;
         private StageLoader stageLoader;
+        private LocalisationService localisation;
 
-        /// <summary>Stops listening for RESET ALL and theme changes, and releases the stage item prefab and any generated maps when the menu is destroyed.</summary>
+        /// <summary>Stops listening for RESET ALL, theme and language changes, and releases the stage item prefab and any generated maps when the menu is destroyed.</summary>
         private void OnDestroy()
         {
             if (saveService != null) saveService.DataLoaded -= OnDataLoaded;
             if (theme != null) theme.Changed -= RefreshStageButtons;
+            if (localisation != null) localisation.Changed -= RefreshTexts;
             foreach (var page in pages)
             {
                 if (page.IsMapGenerated)
@@ -90,6 +91,7 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
             theme = ServiceLocator.Get<ThemeService>();
             accessibility = ServiceLocator.Get<AccessibilityService>();
             stageLoader = ServiceLocator.Get<StageLoader>();
+            localisation = ServiceLocator.Get<LocalisationService>();
             try
             {
                 stageItemHandle = Addressables.LoadAssetAsync<GameObject>(stageItemPrefab);
@@ -110,6 +112,7 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
 
             saveService.DataLoaded += OnDataLoaded;
             theme.Changed += RefreshStageButtons;
+            localisation.Changed += RefreshTexts;
             nextLevelGroupButton.onClick.AddListener(() => ShowGroup(currentGroup + 1));
             previousLevelGroupButton.onClick.AddListener(() => ShowGroup(currentGroup - 1));
             playButton.onClick.AddListener(PlayCurrentStage);
@@ -141,7 +144,7 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
                 var isMapGenerated = map == null;
                 if (isMapGenerated)
                 {
-                    map = StageMap.CreateStraightLine(labelBuilder.Clear().Append("AREA ").Append(group + 1).ToString(), catalogue.GetStageCount(group));
+                    map = StageMap.CreateStraightLine(string.Empty, catalogue.GetStageCount(group));
                 }
                 var root = (RectTransform)Instantiate(levelItemParent, levelItemParent.parent);
                 root.name = labelBuilder.Clear().Append("GRP_Area").Append(group).ToString();
@@ -579,7 +582,7 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
             var isWalking = walk != null && walk.IsActive();
             playButton.interactable = !isWalking && CanSelect(page.Group, stage);
             var stageName = StageName(page.Group, stage);
-            playLabel.SetText(labelBuilder.Clear().Append(PlayText).Append(stageName));
+            playLabel.SetText(localisation.Get(TextKeys.PlayStage, stageName));
         }
 
         /// <summary>Scrolls a map longer than the screen so a node is in the middle of the screen where possible. Sets the page's position directly: the ScrollRect's normalised position reads stale bounds in the frame the page is resized.</summary>
@@ -639,8 +642,29 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
             }
             UpdateMarker();
             ScrollTo(page, page.CurrentNode);
-            title.SetText(string.IsNullOrWhiteSpace(page.Map.AreaName) ? DefaultTitle : page.Map.AreaName.ToUpperInvariant());
+            title.SetText(AreaTitle(page));
             UpdatePlayButton();
+        }
+
+        /// <summary>Rewrites the area title and the PLAY label in the newly selected language.</summary>
+        private void RefreshTexts()
+        {
+            if (pages.Length == 0)
+            {
+                return;
+            }
+            title.SetText(AreaTitle(pages[currentGroup]));
+            UpdatePlayButton();
+        }
+
+        /// <summary>Returns the title for an area in the selected language: its map's name in capitals, AREA and its number for a generated map, else STAGE SELECTION.</summary>
+        private string AreaTitle(AreaPage page)
+        {
+            if (!string.IsNullOrWhiteSpace(page.Map.AreaNameKey))
+            {
+                return localisation.Get(page.Map.AreaNameKey).ToUpper(localisation.Language.Identifier.CultureInfo);
+            }
+            return page.IsMapGenerated ? localisation.Get(TextKeys.AreaNumber, page.Group + 1) : localisation.Get(TextKeys.StageSelectionTitle);
         }
 
         /// <summary>Returns the area to open on: the one holding the CONTINUE stage.</summary>

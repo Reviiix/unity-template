@@ -54,5 +54,8 @@ namespace UnityTemplate.Core
         public long weeklyExperienceGained;
         public int weeklyStagesCompleted;
         public long weeklyPlayTimeStartTicks;
+
+        /// <summary>The locale code of the language the player chose in Settings, such as "fr"; empty to follow the device language.</summary>
+        public string languageCode = string.Empty;
     }
 }

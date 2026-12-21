@@ -8,7 +8,7 @@ using UnityTemplate.UserInterface.Kit;
 
 namespace UnityTemplate.UserInterface.MainMenus
 {
-    /// <summary>The settings menu: the dark mode, effects and share usage data switches (the last only when analytics is on), the ACCESSIBILITY button, which opens the accessibility options, and the RESET ALL button, which deletes the save and restarts the game after a confirmation.</summary>
+    /// <summary>The settings menu: the dark mode, effects and share usage data switches (the last only when analytics is on), the ACCESSIBILITY and LANGUAGE buttons, which open the accessibility options and the language list, and the RESET ALL button, which deletes the save and restarts the game after a confirmation.</summary>
     public class SettingsMenu : MenuBase
     {
         [SerializeField] private ToggleSwitch darkModeSwitch;
@@ -20,13 +20,14 @@ namespace UnityTemplate.UserInterface.MainMenus
         [Tooltip("The rows panel, which shrinks by a row when the share usage data row is hidden.")]
         [SerializeField] private LayoutElement preferencesLayout;
         [SerializeField] private Button accessibilityButton;
+        [SerializeField] private Button languageButton;
         [SerializeField] private Button deleteAllDataButton;
         private UserInterfaceManager userInterface;
         private ThemeService theme;
         private AccessibilityService accessibility;
         private AnalyticsService analytics;
 
-        /// <summary>Wires the dark mode switch to the theme, the effects switch to the accessibility service, the share usage data switch to analytics and the ACCESSIBILITY and RESET ALL buttons.</summary>
+        /// <summary>Wires the dark mode switch to the theme, the effects switch to the accessibility service, the share usage data switch to analytics and the ACCESSIBILITY, LANGUAGE and RESET ALL buttons.</summary>
         public void Initialise(UserInterfaceManager userInterfaceManager)
         {
             userInterface = userInterfaceManager;
@@ -47,6 +48,7 @@ namespace UnityTemplate.UserInterface.MainMenus
             analytics.Changed += ShowUsageData;
             usageDataSwitch.Toggle.onValueChanged.AddListener(analytics.SetSharingAllowed);
             accessibilityButton.onClick.AddListener(AccessibilityPressed);
+            languageButton.onClick.AddListener(LanguagePressed);
             deleteAllDataButton.onClick.AddListener(DeleteAllDataPressed);
         }
 
@@ -96,6 +98,12 @@ namespace UnityTemplate.UserInterface.MainMenus
         private async void AccessibilityPressed()
         {
             await userInterface.OpenPopUpAsync(userInterface.AccessibilityPopUp);
+        }
+
+        /// <summary>Opens the language list.</summary>
+        private async void LanguagePressed()
+        {
+            await userInterface.OpenPopUpAsync(userInterface.LanguagePopUp);
         }
 
         /// <summary>Asks for confirmation and, on YES, deletes the save and restarts the game as if freshly installed.</summary>

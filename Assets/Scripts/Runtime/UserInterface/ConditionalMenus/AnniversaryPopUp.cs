@@ -1,11 +1,11 @@
 using System;
-using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityTemplate.Core;
 using UnityTemplate.Economy;
 using UnityTemplate.Engagement;
+using UnityTemplate.Localisation;
 using UnityTemplate.Utilities;
 
 namespace UnityTemplate.UserInterface.ConditionalMenus
@@ -30,12 +30,8 @@ namespace UnityTemplate.UserInterface.ConditionalMenus
             var today = DateTime.Now;
             rewardCredits = engagement.GetAnniversaryCredits(today);
             rewardPremiumCredits = rewardCredits / PremiumCreditsDivisor;
-            textDisplay.text = new StringBuilder("It's our ")
-                .Append(DateTimeOrdinals.ConvertToOrdinalString(engagement.GetYearsSinceFirstOpen(today)))
-                .Append(" anniversary! Thanks for continuing to play and support our game, here is ")
-                .Append(rewardCredits).Append(" credits and ")
-                .Append(rewardPremiumCredits).Append(" premium credits as a thank you!")
-                .ToString();
+            var years = engagement.GetYearsSinceFirstOpen(today);
+            textDisplay.text = ServiceLocator.Get<LocalisationService>().Get(TextKeys.AnniversaryMessage, years, DateTimeOrdinals.GetOrdinalSuffix(years), rewardCredits, rewardPremiumCredits);
         }
 
         /// <summary>Pays the reward once, flying coins from CLAIM, and hides the popup.</summary>

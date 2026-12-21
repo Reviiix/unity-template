@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4db626ad063b13545924a9839ac5fa83, type: 3}
+  m_Name: Fonts
+  m_EditorClassIdentifier: Unity.Localization.Editor::UnityEditor.Localization.AssetTableCollection
+  m_SharedTableData: {fileID: 11400000, guid: fd5b016f0a4734e31aaf7166957e05b9, type: 2}
+  m_Tables:
+  - {fileID: 11400000, guid: 6facf4d2b167b41589cb5bf96193e1c5, type: 2}
+  - {fileID: 11400000, guid: 695e4faea2e9546f7a460a6dd0be919e, type: 2}
+  - {fileID: 11400000, guid: 0f4053bb2dcf743c7b2a9b9b38dae677, type: 2}
+  - {fileID: 11400000, guid: 2f93ce9e02d27449ca1ed6180ace34f9, type: 2}
+  - {fileID: 11400000, guid: 928bd2d7508ad4566bf2b4dca4f2369d, type: 2}
+  - {fileID: 11400000, guid: 5f9154d8629dd4cdb8f44495d5d41add, type: 2}
+  - {fileID: 11400000, guid: 37c33bf1d2dea4e32b65aedd85799efb, type: 2}
+  - {fileID: 11400000, guid: e2b9847ac107b44448e1163cb253cea3, type: 2}
+  - {fileID: 11400000, guid: 0fa338115bd8e4c3aa8a71cfaafcb322, type: 2}
+  - {fileID: 11400000, guid: a6fe23e2cb244428f83bc97f8a223604, type: 2}
+  m_Extensions: []
+  m_Group: Asset Table
+  references:
+    version: 2
+    RefIds: []

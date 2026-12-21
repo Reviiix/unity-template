@@ -1,9 +1,9 @@
-using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityTemplate.Accessibility;
 using UnityTemplate.Core;
+using UnityTemplate.Localisation;
 using UnityTemplate.Theming;
 
 namespace UnityTemplate.UserInterface.MainMenus.StageSelection
@@ -18,16 +18,21 @@ namespace UnityTemplate.UserInterface.MainMenus.StageSelection
         [SerializeField] private CanvasGroup lockFade;
         [SerializeField] private ThemeColour earnedStar = ThemeColour.Accent;
         [SerializeField] private ThemeColour unearnedStar = ThemeColour.StarUnearned;
-        private readonly StringBuilder spokenBuilder = new();
         private ThemeService theme;
         private int shownRating;
 
         public Button Button => stageLevelButton;
         public TMP_Text StageNameDisplay => stageNameDisplay;
 
-        /// <summary>What the screen reader says for the tile, e.g. "Stage 1-2, 2 of 3 stars"; a locked tile is also read as dimmed.</summary>
-        public string SpokenLabel => spokenBuilder.Clear().Append("Stage ").Append(ScreenReaderLabels.Clean(stageNameDisplay.text)).Append(", ")
-            .Append(shownRating).Append(" of ").Append(stars.Length).Append(" stars").ToString();
+        /// <summary>What the screen reader says for the tile in the selected language, e.g. "Stage 1-2, 2 of 3 stars" (just the stage name outside Play Mode); a locked tile is also read as dimmed.</summary>
+        public string SpokenLabel
+        {
+            get
+            {
+                var stageName = ScreenReaderLabels.Clean(stageNameDisplay.text);
+                return ServiceLocator.TryGet(out LocalisationService localisation) ? localisation.Get(TextKeys.StageSpoken, stageName, shownRating, stars.Length) : stageName;
+            }
+        }
 
         /// <summary>Makes the stage tappable, or fades it out as locked.</summary>
         public void SetSelectable(bool selectable)

@@ -9,7 +9,9 @@
         "Unity.Addressables",
         "Unity.ResourceManager",
         "Unity.Addressables.Editor",
-        "Unity.TextMeshPro"
+        "Unity.TextMeshPro",
+        "Unity.Localization",
+        "Unity.Localization.Editor"
     ],
     "includePlatforms": [
         "Editor"

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityTemplate.Core;
+using UnityTemplate.Localisation;
 using UnityTemplate.Theming;
 
 namespace UnityTemplate.Achievements
@@ -18,9 +18,9 @@ namespace UnityTemplate.Achievements
         [SerializeField] private AchievementListItem listItemPrefab;
         private readonly Dictionary<AchievementInfo, AchievementListItem> rows = new();
         private readonly List<AchievementListItem> rowPool = new();
-        private readonly StringBuilder textBuilder = new();
         private SaveService saveService;
         private ThemeService theme;
+        private LocalisationService localisation;
 
         protected AchievementService Achievements { get; private set; }
 
@@ -32,32 +32,39 @@ namespace UnityTemplate.Achievements
             Achievements = ServiceLocator.Get<AchievementService>();
             saveService = ServiceLocator.Get<SaveService>();
             theme = ServiceLocator.Get<ThemeService>();
+            localisation = ServiceLocator.Get<LocalisationService>();
             BuildRows();
         }
 
-        /// <summary>Listens for unlocks, resets and theme changes, and redraws every row in case any happened while hidden.</summary>
+        /// <summary>Listens for unlocks, resets, theme and language changes, and redraws every row in case any happened while hidden.</summary>
         protected virtual void OnEnable()
         {
             Achievements.AchievementUnlocked += OnAchievementUnlocked;
             saveService.DataLoaded += Refresh;
             theme.Changed += Refresh;
+            localisation.Changed += Refresh;
             Refresh();
         }
 
-        /// <summary>Stops listening for unlocks, resets and theme changes.</summary>
+        /// <summary>Stops listening for unlocks, resets, theme and language changes.</summary>
         protected virtual void OnDisable()
         {
             Achievements.AchievementUnlocked -= OnAchievementUnlocked;
             saveService.DataLoaded -= Refresh;
             theme.Changed -= Refresh;
+            localisation.Changed -= Refresh;
         }
 
-        /// <summary>Re-shows every row's unlock state in the current theme and rewrites the totals, e.g. after RESET ALL.</summary>
+        /// <summary>Re-shows every row's texts in the selected language and its unlock state in the current theme, and rewrites the totals, e.g. after RESET ALL.</summary>
         private void Refresh()
         {
             foreach (var achievement in ListedAchievements)
             {
-                if (rows.TryGetValue(achievement, out var row)) row.SetUnlocked(achievement.IsUnlocked, RowColour(achievement.IsUnlocked));
+                if (rows.TryGetValue(achievement, out var row))
+                {
+                    row.WriteTexts(achievement);
+                    row.SetUnlocked(achievement.IsUnlocked, RowColour(achievement.IsUnlocked));
+                }
             }
             RefreshTotals();
         }
@@ -111,10 +118,8 @@ namespace UnityTemplate.Achievements
         private void RefreshTotals()
         {
             var achievements = ListedAchievements;
-            textBuilder.Clear().Append("Total Rewards: ").Append(AchievementService.GetTotalReward(achievements, true)).Append('/').Append(AchievementService.GetTotalReward(achievements, false));
-            rewardDisplay.SetText(textBuilder);
-            textBuilder.Clear().Append("Total Achievements: ").Append(AchievementService.GetCount(achievements, true)).Append('/').Append(AchievementService.GetCount(achievements, false));
-            amountOfUnlocksDisplay.SetText(textBuilder);
+            rewardDisplay.SetText(localisation.Get(TextKeys.TotalRewards, AchievementService.GetTotalReward(achievements, true), AchievementService.GetTotalReward(achievements, false)));
+            amountOfUnlocksDisplay.SetText(localisation.Get(TextKeys.TotalAchievements, AchievementService.GetCount(achievements, true), AchievementService.GetCount(achievements, false)));
         }
     }
 }

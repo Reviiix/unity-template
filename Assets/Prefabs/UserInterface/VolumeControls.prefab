@@ -184,7 +184,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0b6d41871a97417ba47587cb238b8cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Accessibility.ScreenReaderLabel
-  label: Mute
+  labelKey: Settings.Mute
+  label: 
 --- !u!1 &8073465724241433548
 GameObject:
   m_ObjectHideFlags: 0
@@ -609,7 +610,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0b6d41871a97417ba47587cb238b8cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Accessibility.ScreenReaderLabel
-  label: Volume
+  labelKey: Settings.Volume
+  label: 
 --- !u!1 &8073465725655142148
 GameObject:
   m_ObjectHideFlags: 0

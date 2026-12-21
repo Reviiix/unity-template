@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityTemplate.Accessibility;
 using UnityTemplate.Core;
+using UnityTemplate.Localisation;
 
 namespace UnityTemplate.Progression
 {
@@ -18,7 +19,6 @@ namespace UnityTemplate.Progression
         [SerializeField] private TMP_Text experienceText;
         private readonly Queue<ValueChange> queuedGains = new();
         private readonly StringBuilder textBuilder = new();
-        private readonly StringBuilder spokenBuilder = new();
         private ExperienceService experience;
         private AccessibilityService accessibility;
         private Sequence gainAnimation;
@@ -27,8 +27,7 @@ namespace UnityTemplate.Progression
         private SaveService saveService;
 
         /// <summary>What the screen reader says for the whole display, e.g. "Level 2, 150 of 300 experience".</summary>
-        public string SpokenLabel => spokenBuilder.Clear().Append("Level ").Append(shownLevel + 1).Append(", ").Append(experience.TotalExperience)
-            .Append(" of ").Append(experience.GetCumulativeExperience(shownLevel)).Append(" experience").ToString();
+        public string SpokenLabel => ServiceLocator.Get<LocalisationService>().Get(TextKeys.ExperienceSpoken, shownLevel + 1, experience.TotalExperience, experience.GetCumulativeExperience(shownLevel));
 
         /// <summary>Shows the current level and experience and follows gains and resets.</summary>
         private void OnEnable()

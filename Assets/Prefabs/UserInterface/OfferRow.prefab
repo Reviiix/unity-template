@@ -152,6 +152,7 @@ GameObject:
   - component: {fileID: 6468999926481299779}
   - component: {fileID: 6955751422329025606}
   - component: {fileID: 3239463161840037497}
+  - component: {fileID: 8902090623734877922}
   m_Layer: 0
   m_Name: TXT_Title
   m_TagString: Untagged
@@ -206,7 +207,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: OFFER
+  m_text: TITLE ERROR
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 83e0929e2ed5e46ce9a037d94a0e77cf, type: 2}
   m_sharedMaterial: {fileID: -5718762363430546402, guid: 83e0929e2ed5e46ce9a037d94a0e77cf,
@@ -304,6 +305,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 904b909f591354dd9aa31c3c00e7ec54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Accessibility.AccessibleText
+--- !u!114 &8902090623734877922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4583796915879876655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bae86eff8674ae9a1115d5708e1a55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Localisation.LanguageFont
 --- !u!1 &5104307796903122101
 GameObject:
   m_ObjectHideFlags: 0
@@ -402,6 +415,7 @@ GameObject:
   - component: {fileID: 3975208526283282136}
   - component: {fileID: 9220799059969516762}
   - component: {fileID: 4885928293134835090}
+  - component: {fileID: 4860596233399726390}
   m_Layer: 0
   m_Name: TXT_Description
   m_TagString: Untagged
@@ -456,7 +470,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: What the offer gives
+  m_text: DESCRIPTION ERROR
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b35171423ae2f41b2b0ba968abb222a0, type: 2}
   m_sharedMaterial: {fileID: 6159952374663754175, guid: b35171423ae2f41b2b0ba968abb222a0,
@@ -554,6 +568,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 904b909f591354dd9aa31c3c00e7ec54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Accessibility.AccessibleText
+--- !u!114 &4860596233399726390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5652571878283497824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bae86eff8674ae9a1115d5708e1a55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Localisation.LanguageFont
 --- !u!1001 &8986735479403344971
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -580,7 +606,7 @@ PrefabInstance:
     - target: {fileID: 7176025872440132158, guid: e66cf840ec73a4015ba88b8723518e1e,
         type: 3}
       propertyPath: m_text
-      value: CLAIM
+      value: LABEL ERROR
       objectReference: {fileID: 0}
     - target: {fileID: 7176025872440132158, guid: e66cf840ec73a4015ba88b8723518e1e,
         type: 3}

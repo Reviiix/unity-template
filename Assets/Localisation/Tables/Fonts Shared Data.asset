@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Fonts Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Fonts
+  m_TableCollectionNameGuidString: fd5b016f0a4734e31aaf7166957e05b9
+  m_Entries:
+  - m_Id: 1286594560
+    m_Key: Regular
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286594561
+    m_Key: SemiBold
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items:
+    - rid: 6253723559551827968
+  m_KeyGenerator:
+    rid: 6253723559545798684
+  references:
+    version: 2
+    RefIds:
+    - rid: 6253723559545798684
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables,
+        asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1797858063208
+    - rid: 6253723559551827968
+      type: {class: AssetTypeMetadata, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries:
+        - m_KeyId: 1286594560
+          m_TableCodes:
+          - de
+          - en
+          - es
+          - fr
+          - it
+          - pt-BR
+          - ru
+          - ja
+          - zh-Hans
+          - ko
+        - m_KeyId: 1286594561
+          m_TableCodes:
+          - de
+          - en
+          - es
+          - fr
+          - it
+          - pt-BR
+          - ru
+          - ja
+          - zh-Hans
+          - ko
+        m_TypeString: TMPro.TMP_FontAsset, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
