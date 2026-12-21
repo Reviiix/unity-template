@@ -1,0 +1,765 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Game_pt-BR
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: pt-BR
+  m_SharedData: {fileID: 11400000, guid: b629643c2d065485eb5bf2dfeff46693, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 6253723559545798864
+  m_TableData:
+  - m_Id: 804249600
+    m_Localized: LOJA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 837804032
+    m_Localized: "CONFIGURA\xC7\xD5ES"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998336
+    m_Localized: "ESTAT\xCDSTICAS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998337
+    m_Localized: ACESSIBILIDADE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998338
+    m_Localized: RESGATAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998339
+    m_Localized: "CR\xC9DITOS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998340
+    m_Localized: "CR\xC9DITOS PREMIUM"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998341
+    m_Localized: CARREGANDO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998342
+    m_Localized: SIM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998343
+    m_Localized: "N\xC3O"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998344
+    m_Localized: "\u2039  VOLTAR"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998345
+    m_Localized: Fechar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998346
+    m_Localized: "COME\xC7AR"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998347
+    m_Localized: CONTINUAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998348
+    m_Localized: FASES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998349
+    m_Localized: SOM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998350
+    m_Localized: Volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998351
+    m_Localized: Silenciar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998352
+    m_Localized: MODO ESCURO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998353
+    m_Localized: EFEITOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998354
+    m_Localized: COMPARTILHAR DADOS DE USO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998355
+    m_Localized: REDEFINIR TUDO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998356
+    m_Localized: SIGA-NOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998357
+    m_Localized: IDIOMA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998358
+    m_Localized: TAMANHO DO TEXTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998359
+    m_Localized: TEXTO EM NEGRITO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998360
+    m_Localized: ALTO CONTRASTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998361
+    m_Localized: REDUZIR MOVIMENTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998362
+    m_Localized: "SELE\xC7\xC3O DE FASE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998363
+    m_Localized: JOGAR {0}
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 846192640
+    m_Localized: "\u2039  ANT."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192641
+    m_Localized: "PR\xD3X.  \u203A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192642
+    m_Localized: "\xC1REA {0}"
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 846192643
+    m_Localized: Fase {0}, {1} de {2} estrelas
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 846192644
+    m_Localized: Colinas Verdes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192645
+    m_Localized: Cavernas de Cristal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192646
+    m_Localized: DESEMPENHO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192647
+    m_Localized: CONQUISTAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192648
+    m_Localized: PLACARES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192649
+    m_Localized: PERMANENTES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192650
+    m_Localized: SEMANAIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192651
+    m_Localized: Os placares chegam em breve.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192652
+    m_Localized: "N\xE3o h\xE1 conquistas no momento. Volte mais tarde."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192653
+    m_Localized: 'TEMPO DE JOGO: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 846192654
+    m_Localized: 'VEZES ABERTO: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 846192655
+    m_Localized: "SESS\xC3O MAIS LONGA: {0}"
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 850386944
+    m_Localized: 'Recompensas totais: {0}/{1}'
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 850386945
+    m_Localized: 'Conquistas totais: {0}/{1}'
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 850386946
+    m_Localized: "N\xEDvel {0}, {1} de {2} de experi\xEAncia"
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 850386947
+    m_Localized: "CR\xC9DITOS DI\xC1RIOS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386948
+    m_Localized: "CR\xC9DITOS GR\xC1TIS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386949
+    m_Localized: "ASSISTIR A UM AN\xDANCIO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386950
+    m_Localized: "REMOVER AN\xDANCIOS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386951
+    m_Localized: "Chega de an\xFAncios, para sempre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386952
+    m_Localized: RESTAURAR COMPRAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386953
+    m_Localized: "J\xE1 comprou Remover an\xFAncios? Recupere"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386954
+    m_Localized: RESTAURAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386955
+    m_Localized: ASSISTIR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386956
+    m_Localized: COMPRAR {0}
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 850386957
+    m_Localized: "+{0} cr\xE9ditos por assistir a um an\xFAncio curto"
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 850386958
+    m_Localized: "+{0} cr\xE9ditos uma vez por dia"
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 850386959
+    m_Localized: "+{0} cr\xE9ditos a cada hora"
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 850386960
+    m_Localized: "+{0} cr\xE9ditos a cada {1} horas"
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 850386961
+    m_Localized: Compras restauradas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386962
+    m_Localized: "N\xE3o foi poss\xEDvel restaurar as compras. Verifique sua conex\xE3o
+      e tente novamente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386963
+    m_Localized: TEM CERTEZA?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386964
+    m_Localized: Isso apaga todo o seu progresso e reinicia o jogo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386965
+    m_Localized: COMPARTILHAR DADOS DE USO?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386966
+    m_Localized: "Ajude a melhorar o jogo compartilhando dados an\xF4nimos sobre
+      como voc\xEA joga e permita que nossos parceiros de an\xFAncios usem seus dados
+      para mostrar an\xFAncios personalizados. Voc\xEA pode mudar isso em Configura\xE7\xF5es."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386967
+    m_Localized: "N\xC3O, OBRIGADO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386968
+    m_Localized: BOAS-VINDAS A {0}
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 850386969
+    m_Localized: "Aqui est\xE1 um presente para voc\xEA come\xE7ar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386970
+    m_Localized: "ANIVERS\xC1RIO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386971
+    m_Localized: "\xC9 o nosso {0}\xBA anivers\xE1rio! Obrigado por continuar jogando
+      e apoiando o nosso jogo. Aqui est\xE3o {2} cr\xE9ditos e {3} cr\xE9ditos premium
+      como agradecimento!"
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 850386972
+    m_Localized: "B\xD4NUS DI\xC1RIO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386973
+    m_Localized: GIRAR ROLETA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386974
+    m_Localized: "PR\xCAMIO DA ROLETA: {0}"
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 850386975
+    m_Localized: "B\xD4NUS DE SEQU\xCANCIA: {0}"
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 850386976
+    m_Localized: "Pr\xEAmio da roleta: {0}"
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 850386977
+    m_Localized: "Roleta de pr\xEAmios"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386978
+    m_Localized: Abrindo o link em uma nova aba. A maioria dos navegadores bloqueia
+      pop-ups; se nada abrir, permita pop-ups para este site.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386979
+    m_Localized: PAUSADO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386980
+    m_Localized: Pausar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386981
+    m_Localized: "TRAPA\xC7AS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386982
+    m_Localized: "ADICIONAR EXPERI\xCANCIA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386983
+    m_Localized: ADICIONAR PONTOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386984
+    m_Localized: "ADICIONAR CR\xC9DITOS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386985
+    m_Localized: "ADICIONAR CR\xC9DITOS PREMIUM"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386986
+    m_Localized: DESBLOQUEAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386987
+    m_Localized: REDEFINIR JOGADOR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386988
+    m_Localized: Quantidade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386989
+    m_Localized: 'Semanal: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 850386990
+    m_Localized: "As conquistas est\xE3o desativadas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386991
+    m_Localized: Tudo desbloqueado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386992
+    m_Localized: "Fa\xE7a {0} pontos em uma fase."
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 850386993
+    m_Localized: Jogue por {0} minutos nesta semana.
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 850386994
+    m_Localized: Jogue por {0} minutos seguidos.
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 850386995
+    m_Localized: "Ganhe {0} de experi\xEAncia nesta semana."
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 850386996
+    m_Localized: Conclua {0} fases nesta semana.
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798864
+  - m_Id: 850386997
+    m_Localized: Pontuador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386998
+    m_Localized: Artilheiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386999
+    m_Localized: Frequentador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387000
+    m_Localized: Dedicado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387001
+    m_Localized: Concentrado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387002
+    m_Localized: Aprendiz veloz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387003
+    m_Localized: Erudito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387004
+    m_Localized: Explorador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387005
+    m_Localized: Aventureiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387006
+    m_Localized: Uma hora seguida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387007
+    m_Localized: Jogue por uma hora seguida.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387008
+    m_Localized: Jogue 1 hora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387009
+    m_Localized: Jogue 1 hora no total.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387010
+    m_Localized: Jogue 5 horas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387011
+    m_Localized: Jogue 5 horas no total.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387012
+    m_Localized: Jogue 10 horas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387013
+    m_Localized: Jogue 10 horas no total.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387014
+    m_Localized: Jogue 25 horas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387015
+    m_Localized: Jogue 25 horas no total.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387016
+    m_Localized: Jogue 50 horas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387017
+    m_Localized: Jogue 50 horas no total.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581248
+    m_Localized: Jogue 100 horas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581249
+    m_Localized: Jogue 100 horas no total.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581250
+    m_Localized: Abra o jogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581251
+    m_Localized: Jogue sua primeira partida.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581252
+    m_Localized: Abra o jogo 5 vezes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581253
+    m_Localized: Abra o jogo 5 vezes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581254
+    m_Localized: Abra o jogo 10 vezes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581255
+    m_Localized: Abra o jogo 10 vezes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581256
+    m_Localized: Abra o jogo 25 vezes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581257
+    m_Localized: Abra o jogo 25 vezes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581258
+    m_Localized: Abra o jogo 50 vezes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581259
+    m_Localized: Abra o jogo 50 vezes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581260
+    m_Localized: Abra o jogo 100 vezes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581261
+    m_Localized: Abra o jogo 100 vezes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581262
+    m_Localized: "Alcance o n\xEDvel 2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581263
+    m_Localized: "Alcance o n\xEDvel 2."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581264
+    m_Localized: "Alcance o n\xEDvel 5"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581265
+    m_Localized: "Alcance o n\xEDvel 5."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581266
+    m_Localized: "Alcance o n\xEDvel 10"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581267
+    m_Localized: "Alcance o n\xEDvel 10."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581268
+    m_Localized: "Alcance o n\xEDvel 25"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581269
+    m_Localized: "Alcance o n\xEDvel 25."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581270
+    m_Localized: "Alcance o n\xEDvel 50"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581271
+    m_Localized: "Alcance o n\xEDvel 50."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581272
+    m_Localized: "Alcance o n\xEDvel 100"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581273
+    m_Localized: "Alcance o n\xEDvel 100."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581274
+    m_Localized: "100 cr\xE9ditos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581275
+    m_Localized: "Consiga 100 cr\xE9ditos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581276
+    m_Localized: "250 cr\xE9ditos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581277
+    m_Localized: "Consiga 250 cr\xE9ditos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581278
+    m_Localized: "500 cr\xE9ditos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581279
+    m_Localized: "Consiga 500 cr\xE9ditos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581280
+    m_Localized: "1.000 cr\xE9ditos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581281
+    m_Localized: "Consiga 1.000 cr\xE9ditos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581282
+    m_Localized: "10.000 cr\xE9ditos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581283
+    m_Localized: "Consiga 10.000 cr\xE9ditos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581284
+    m_Localized: "100.000 cr\xE9ditos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581285
+    m_Localized: "Consiga 100.000 cr\xE9ditos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581286
+    m_Localized: "100 cr\xE9ditos premium"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581287
+    m_Localized: "Consiga 100 cr\xE9ditos premium."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581288
+    m_Localized: "250 cr\xE9ditos premium"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581289
+    m_Localized: "Consiga 250 cr\xE9ditos premium."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581290
+    m_Localized: "500 cr\xE9ditos premium"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581291
+    m_Localized: "Consiga 500 cr\xE9ditos premium."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581292
+    m_Localized: "1.000 cr\xE9ditos premium"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581293
+    m_Localized: "Consiga 1.000 cr\xE9ditos premium."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581294
+    m_Localized: "10.000 cr\xE9ditos premium"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581295
+    m_Localized: "Consiga 10.000 cr\xE9ditos premium."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581296
+    m_Localized: "100.000 cr\xE9ditos premium"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581297
+    m_Localized: "Consiga 100.000 cr\xE9ditos premium."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 6253723559545798864
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 841998363
+        - id: 846192642
+        - id: 846192643
+        - id: 846192653
+        - id: 846192654
+        - id: 846192655
+        - id: 850386944
+        - id: 850386945
+        - id: 850386946
+        - id: 850386956
+        - id: 850386957
+        - id: 850386958
+        - id: 850386959
+        - id: 850386960
+        - id: 850386968
+        - id: 850386971
+        - id: 850386974
+        - id: 850386975
+        - id: 850386976
+        - id: 850386989
+        - id: 850386992
+        - id: 850386993
+        - id: 850386994
+        - id: 850386995
+        - id: 850386996

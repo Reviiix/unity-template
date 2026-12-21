@@ -1,0 +1,763 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Game_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: b629643c2d065485eb5bf2dfeff46693, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 6253723559545798861
+  m_TableData:
+  - m_Id: 804249600
+    m_Localized: STORE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 837804032
+    m_Localized: SETTINGS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998336
+    m_Localized: STATISTICS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998337
+    m_Localized: ACCESSIBILITY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998338
+    m_Localized: CLAIM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998339
+    m_Localized: CREDITS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998340
+    m_Localized: PREMIUM CREDITS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998341
+    m_Localized: LOADING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998342
+    m_Localized: YES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998343
+    m_Localized: NO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998344
+    m_Localized: "\u2039  BACK"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998345
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998346
+    m_Localized: START
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998347
+    m_Localized: CONTINUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998348
+    m_Localized: STAGES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998349
+    m_Localized: SOUND
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998350
+    m_Localized: Volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998351
+    m_Localized: Mute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998352
+    m_Localized: DARK MODE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998353
+    m_Localized: EFFECTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998354
+    m_Localized: SHARE USAGE DATA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998355
+    m_Localized: RESET ALL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998356
+    m_Localized: FOLLOW US
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998357
+    m_Localized: LANGUAGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998358
+    m_Localized: TEXT SIZE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998359
+    m_Localized: BOLD TEXT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998360
+    m_Localized: HIGH CONTRAST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998361
+    m_Localized: REDUCE MOTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998362
+    m_Localized: STAGE SELECTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841998363
+    m_Localized: PLAY {0}
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 846192640
+    m_Localized: "\u2039  PREV"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192641
+    m_Localized: "NEXT  \u203A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192642
+    m_Localized: AREA {0}
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 846192643
+    m_Localized: Stage {0}, {1} of {2} stars
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 846192644
+    m_Localized: Green Hills
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192645
+    m_Localized: Crystal Caves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192646
+    m_Localized: PERFORMANCE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192647
+    m_Localized: ACHIEVEMENTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192648
+    m_Localized: LEADERBOARDS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192649
+    m_Localized: PERMANENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192650
+    m_Localized: WEEKLY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192651
+    m_Localized: Leaderboards are coming soon.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192652
+    m_Localized: No achievements are set right now. Check back later.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846192653
+    m_Localized: 'TIME PLAYED: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 846192654
+    m_Localized: 'TIMES OPENED: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 846192655
+    m_Localized: 'LONGEST SESSION: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 850386944
+    m_Localized: 'Total Rewards: {0}/{1}'
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 850386945
+    m_Localized: 'Total Achievements: {0}/{1}'
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 850386946
+    m_Localized: Level {0}, {1} of {2} experience
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 850386947
+    m_Localized: DAILY CREDITS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386948
+    m_Localized: FREE CREDITS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386949
+    m_Localized: WATCH AN AD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386950
+    m_Localized: REMOVE ADS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386951
+    m_Localized: No more ads, for good
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386952
+    m_Localized: RESTORE PURCHASES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386953
+    m_Localized: Bought Remove Ads before? Get it back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386954
+    m_Localized: RESTORE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386955
+    m_Localized: WATCH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386956
+    m_Localized: BUY {0}
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 850386957
+    m_Localized: +{0} credits for watching a short ad
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 850386958
+    m_Localized: +{0} credits once a day
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 850386959
+    m_Localized: +{0} credits every hour
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 850386960
+    m_Localized: +{0} credits every {1} hours
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 850386961
+    m_Localized: Purchases restored.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386962
+    m_Localized: Purchases could not be restored. Check your connection and try again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386963
+    m_Localized: ARE YOU SURE?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386964
+    m_Localized: This deletes all of your progress and restarts the game.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386965
+    m_Localized: SHARE USAGE DATA?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386966
+    m_Localized: Help improve the game by sharing anonymous data about how you play,
+      and let our ad partners use your data to show you personalised ads. You can
+      change this in Settings.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386967
+    m_Localized: NO THANKS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386968
+    m_Localized: WELCOME TO {0}
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 850386969
+    m_Localized: Here's a gift to get you started.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386970
+    m_Localized: ANNIVERSARY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386971
+    m_Localized: It's our {0}{1} anniversary! Thanks for continuing to play and support
+      our game. Here are {2} credits and {3} premium credits as a thank you!
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 850386972
+    m_Localized: DAILY BONUS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386973
+    m_Localized: SPIN WHEEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386974
+    m_Localized: 'WHEEL WIN: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 850386975
+    m_Localized: 'CONSECUTIVE BONUS: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 850386976
+    m_Localized: 'Wheel win: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 850386977
+    m_Localized: Prize wheel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386978
+    m_Localized: Opening the link in a new tab. Most browsers block pop-ups, so if
+      nothing opens, allow pop-ups for this site.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386979
+    m_Localized: PAUSED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386980
+    m_Localized: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386981
+    m_Localized: CHEATS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386982
+    m_Localized: ADD EXPERIENCE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386983
+    m_Localized: ADD SCORE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386984
+    m_Localized: ADD CREDIT(S)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386985
+    m_Localized: ADD PREMIUM CREDIT(S)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386986
+    m_Localized: UNLOCK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386987
+    m_Localized: RESET PLAYER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386988
+    m_Localized: Amount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386989
+    m_Localized: 'Weekly: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 850386990
+    m_Localized: Achievements are off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386991
+    m_Localized: All unlocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386992
+    m_Localized: Score {0} in one stage.
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 850386993
+    m_Localized: Play for {0} minutes this week.
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 850386994
+    m_Localized: Play for {0} minutes in one sitting.
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 850386995
+    m_Localized: Gain {0} experience this week.
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 850386996
+    m_Localized: Complete {0} stages this week.
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798861
+  - m_Id: 850386997
+    m_Localized: High Scorer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386998
+    m_Localized: Top Scorer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850386999
+    m_Localized: Regular
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387000
+    m_Localized: Dedicated
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387001
+    m_Localized: In The Zone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387002
+    m_Localized: Quick Learner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387003
+    m_Localized: Scholar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387004
+    m_Localized: Explorer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387005
+    m_Localized: Adventurer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387006
+    m_Localized: Play For One Hour Consecutively
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387007
+    m_Localized: Play for one hour in one sitting.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387008
+    m_Localized: Play For One Hour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387009
+    m_Localized: Play for one hour total.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387010
+    m_Localized: Play For Five Hours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387011
+    m_Localized: Play for five hours total.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387012
+    m_Localized: Play For Ten Hours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387013
+    m_Localized: Play for ten hours total.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387014
+    m_Localized: Play For Twenty Five Hours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387015
+    m_Localized: Play for twenty five hours total.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387016
+    m_Localized: Play For Fifty Hours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850387017
+    m_Localized: Play for fifty hours total.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581248
+    m_Localized: Play For One Hundred Hours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581249
+    m_Localized: Play for one hundred hours total.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581250
+    m_Localized: Open The App Once
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581251
+    m_Localized: Play your first game.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581252
+    m_Localized: Open The App Five Times
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581253
+    m_Localized: Open the game five times.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581254
+    m_Localized: Open The App Ten Times
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581255
+    m_Localized: Open the game ten times.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581256
+    m_Localized: Open The App Twenty Five Times
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581257
+    m_Localized: Open the game twenty five times.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581258
+    m_Localized: Open The App Fifty Times
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581259
+    m_Localized: Open the game fifty times.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581260
+    m_Localized: Open The App One Hundred Times
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581261
+    m_Localized: Open the game one hundred times.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581262
+    m_Localized: Reach Level Two
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581263
+    m_Localized: Reach level two.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581264
+    m_Localized: Reach Level Five
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581265
+    m_Localized: Reach level five.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581266
+    m_Localized: Reach Level Ten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581267
+    m_Localized: Reach level ten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581268
+    m_Localized: Reach Level Twenty Five
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581269
+    m_Localized: Reach level twenty five.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581270
+    m_Localized: Reach Level Fifty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581271
+    m_Localized: Reach level fifty.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581272
+    m_Localized: Reach Level One Hundred
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581273
+    m_Localized: Reach level one hundred.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581274
+    m_Localized: One Hundred Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581275
+    m_Localized: Acquire one hundred credits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581276
+    m_Localized: Two Hundred And Fifty Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581277
+    m_Localized: Acquire two hundred and fifty credits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581278
+    m_Localized: Five Hundred Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581279
+    m_Localized: Acquire five hundred credits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581280
+    m_Localized: One Thousand Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581281
+    m_Localized: Acquire one thousand credits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581282
+    m_Localized: Ten Thousand Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581283
+    m_Localized: Acquire ten thousand credits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581284
+    m_Localized: One Hundred Thousand Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581285
+    m_Localized: Acquire one hundred thousand credits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581286
+    m_Localized: One Hundred Premium Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581287
+    m_Localized: Acquire one hundred premium credits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581288
+    m_Localized: Two Hundred And Fifty Premium Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581289
+    m_Localized: Acquire two hundred and fifty premium credits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581290
+    m_Localized: Five Hundred Premium Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581291
+    m_Localized: Acquire five hundred premium credits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581292
+    m_Localized: One Thousand Premium Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581293
+    m_Localized: Acquire one thousand premium credits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581294
+    m_Localized: Ten Thousand Premium Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581295
+    m_Localized: Acquire ten thousand premium credits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581296
+    m_Localized: One Hundred Thousand Premium Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854581297
+    m_Localized: Acquire one hundred thousand premium credits.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 6253723559545798861
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 841998363
+        - id: 846192642
+        - id: 846192643
+        - id: 846192653
+        - id: 846192654
+        - id: 846192655
+        - id: 850386944
+        - id: 850386945
+        - id: 850386946
+        - id: 850386956
+        - id: 850386957
+        - id: 850386958
+        - id: 850386959
+        - id: 850386960
+        - id: 850386968
+        - id: 850386971
+        - id: 850386974
+        - id: 850386975
+        - id: 850386976
+        - id: 850386989
+        - id: 850386992
+        - id: 850386993
+        - id: 850386994
+        - id: 850386995
+        - id: 850386996
