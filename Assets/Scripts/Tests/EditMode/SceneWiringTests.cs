@@ -6,10 +6,12 @@ using UnityEditor;
 using UnityEditor.AddressableAssets;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Localization.Components;
 using UnityEngine.SceneManagement;
 using UnityTemplate.Accessibility;
 using UnityTemplate.Achievements;
 using UnityTemplate.Core;
+using UnityTemplate.Localisation;
 using UnityTemplate.Theming;
 using UnityTemplate.UserInterface;
 
@@ -110,7 +112,7 @@ namespace UnityTemplate.Tests
             }
         }
 
-        /// <summary>Checks that the confirmation and accessibility popups and the three Addressable popups are variants of PopUp.prefab.</summary>
+        /// <summary>Checks that the confirmation, accessibility and language popups and the three Addressable popups are variants of PopUp.prefab.</summary>
         [Test]
         public void EveryPopUpIsAVariantOfThePopUpBase()
         {
@@ -118,14 +120,17 @@ namespace UnityTemplate.Tests
             var confirmation = userInterface.FindProperty("confirmationScreen").objectReferenceValue as PopUpWindow;
             Assert.IsNotNull(confirmation, "UserInterfaceManager.confirmationScreen is not assigned.");
             AssertIsSceneInstanceOfVariant(confirmation, PopUpBasePath);
-            var accessibility = userInterface.FindProperty("accessibilityPopUp").objectReferenceValue as PopUpWindow;
-            Assert.IsNotNull(accessibility, "UserInterfaceManager.accessibilityPopUp is not assigned.");
-            AssertIsSceneInstanceOfVariant(accessibility, PopUpBasePath);
-            var property = new SerializedObject(accessibility).GetIterator();
-            while (property.NextVisible(true))
+            foreach (var field in new[] { "accessibilityPopUp", "languagePopUp" })
             {
-                if (property.propertyType != SerializedPropertyType.ObjectReference || property.name == "m_Script") continue;
-                Assert.IsNotNull(property.objectReferenceValue, $"{accessibility.name}.{property.propertyPath} is not assigned.");
+                var popUp = userInterface.FindProperty(field).objectReferenceValue as PopUpWindow;
+                Assert.IsNotNull(popUp, $"UserInterfaceManager.{field} is not assigned.");
+                AssertIsSceneInstanceOfVariant(popUp, PopUpBasePath);
+                var property = new SerializedObject(popUp).GetIterator();
+                while (property.NextVisible(true))
+                {
+                    if (property.propertyType != SerializedPropertyType.ObjectReference || property.name == "m_Script") continue;
+                    Assert.IsNotNull(property.objectReferenceValue, $"{popUp.name}.{property.propertyPath} is not assigned.");
+                }
             }
             foreach (var field in new[] { "firstOpenPopUp", "dailyLogInPopUp", "anniversaryPopUp" })
             {
@@ -204,6 +209,31 @@ namespace UnityTemplate.Tests
             Assert.IsEmpty(offenders, "These texts have no AccessibleText: " + string.Join(", ", offenders));
         }
 
+        /// <summary>Checks that every text in the user interface prefabs and the boot scene carries LanguageFont, so it is drawn in the selected language's font.</summary>
+        [Test]
+        public void EveryUserInterfaceTextFollowsTheLanguageFont()
+        {
+            var offenders = new List<string>();
+            foreach (var root in UserInterfaceRoots())
+            {
+                offenders.AddRange(root.GetComponentsInChildren<TMP_Text>(true).Where(text => text.GetComponents<LanguageFont>().Length != 1).Select(text => root.name + "/" + text.name));
+            }
+            Assert.IsEmpty(offenders, "These texts need exactly one LanguageFont: " + string.Join(", ", offenders));
+        }
+
+        /// <summary>Checks that every text with words in the user interface prefabs (apart from the bare kit pieces) and the boot scene is translated: a LocalizeStringEvent writes it from the Game table, or its placeholder contains ERROR because code fills it in from the table.</summary>
+        [Test]
+        public void EveryUserInterfaceTextIsTranslated()
+        {
+            var prefabs = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Prefabs/UserInterface" }).Select(AssetDatabase.GUIDToAssetPath).Where(path => !path.Contains("/Kit/")).Select(AssetDatabase.LoadAssetAtPath<GameObject>);
+            var offenders = new List<string>();
+            foreach (var root in prefabs.Concat(scene.GetRootGameObjects()))
+            {
+                offenders.AddRange(root.GetComponentsInChildren<TMP_Text>(true).Where(text => !IsTranslated(text)).Select(text => root.name + "/" + text.name + " (\"" + text.text + "\")"));
+            }
+            Assert.IsEmpty(offenders, "These texts are in English only. Give each a LocalizeStringEvent with a Game table key, or, if code writes it, an ERROR placeholder (README, Languages): " + string.Join(", ", offenders));
+        }
+
         /// <summary>Checks that every control in the user interface prefabs (apart from the bare kit pieces) and under the scene's UserInterface root has something for the screen reader to say.</summary>
         [Test]
         public void EveryControlHasASpokenLabel()
@@ -269,6 +299,28 @@ namespace UnityTemplate.Tests
                 }
             }
             Assert.IsEmpty(offenders, string.Join("\n", offenders));
+        }
+
+        /// <summary>Returns whether a text is written from the Game table: it has no words, its placeholder says code fills it in, or a LocalizeStringEvent with a Game key writes it.</summary>
+        private static bool IsTranslated(TMP_Text text)
+        {
+            if (!text.text.Any(char.IsLetter) || text.text.IndexOf("ERROR", System.StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                return true;
+            }
+            var localized = text.GetComponent<LocalizeStringEvent>();
+            if (localized == null || localized.StringReference.IsEmpty || localized.StringReference.TableReference.TableCollectionName != LocalisationService.StringTableName)
+            {
+                return false;
+            }
+            var events = localized.OnUpdateString;
+            return Enumerable.Range(0, events.GetPersistentEventCount()).Any(index => events.GetPersistentTarget(index) == text && events.GetPersistentMethodName(index) == "set_text");
+        }
+
+        /// <summary>Returns the user interface prefabs and the boot scene's root objects.</summary>
+        private IEnumerable<GameObject> UserInterfaceRoots()
+        {
+            return AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Prefabs/UserInterface" }).Select(guid => AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(guid))).Concat(scene.GetRootGameObjects());
         }
 
         private T FindInScene<T>() where T : Component

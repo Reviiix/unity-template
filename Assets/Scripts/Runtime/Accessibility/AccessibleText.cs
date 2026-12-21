@@ -1,11 +1,12 @@
 using TMPro;
 using UnityEngine;
 using UnityTemplate.Core;
+using UnityTemplate.Localisation;
 
 namespace UnityTemplate.Accessibility
 {
     /// <summary>Applies the player's text size and bold text to one text: it grows up to the chosen scale where its box has room and never shrinks below its designed size. Every user interface text carries one.</summary>
-    [RequireComponent(typeof(TMP_Text))]
+    [RequireComponent(typeof(TMP_Text), typeof(LanguageFont))]
     public class AccessibleText : MonoBehaviour
     {
         private TMP_Text text;

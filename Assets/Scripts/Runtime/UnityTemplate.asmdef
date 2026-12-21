@@ -11,7 +11,8 @@
         "Unity.Services.RemoteConfig",
         "Unity.LevelPlay",
         "Unity.Purchasing",
-        "Google.Play.Games"
+        "Google.Play.Games",
+        "Unity.Localization"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

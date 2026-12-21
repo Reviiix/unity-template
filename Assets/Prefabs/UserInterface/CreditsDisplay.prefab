@@ -212,6 +212,7 @@ GameObject:
   - component: {fileID: 1414337699228051510}
   - component: {fileID: 2196150973943694521}
   - component: {fileID: 5355340723148783320}
+  - component: {fileID: 786096745445776478}
   m_Layer: 0
   m_Name: TXT_CreditsDisplay
   m_TagString: Untagged
@@ -364,6 +365,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 904b909f591354dd9aa31c3c00e7ec54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Accessibility.AccessibleText
+--- !u!114 &786096745445776478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1414337699228051496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bae86eff8674ae9a1115d5708e1a55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Localisation.LanguageFont
 --- !u!1 &1414337699612777808
 GameObject:
   m_ObjectHideFlags: 0
@@ -377,6 +390,7 @@ GameObject:
   - component: {fileID: 1414337699612777822}
   - component: {fileID: 3417274688077213537}
   - component: {fileID: 8410781300363487248}
+  - component: {fileID: 1030056249506699339}
   m_Layer: 0
   m_Name: TXT_PremiumCreditsDisplay
   m_TagString: Untagged
@@ -529,6 +543,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 904b909f591354dd9aa31c3c00e7ec54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Accessibility.AccessibleText
+--- !u!114 &1030056249506699339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1414337699612777808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bae86eff8674ae9a1115d5708e1a55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Localisation.LanguageFont
 --- !u!1 &1414337699710991337
 GameObject:
   m_ObjectHideFlags: 0

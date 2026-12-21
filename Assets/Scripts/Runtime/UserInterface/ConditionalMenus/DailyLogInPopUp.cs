@@ -7,6 +7,7 @@ using UnityTemplate.Accessibility;
 using UnityTemplate.Core;
 using UnityTemplate.Economy;
 using UnityTemplate.Engagement;
+using UnityTemplate.Localisation;
 
 namespace UnityTemplate.UserInterface.ConditionalMenus
 {
@@ -14,8 +15,6 @@ namespace UnityTemplate.UserInterface.ConditionalMenus
     public class DailyLogInPopUp : PopUpWindow
     {
         private const float RollUpSeconds = 101 / 30f;
-        private const string WheelWinFormat = "WHEEL WIN: {0:0}";
-        private const string ClaimText = "CLAIM";
         [SerializeField] private SpinningWheel bonusWheel;
         [SerializeField] private Button proceedButton;
         [SerializeField] private TMP_Text buttonText;
@@ -23,6 +22,7 @@ namespace UnityTemplate.UserInterface.ConditionalMenus
         [SerializeField] private TMP_Text wheelWinDisplay;
         private EngagementService engagement;
         private CreditsService credits;
+        private LocalisationService localisation;
         private Tween rollUp;
         private int wheelWinnings;
         private bool hasSpun;
@@ -35,8 +35,10 @@ namespace UnityTemplate.UserInterface.ConditionalMenus
             credits = ServiceLocator.Get<CreditsService>();
             bonusWheel.SpinEnded += OnWheelSpinEnded;
             proceedButton.onClick.AddListener(OnProceedPressed);
-            consecutiveOpensDisplay.SetText("CONSECUTIVE BONUS: {0:0}", engagement.GetDailyBonusCredits(DateTime.Now));
-            wheelWinDisplay.SetText(WheelWinFormat, 0);
+            localisation = ServiceLocator.Get<LocalisationService>();
+            buttonText.text = localisation.Get(TextKeys.SpinWheel);
+            consecutiveOpensDisplay.SetText(localisation.Get(TextKeys.ConsecutiveBonus, engagement.GetDailyBonusCredits(DateTime.Now)));
+            wheelWinDisplay.SetText(localisation.Get(TextKeys.WheelWin, 0));
         }
 
         /// <summary>Stops the roll-up before the popup is destroyed.</summary>
@@ -66,7 +68,7 @@ namespace UnityTemplate.UserInterface.ConditionalMenus
             hasSpun = true;
             closeButton.gameObject.SetActive(false);
             proceedButton.interactable = false;
-            buttonText.text = ClaimText;
+            buttonText.text = localisation.Get(TextKeys.Claim);
 
             var segment = engagement.PendingWheelSegment;
             if (segment == EngagementService.NoPendingWheelSegment)
@@ -81,7 +83,7 @@ namespace UnityTemplate.UserInterface.ConditionalMenus
         private void OnWheelSpinEnded(int segmentValue)
         {
             wheelWinnings = segmentValue;
-            ServiceLocator.Get<ScreenReaderService>().Announce("Wheel win: " + segmentValue);
+            ServiceLocator.Get<ScreenReaderService>().Announce(localisation.Get(TextKeys.WheelWinSpoken, segmentValue));
             RollUpWheelWin(0, segmentValue, () => proceedButton.interactable = true);
         }
 
@@ -114,7 +116,7 @@ namespace UnityTemplate.UserInterface.ConditionalMenus
             rollUp = DOTween.To(() => shown, value =>
                 {
                     shown = value;
-                    wheelWinDisplay.SetText(WheelWinFormat, shown);
+                    wheelWinDisplay.SetText(localisation.Get(TextKeys.WheelWin, Mathf.RoundToInt(shown)));
                 }, to, ServiceLocator.Get<AccessibilityService>().MotionSeconds(RollUpSeconds))
                 .SetEase(Ease.Linear)
                 .SetLink(gameObject)

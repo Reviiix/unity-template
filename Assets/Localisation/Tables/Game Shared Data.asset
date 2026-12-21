@@ -1,0 +1,1571 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Game Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Game
+  m_TableCollectionNameGuidString: b629643c2d065485eb5bf2dfeff46693
+  m_Entries:
+  - m_Id: 804249600
+    m_Key: Common.Store
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798687
+  - m_Id: 837804032
+    m_Key: Common.Settings
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798688
+  - m_Id: 841998336
+    m_Key: Common.Statistics
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798689
+  - m_Id: 841998337
+    m_Key: Common.Accessibility
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798690
+  - m_Id: 841998338
+    m_Key: Common.Claim
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798691
+  - m_Id: 841998339
+    m_Key: Common.Credits
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798692
+  - m_Id: 841998340
+    m_Key: Common.PremiumCredits
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798693
+  - m_Id: 841998341
+    m_Key: Common.Loading
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798694
+  - m_Id: 841998342
+    m_Key: Common.Yes
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798695
+  - m_Id: 841998343
+    m_Key: Common.No
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798696
+  - m_Id: 841998344
+    m_Key: Common.Back
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798697
+  - m_Id: 841998345
+    m_Key: Common.Close
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798698
+  - m_Id: 841998346
+    m_Key: MainMenu.Start
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798699
+  - m_Id: 841998347
+    m_Key: MainMenu.Continue
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798700
+  - m_Id: 841998348
+    m_Key: MainMenu.Stages
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798701
+  - m_Id: 841998349
+    m_Key: Settings.Sound
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798702
+  - m_Id: 841998350
+    m_Key: Settings.Volume
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798703
+  - m_Id: 841998351
+    m_Key: Settings.Mute
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798704
+  - m_Id: 841998352
+    m_Key: Settings.DarkMode
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798705
+  - m_Id: 841998353
+    m_Key: Settings.Effects
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798706
+  - m_Id: 841998354
+    m_Key: Settings.ShareUsageData
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798707
+  - m_Id: 841998355
+    m_Key: Settings.ResetAll
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798708
+  - m_Id: 841998356
+    m_Key: Settings.FollowUs
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798709
+  - m_Id: 841998357
+    m_Key: Settings.Language
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798710
+  - m_Id: 841998358
+    m_Key: Accessibility.TextSize
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798711
+  - m_Id: 841998359
+    m_Key: Accessibility.BoldText
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798712
+  - m_Id: 841998360
+    m_Key: Accessibility.HighContrast
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798713
+  - m_Id: 841998361
+    m_Key: Accessibility.ReduceMotion
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798714
+  - m_Id: 841998362
+    m_Key: StageSelection.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798715
+  - m_Id: 841998363
+    m_Key: StageSelection.Play
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798716
+  - m_Id: 846192640
+    m_Key: StageSelection.Previous
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798717
+  - m_Id: 846192641
+    m_Key: StageSelection.Next
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798718
+  - m_Id: 846192642
+    m_Key: StageSelection.Area
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798719
+  - m_Id: 846192643
+    m_Key: StageSelection.StageSpoken
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798720
+  - m_Id: 846192644
+    m_Key: Area.GreenHills
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798721
+  - m_Id: 846192645
+    m_Key: Area.CrystalCaves
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798722
+  - m_Id: 846192646
+    m_Key: Statistics.Performance
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798723
+  - m_Id: 846192647
+    m_Key: Statistics.Achievements
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798724
+  - m_Id: 846192648
+    m_Key: Statistics.Leaderboards
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798725
+  - m_Id: 846192649
+    m_Key: Statistics.Permanent
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798726
+  - m_Id: 846192650
+    m_Key: Statistics.Weekly
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798727
+  - m_Id: 846192651
+    m_Key: Statistics.LeaderboardsComingSoon
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798728
+  - m_Id: 846192652
+    m_Key: Statistics.NoWeeklyAchievements
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798729
+  - m_Id: 846192653
+    m_Key: Statistics.TimePlayed
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798730
+  - m_Id: 846192654
+    m_Key: Statistics.TimesOpened
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798731
+  - m_Id: 846192655
+    m_Key: Statistics.LongestSession
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798732
+  - m_Id: 850386944
+    m_Key: Statistics.TotalRewards
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798733
+  - m_Id: 850386945
+    m_Key: Statistics.TotalAchievements
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798734
+  - m_Id: 850386946
+    m_Key: Experience.Spoken
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798735
+  - m_Id: 850386947
+    m_Key: Store.DailyCredits
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798736
+  - m_Id: 850386948
+    m_Key: Store.FreeCredits
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798737
+  - m_Id: 850386949
+    m_Key: Store.WatchAnAd
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798738
+  - m_Id: 850386950
+    m_Key: Store.RemoveAds
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798739
+  - m_Id: 850386951
+    m_Key: Store.RemoveAdsDescription
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798740
+  - m_Id: 850386952
+    m_Key: Store.RestorePurchases
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798741
+  - m_Id: 850386953
+    m_Key: Store.RestorePurchasesDescription
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798742
+  - m_Id: 850386954
+    m_Key: Store.Restore
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798743
+  - m_Id: 850386955
+    m_Key: Store.Watch
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798744
+  - m_Id: 850386956
+    m_Key: Store.Buy
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798745
+  - m_Id: 850386957
+    m_Key: Store.WatchAdDescription
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798746
+  - m_Id: 850386958
+    m_Key: Store.DailyCreditsDescription
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798747
+  - m_Id: 850386959
+    m_Key: Store.HourlyCreditsEveryHour
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798748
+  - m_Id: 850386960
+    m_Key: Store.HourlyCreditsEveryHours
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798749
+  - m_Id: 850386961
+    m_Key: Store.RestoreSucceeded
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798750
+  - m_Id: 850386962
+    m_Key: Store.RestoreFailed
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798751
+  - m_Id: 850386963
+    m_Key: Confirmation.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798752
+  - m_Id: 850386964
+    m_Key: Confirmation.ResetAllMessage
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798753
+  - m_Id: 850386965
+    m_Key: UsageData.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798754
+  - m_Id: 850386966
+    m_Key: UsageData.Message
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798755
+  - m_Id: 850386967
+    m_Key: UsageData.NoThanks
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798756
+  - m_Id: 850386968
+    m_Key: FirstOpen.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798757
+  - m_Id: 850386969
+    m_Key: FirstOpen.Message
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798758
+  - m_Id: 850386970
+    m_Key: Anniversary.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798759
+  - m_Id: 850386971
+    m_Key: Anniversary.Message
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798760
+  - m_Id: 850386972
+    m_Key: DailyBonus.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798761
+  - m_Id: 850386973
+    m_Key: DailyBonus.SpinWheel
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798762
+  - m_Id: 850386974
+    m_Key: DailyBonus.WheelWin
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798763
+  - m_Id: 850386975
+    m_Key: DailyBonus.ConsecutiveBonus
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798764
+  - m_Id: 850386976
+    m_Key: DailyBonus.WheelWinSpoken
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798765
+  - m_Id: 850386977
+    m_Key: DailyBonus.PrizeWheel
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798766
+  - m_Id: 850386978
+    m_Key: Notice.LinkOpening
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798767
+  - m_Id: 850386979
+    m_Key: Pause.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798768
+  - m_Id: 850386980
+    m_Key: Pause.Button
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798769
+  - m_Id: 850386981
+    m_Key: Cheats.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798770
+  - m_Id: 850386982
+    m_Key: Cheats.AddExperience
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798771
+  - m_Id: 850386983
+    m_Key: Cheats.AddScore
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798772
+  - m_Id: 850386984
+    m_Key: Cheats.AddCredits
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798773
+  - m_Id: 850386985
+    m_Key: Cheats.AddPremiumCredits
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798774
+  - m_Id: 850386986
+    m_Key: Cheats.Unlock
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798775
+  - m_Id: 850386987
+    m_Key: Cheats.ResetPlayer
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798776
+  - m_Id: 850386988
+    m_Key: Cheats.Amount
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798777
+  - m_Id: 850386989
+    m_Key: Cheats.WeeklyAchievement
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798778
+  - m_Id: 850386990
+    m_Key: Cheats.AchievementsOff
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798779
+  - m_Id: 850386991
+    m_Key: Cheats.AllUnlocked
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798780
+  - m_Id: 850386992
+    m_Key: WeeklyGoal.ScoreInOneStage
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798781
+  - m_Id: 850386993
+    m_Key: WeeklyGoal.PlayMinutes
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798782
+  - m_Id: 850386994
+    m_Key: WeeklyGoal.MinutesInOneSitting
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798783
+  - m_Id: 850386995
+    m_Key: WeeklyGoal.ExperienceGained
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798784
+  - m_Id: 850386996
+    m_Key: WeeklyGoal.StagesCompleted
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798785
+  - m_Id: 850386997
+    m_Key: Weekly.HighScorer
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798786
+  - m_Id: 850386998
+    m_Key: Weekly.TopScorer
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798787
+  - m_Id: 850386999
+    m_Key: Weekly.Regular
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798788
+  - m_Id: 850387000
+    m_Key: Weekly.Dedicated
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798789
+  - m_Id: 850387001
+    m_Key: Weekly.InTheZone
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798790
+  - m_Id: 850387002
+    m_Key: Weekly.QuickLearner
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798791
+  - m_Id: 850387003
+    m_Key: Weekly.Scholar
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798792
+  - m_Id: 850387004
+    m_Key: Weekly.Explorer
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798793
+  - m_Id: 850387005
+    m_Key: Weekly.Adventurer
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798794
+  - m_Id: 850387006
+    m_Key: Achievement.PlayForOneHourConsecutively.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798795
+  - m_Id: 850387007
+    m_Key: Achievement.PlayForOneHourConsecutively.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798796
+  - m_Id: 850387008
+    m_Key: Achievement.PlayForOneHour.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798797
+  - m_Id: 850387009
+    m_Key: Achievement.PlayForOneHour.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798798
+  - m_Id: 850387010
+    m_Key: Achievement.PlayForFiveHours.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798799
+  - m_Id: 850387011
+    m_Key: Achievement.PlayForFiveHours.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798800
+  - m_Id: 850387012
+    m_Key: Achievement.PlayForTenHours.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798801
+  - m_Id: 850387013
+    m_Key: Achievement.PlayForTenHours.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798802
+  - m_Id: 850387014
+    m_Key: Achievement.PlayForTwentyFiveHours.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798803
+  - m_Id: 850387015
+    m_Key: Achievement.PlayForTwentyFiveHours.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798804
+  - m_Id: 850387016
+    m_Key: Achievement.PlayForFiftyHours.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798805
+  - m_Id: 850387017
+    m_Key: Achievement.PlayForFiftyHours.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798806
+  - m_Id: 854581248
+    m_Key: Achievement.PlayForOneHundredHours.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798807
+  - m_Id: 854581249
+    m_Key: Achievement.PlayForOneHundredHours.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798808
+  - m_Id: 854581250
+    m_Key: Achievement.OpenTheAppOnce.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798809
+  - m_Id: 854581251
+    m_Key: Achievement.OpenTheAppOnce.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798810
+  - m_Id: 854581252
+    m_Key: Achievement.OpenTheAppFiveTimes.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798811
+  - m_Id: 854581253
+    m_Key: Achievement.OpenTheAppFiveTimes.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798812
+  - m_Id: 854581254
+    m_Key: Achievement.OpenTheAppTenTimes.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798813
+  - m_Id: 854581255
+    m_Key: Achievement.OpenTheAppTenTimes.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798814
+  - m_Id: 854581256
+    m_Key: Achievement.OpenTheAppTwentyFiveTimes.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798815
+  - m_Id: 854581257
+    m_Key: Achievement.OpenTheAppTwentyFiveTimes.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798816
+  - m_Id: 854581258
+    m_Key: Achievement.OpenTheAppFiftyTimes.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798817
+  - m_Id: 854581259
+    m_Key: Achievement.OpenTheAppFiftyTimes.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798818
+  - m_Id: 854581260
+    m_Key: Achievement.OpenTheAppOneHundredTimes.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798819
+  - m_Id: 854581261
+    m_Key: Achievement.OpenTheAppOneHundredTimes.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798820
+  - m_Id: 854581262
+    m_Key: Achievement.ReachLevelTwo.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798821
+  - m_Id: 854581263
+    m_Key: Achievement.ReachLevelTwo.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798822
+  - m_Id: 854581264
+    m_Key: Achievement.ReachLevelFive.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798823
+  - m_Id: 854581265
+    m_Key: Achievement.ReachLevelFive.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798824
+  - m_Id: 854581266
+    m_Key: Achievement.ReachLevelTen.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798825
+  - m_Id: 854581267
+    m_Key: Achievement.ReachLevelTen.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798826
+  - m_Id: 854581268
+    m_Key: Achievement.ReachLevelTwentyFive.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798827
+  - m_Id: 854581269
+    m_Key: Achievement.ReachLevelTwentyFive.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798828
+  - m_Id: 854581270
+    m_Key: Achievement.ReachLevelFifty.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798829
+  - m_Id: 854581271
+    m_Key: Achievement.ReachLevelFifty.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798830
+  - m_Id: 854581272
+    m_Key: Achievement.ReachLevelOneHundred.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798831
+  - m_Id: 854581273
+    m_Key: Achievement.ReachLevelOneHundred.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798832
+  - m_Id: 854581274
+    m_Key: Achievement.OneHundredCredits.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798833
+  - m_Id: 854581275
+    m_Key: Achievement.OneHundredCredits.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798834
+  - m_Id: 854581276
+    m_Key: Achievement.TwoHundredAndFiftyCredits.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798835
+  - m_Id: 854581277
+    m_Key: Achievement.TwoHundredAndFiftyCredits.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798836
+  - m_Id: 854581278
+    m_Key: Achievement.FiveHundredCredits.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798837
+  - m_Id: 854581279
+    m_Key: Achievement.FiveHundredCredits.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798838
+  - m_Id: 854581280
+    m_Key: Achievement.OneThousandCredits.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798839
+  - m_Id: 854581281
+    m_Key: Achievement.OneThousandCredits.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798840
+  - m_Id: 854581282
+    m_Key: Achievement.TenThousandCredits.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798841
+  - m_Id: 854581283
+    m_Key: Achievement.TenThousandCredits.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798842
+  - m_Id: 854581284
+    m_Key: Achievement.OneHundredThousandCredits.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798843
+  - m_Id: 854581285
+    m_Key: Achievement.OneHundredThousandCredits.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798844
+  - m_Id: 854581286
+    m_Key: Achievement.OneHundredPremiumCredits.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798845
+  - m_Id: 854581287
+    m_Key: Achievement.OneHundredPremiumCredits.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798846
+  - m_Id: 854581288
+    m_Key: Achievement.TwoHundredAndFiftyPremiumCredits.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798847
+  - m_Id: 854581289
+    m_Key: Achievement.TwoHundredAndFiftyPremiumCredits.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798848
+  - m_Id: 854581290
+    m_Key: Achievement.FiveHundredPremiumCredits.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798849
+  - m_Id: 854581291
+    m_Key: Achievement.FiveHundredPremiumCredits.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798850
+  - m_Id: 854581292
+    m_Key: Achievement.OneThousandPremiumCredits.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798851
+  - m_Id: 854581293
+    m_Key: Achievement.OneThousandPremiumCredits.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798852
+  - m_Id: 854581294
+    m_Key: Achievement.TenThousandPremiumCredits.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798853
+  - m_Id: 854581295
+    m_Key: Achievement.TenThousandPremiumCredits.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798854
+  - m_Id: 854581296
+    m_Key: Achievement.OneHundredThousandPremiumCredits.Title
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798855
+  - m_Id: 854581297
+    m_Key: Achievement.OneHundredThousandPremiumCredits.Description
+    m_Metadata:
+      m_Items:
+      - rid: 6253723559545798856
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 6253723559545798680
+  references:
+    version: 2
+    RefIds:
+    - rid: 6253723559545798680
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables,
+        asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1797858063004
+    - rid: 6253723559545798687
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Store screen title and main menu button.
+    - rid: 6253723559545798688
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Settings screen title and button.
+    - rid: 6253723559545798689
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Statistics screen title and main menu button.
+    - rid: 6253723559545798690
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Accessibility options button and popup title.
+    - rid: 6253723559545798691
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Button that collects a reward.
+    - rid: 6253723559545798692
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Name of the everyday currency, shown under an amount.
+    - rid: 6253723559545798693
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Name of the premium currency, shown under an amount.
+    - rid: 6253723559545798694
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Button label while an ad or price loads.
+    - rid: 6253723559545798695
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Confirm button.
+    - rid: 6253723559545798696
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Cancel button.
+    - rid: 6253723559545798697
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Button that returns to the main menu; keep the arrow and two
+          spaces.
+    - rid: 6253723559545798698
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Screen reader label of the X button on popups.
+    - rid: 6253723559545798699
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Main menu play button for a new player.
+    - rid: 6253723559545798700
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Main menu play button once the player has progress.
+    - rid: 6253723559545798701
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Main menu button that opens the stage map.
+    - rid: 6253723559545798702
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Settings row label for the volume slider.
+    - rid: 6253723559545798703
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Screen reader label of the volume slider.
+    - rid: 6253723559545798704
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Screen reader label of the mute button.
+    - rid: 6253723559545798705
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Settings switch label.
+    - rid: 6253723559545798706
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Settings switch for visual effects such as flying coins.
+    - rid: 6253723559545798707
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Settings switch for sharing analytics data.
+    - rid: 6253723559545798708
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Settings button that deletes all progress.
+    - rid: 6253723559545798709
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Heading above the social network links.
+    - rid: 6253723559545798710
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Settings row label and title of the language list.
+    - rid: 6253723559545798711
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Accessibility option label.
+    - rid: 6253723559545798712
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Accessibility option label.
+    - rid: 6253723559545798713
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Accessibility option label.
+    - rid: 6253723559545798714
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Accessibility option label.
+    - rid: 6253723559545798715
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Stage map title when the area has no name.
+    - rid: 6253723559545798716
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Play button; {0} is the stage name, such as 1-2.
+    - rid: 6253723559545798717
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Button to the previous area; keep the arrow and two spaces.
+    - rid: 6253723559545798718
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Button to the next area; keep the arrow and two spaces.
+    - rid: 6253723559545798719
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Title of an area with no map; {0} is its number.
+    - rid: 6253723559545798720
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Screen reader text of a stage tile; {0} stage name, {1} stars
+          earned, {2} stars possible.
+    - rid: 6253723559545798721
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Name of the first area of the stage map.
+    - rid: 6253723559545798722
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Name of the second area of the stage map.
+    - rid: 6253723559545798723
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Statistics tab.
+    - rid: 6253723559545798724
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Statistics tab.
+    - rid: 6253723559545798725
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Statistics tab.
+    - rid: 6253723559545798726
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Achievements tab for achievements that never expire.
+    - rid: 6253723559545798727
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Achievements tab for this week's achievements.
+    - rid: 6253723559545798728
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Placeholder on the leaderboards tab.
+    - rid: 6253723559545798729
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Shown when no weekly achievements are scheduled.
+    - rid: 6253723559545798730
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: '{0} is the total play time as h:mm:ss.'
+    - rid: 6253723559545798731
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: '{0} is how many times the game has been opened.'
+    - rid: 6253723559545798732
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: '{0} is the longest single session as h:mm:ss, or a dash when
+          unknown.'
+    - rid: 6253723559545798733
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: '{0} credits earned from achievements, {1} credits available.'
+    - rid: 6253723559545798734
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: '{0} achievements unlocked, {1} achievements in total.'
+    - rid: 6253723559545798735
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Screen reader text of the experience bar; {0} level, {1} experience
+          now, {2} experience needed.
+    - rid: 6253723559545798736
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Store row title for the once-a-day free credits.
+    - rid: 6253723559545798737
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Store row title for the free credits every few hours.
+    - rid: 6253723559545798738
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Store row title for the rewarded ad.
+    - rid: 6253723559545798739
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Store row title for the remove-ads purchase.
+    - rid: 6253723559545798740
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Store row description for the remove-ads purchase.
+    - rid: 6253723559545798741
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Store row title.
+    - rid: 6253723559545798742
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Store row description.
+    - rid: 6253723559545798743
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Button that restores purchases.
+    - rid: 6253723559545798744
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Button that plays a rewarded ad.
+    - rid: 6253723559545798745
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Buy button; {0} is the store price with its currency.
+    - rid: 6253723559545798746
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: '{0} is the credits paid for one ad.'
+    - rid: 6253723559545798747
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: '{0} is the credits paid once a day.'
+    - rid: 6253723559545798748
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: '{0} is the credits paid every hour.'
+    - rid: 6253723559545798749
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: '{0} is the credits paid, {1} the hours between claims (more
+          than one, may have a decimal).'
+    - rid: 6253723559545798750
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Notice after restoring purchases worked.
+    - rid: 6253723559545798751
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Notice after restoring purchases failed.
+    - rid: 6253723559545798752
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Title of the confirmation popup.
+    - rid: 6253723559545798753
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Warning before RESET ALL.
+    - rid: 6253723559545798754
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Question asked on first launch.
+    - rid: 6253723559545798755
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Explains the usage data question; mentions anonymous analytics
+          and personalised ads.
+    - rid: 6253723559545798756
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Declines the usage data question.
+    - rid: 6253723559545798757
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Welcome popup title; {0} is the game's name in capitals.
+    - rid: 6253723559545798758
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Welcome popup message above the welcome gift.
+    - rid: 6253723559545798759
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Anniversary popup title.
+    - rid: 6253723559545798760
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: '{0} is the anniversary number, {1} the English ordinal suffix
+          (st, nd, rd, th; other languages ignore it), {2} the credits and {3} the
+          premium credits given.'
+    - rid: 6253723559545798761
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Daily bonus popup title.
+    - rid: 6253723559545798762
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Button that spins the prize wheel.
+    - rid: 6253723559545798763
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: '{0} is the credits won on the wheel.'
+    - rid: 6253723559545798764
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: '{0} is the bonus credits for opening the game on consecutive
+          days.'
+    - rid: 6253723559545798765
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Screen reader announcement after the wheel stops; {0} is the
+          credits won.
+    - rid: 6253723559545798766
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Screen reader label of the prize wheel.
+    - rid: 6253723559545798767
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: WebGL notice when a link opens in a new browser tab.
+    - rid: 6253723559545798768
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Title of the pause screen.
+    - rid: 6253723559545798769
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Screen reader label of the pause button.
+    - rid: 6253723559545798770
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Developer cheat menu title and button.
+    - rid: 6253723559545798771
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Cheat button.
+    - rid: 6253723559545798772
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Cheat button.
+    - rid: 6253723559545798773
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Cheat button.
+    - rid: 6253723559545798774
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Cheat button.
+    - rid: 6253723559545798775
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Cheat button that unlocks the chosen achievement.
+    - rid: 6253723559545798776
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Cheat button.
+    - rid: 6253723559545798777
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Placeholder in the cheat amount fields.
+    - rid: 6253723559545798778
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Cheat dropdown entry for a weekly achievement; {0} is its
+          title.
+    - rid: 6253723559545798779
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Cheat dropdown entry when achievements are switched off.
+    - rid: 6253723559545798780
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Cheat dropdown entry when every achievement is unlocked.
+    - rid: 6253723559545798781
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Weekly achievement goal; {0} is the score.
+    - rid: 6253723559545798782
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Weekly achievement goal; {0} is minutes.
+    - rid: 6253723559545798783
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Weekly achievement goal; {0} is minutes without closing the
+          game.
+    - rid: 6253723559545798784
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Weekly achievement goal; {0} is experience points.
+    - rid: 6253723559545798785
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Weekly achievement goal; {0} is a number of stages.
+    - rid: 6253723559545798786
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Weekly achievement title.
+    - rid: 6253723559545798787
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Weekly achievement title.
+    - rid: 6253723559545798788
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Weekly achievement title.
+    - rid: 6253723559545798789
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Weekly achievement title.
+    - rid: 6253723559545798790
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Weekly achievement title.
+    - rid: 6253723559545798791
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Weekly achievement title.
+    - rid: 6253723559545798792
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Weekly achievement title.
+    - rid: 6253723559545798793
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Weekly achievement title.
+    - rid: 6253723559545798794
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Weekly achievement title.
+    - rid: 6253723559545798795
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798796
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798797
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798798
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798799
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798800
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798801
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798802
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798803
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798804
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798805
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798806
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798807
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798808
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798809
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798810
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798811
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798812
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798813
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798814
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798815
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798816
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798817
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798818
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798819
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798820
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798821
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798822
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798823
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798824
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798825
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798826
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798827
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798828
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798829
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798830
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798831
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798832
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798833
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798834
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798835
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798836
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798837
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798838
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798839
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798840
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798841
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798842
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798843
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798844
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798845
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798846
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798847
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798848
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798849
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798850
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798851
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798852
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798853
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798854
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.
+    - rid: 6253723559545798855
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement title.
+    - rid: 6253723559545798856
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Permanent achievement description.

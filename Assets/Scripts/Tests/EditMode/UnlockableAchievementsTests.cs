@@ -21,7 +21,7 @@ namespace UnityTemplate.Tests
         {
             folder = new TestSaveFolder();
             catalogue = ScriptableObject.CreateInstance<AchievementCatalogue>();
-            JsonUtility.FromJsonOverwrite("{\"permanentAchievements\":[{\"achievement\":1,\"reward\":10},{\"achievement\":7,\"reward\":25}],\"weeklyCount\":1,\"weeklyPool\":[{\"id\":\"weekly-score\",\"title\":\"Big Score\",\"goal\":0,\"target\":500,\"reward\":20}]}", catalogue);
+            JsonUtility.FromJsonOverwrite("{\"permanentAchievements\":[{\"achievement\":1,\"reward\":10},{\"achievement\":7,\"reward\":25}],\"weeklyCount\":1,\"weeklyPool\":[{\"id\":\"weekly-score\",\"titleKey\":\"Weekly.BigScore\",\"goal\":0,\"target\":500,\"reward\":20}]}", catalogue);
         }
 
         [TearDown]
@@ -39,7 +39,7 @@ namespace UnityTemplate.Tests
 
             unlockable.Refresh();
 
-            CollectionAssert.AreEqual(new[] { "Open The App Once", UnlockableAchievements.WeeklyPrefix + "Big Score" }, unlockable.Labels);
+            CollectionAssert.AreEqual(new[] { "Achievement.OpenTheAppOnce.Title", "Cheats.WeeklyAchievement(Weekly.BigScore)" }, unlockable.Labels);
             Assert.IsTrue(unlockable.CanUnlock);
         }
 
@@ -49,11 +49,11 @@ namespace UnityTemplate.Tests
             var (unlockable, _, credits) = CreateServices(true);
             unlockable.Refresh();
 
-            Assert.AreEqual(UnlockableAchievements.WeeklyPrefix + "Big Score", unlockable.Unlock(2));
-            Assert.AreEqual("Play For One Hour", unlockable.Unlock(0));
+            Assert.AreEqual("Cheats.WeeklyAchievement(Weekly.BigScore)", unlockable.Unlock(2));
+            Assert.AreEqual("Achievement.PlayForOneHour.Title", unlockable.Unlock(0));
 
             Assert.AreEqual(30, credits.GetBalance(Currency.PremiumCredits));
-            CollectionAssert.AreEqual(new[] { "Open The App Once" }, unlockable.Labels);
+            CollectionAssert.AreEqual(new[] { "Achievement.OpenTheAppOnce.Title" }, unlockable.Labels);
         }
 
         [Test]
@@ -75,7 +75,7 @@ namespace UnityTemplate.Tests
             unlockable.Refresh();
             while (unlockable.CanUnlock) unlockable.Unlock(0);
 
-            CollectionAssert.AreEqual(new[] { UnlockableAchievements.AllUnlockedLabel }, unlockable.Labels);
+            CollectionAssert.AreEqual(new[] { "Cheats.AllUnlocked" }, unlockable.Labels);
         }
 
         [Test]
@@ -85,7 +85,7 @@ namespace UnityTemplate.Tests
 
             unlockable.Refresh();
 
-            CollectionAssert.AreEqual(new[] { UnlockableAchievements.AchievementsOffLabel }, unlockable.Labels);
+            CollectionAssert.AreEqual(new[] { "Cheats.AchievementsOff" }, unlockable.Labels);
             Assert.IsFalse(unlockable.CanUnlock);
         }
 
@@ -101,7 +101,7 @@ namespace UnityTemplate.Tests
             saveService.Register(achievements);
             saveService.Register(weekly);
             saveService.Load();
-            return (new UnlockableAchievements(achievements, weekly), achievements, credits);
+            return (new UnlockableAchievements(achievements, weekly, new KeyTextSource()), achievements, credits);
         }
     }
 }

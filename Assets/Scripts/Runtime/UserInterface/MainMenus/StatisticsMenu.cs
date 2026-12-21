@@ -6,6 +6,7 @@ using UnityEngine.UI;
 using UnityTemplate.Accessibility;
 using UnityTemplate.Core;
 using UnityTemplate.Engagement;
+using UnityTemplate.Localisation;
 using UnityTemplate.Theming;
 
 namespace UnityTemplate.UserInterface.MainMenus
@@ -43,11 +44,13 @@ namespace UnityTemplate.UserInterface.MainMenus
         private TMP_Text leaderboardTitle;
         private EngagementService engagement;
         private ThemeService theme;
+        private LocalisationService localisation;
 
         /// <summary>Caches the tab titles and wires the tab buttons.</summary>
         public void Initialise()
         {
             engagement = ServiceLocator.Get<EngagementService>();
+            localisation = ServiceLocator.Get<LocalisationService>();
             theme = ServiceLocator.Get<ThemeService>();
             theme.Changed += RecolourTabs;
             performanceTitle = performanceButton.GetComponentInChildren<TMP_Text>(true);
@@ -87,19 +90,18 @@ namespace UnityTemplate.UserInterface.MainMenus
             base.Show();
         }
 
-        /// <summary>Shows the performance tab with time played and times opened.</summary>
+        /// <summary>Shows the performance tab with time played and times opened, in the selected language.</summary>
         private void ShowPerformancePanel()
         {
             ShowOnlyPanel(performanceContent);
             var playTime = engagement.TotalPlayTime;
-            textBuilder.Clear().Append("TIME PLAYED: ").Append((int)playTime.TotalHours).Append(':');
+            textBuilder.Clear().Append((int)playTime.TotalHours).Append(':');
             AppendTwoDigits(playTime.Minutes);
             textBuilder.Append(':');
             AppendTwoDigits(playTime.Seconds);
-            timePlayed.SetText(textBuilder);
-            textBuilder.Clear().Append("TIMES OPENED: ").Append(engagement.TimesOpened);
-            timesOpened.SetText(textBuilder);
-            longestSession.SetText("LONGEST SESSION: \u2013");
+            timePlayed.SetText(localisation.Get(TextKeys.TimePlayed, textBuilder.ToString()));
+            timesOpened.SetText(localisation.Get(TextKeys.TimesOpened, engagement.TimesOpened));
+            longestSession.SetText(localisation.Get(TextKeys.LongestSession, "\u2013"));
         }
 
         /// <summary>Appends a number from 0 to 99 as two digits, without allocating a string.</summary>

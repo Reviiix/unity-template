@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using UnityTemplate.Core;
+using UnityTemplate.Localisation;
 using UnityTemplate.UserInterface;
 
 namespace UnityTemplate.Utilities
@@ -12,7 +13,6 @@ namespace UnityTemplate.Utilities
     public class OpenURLButton : MonoBehaviour, IPointerDownHandler, IPointerClickHandler, IPointerExitHandler
     {
         [SerializeField] private string url;
-        private const string PopUpNotice = "Opening the link in a new tab. Most browsers block pop-ups, so if nothing opens, allow pop-ups for this site.";
         private const float PopUpNoticeSeconds = 5;
 
         [Tooltip("Hide the button while no URL is set. Turn off for buttons that also show content, like the version text.")]
@@ -55,7 +55,7 @@ namespace UnityTemplate.Utilities
 #if UNITY_WEBGL && !UNITY_EDITOR
             if (!HasUrl || !button.IsInteractable()) return;
             OpenUrlIfStillPending();
-            if (ServiceLocator.TryGet<UserInterfaceManager>(out var userInterface)) userInterface.ShowNotice(PopUpNotice, PopUpNoticeSeconds);
+            if (ServiceLocator.TryGet<UserInterfaceManager>(out var userInterface)) userInterface.ShowNotice(ServiceLocator.Get<LocalisationService>().Get(TextKeys.LinkOpening), PopUpNoticeSeconds);
 #endif
         }
 

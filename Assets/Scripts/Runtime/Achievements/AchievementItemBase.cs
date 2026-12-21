@@ -3,6 +3,8 @@ using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UI;
+using UnityTemplate.Core;
+using UnityTemplate.Localisation;
 using UnityTemplate.Utilities;
 
 namespace UnityTemplate.Achievements
@@ -23,9 +25,7 @@ namespace UnityTemplate.Achievements
         /// <summary>Fills in the texts and loads the icon of an achievement.</summary>
         protected async void ShowTexts(AchievementInfo achievement)
         {
-            title.text = achievement.Title;
-            description.text = achievement.Description;
-            reward.SetText("{0:0}", achievement.Reward);
+            WriteTexts(achievement);
             if (achievement.Icon == null || !achievement.Icon.RuntimeKeyIsValid()) return;
 
             ReleaseIcon();
@@ -34,6 +34,15 @@ namespace UnityTemplate.Achievements
             if (this == null) return;
             graphic.sprite = icon;
             graphic.color = Color.white;
+        }
+
+        /// <summary>Writes an achievement's title, description and reward in the selected language.</summary>
+        public void WriteTexts(AchievementInfo achievement)
+        {
+            var texts = ServiceLocator.Get<LocalisationService>();
+            title.text = achievement.GetTitle(texts);
+            description.text = achievement.GetDescription(texts);
+            reward.SetText("{0:0}", achievement.Reward);
         }
 
         /// <summary>Releases the loaded icon when the row or toast is destroyed.</summary>

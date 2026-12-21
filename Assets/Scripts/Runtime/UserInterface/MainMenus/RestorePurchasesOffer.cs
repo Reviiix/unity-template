@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityTemplate.Ads;
 using UnityTemplate.Core;
+using UnityTemplate.Localisation;
 
 namespace UnityTemplate.UserInterface.MainMenus
 {
@@ -28,7 +29,7 @@ namespace UnityTemplate.UserInterface.MainMenus
             adPass.Restore(isSuccess =>
             {
                 restoreButton.interactable = true;
-                var message = isSuccess ? "Purchases restored." : "Purchases could not be restored. Check your connection and try again.";
+                var message = ServiceLocator.Get<LocalisationService>().Get(isSuccess ? TextKeys.RestoreSucceeded : TextKeys.RestoreFailed);
                 ServiceLocator.Get<UserInterfaceManager>().ShowNotice(message, NoticeSeconds);
             });
         }

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09089a8d8813e404fa8e382ac53bb888, type: 3}
   m_Name: Area2Map
   m_EditorClassIdentifier: UnityTemplate::UnityTemplate.Progression.StageMap
-  areaName: Crystal Caves
+  areaNameKey: Area.CrystalCaves
   width: 1500
   exitNode: 6
   hideLockedStages: 0
